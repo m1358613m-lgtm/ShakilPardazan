@@ -29,8 +29,18 @@ jobs:
           node - <<'NODE'
           const fs = require("node:fs");
           const html = fs.readFileSync("index.html", "utf8");
-          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
-            .map(match => match[1]).filter(source => source.trim());
+          const scripts = [];
+          let cursor = 0;
+          while (true) {
+            const start = html.indexOf("<script", cursor);
+            if (start < 0) break;
+            const openEnd = html.indexOf(">", start);
+            const close = html.indexOf("</script>", openEnd);
+            if (openEnd < 0 || close < 0) throw new Error("Malformed script tag.");
+            const source = html.slice(openEnd + 1, close);
+            if (source.trim()) scripts.push(source);
+            cursor = close + 9;
+          }
           if (!scripts.length) throw new Error("No inline JavaScript found.");
           scripts.forEach((source, index) => {
             new Function(source);
@@ -45,13 +55,13 @@ jobs:
           const checks = {
             officialDepthEndpoint: html.includes('API_BASE+"/depth/"+encodeURIComponent(symbol)+"?limit=20"'),
             depthIsMandatoryPerSymbol: html.includes("const depth=await getOrderBookDepth(symbol);"),
-            validatesBothBookSides: /payload\\.bids/.test(html) && /payload\\.asks/.test(html),
-            validatesTimestampAndLatency: /DEPTH_MAX_AGE_MS/.test(html) && /DEPTH_MAX_REQUEST_MS/.test(html),
-            validatesSpreadAndTopLevels: /DEPTH_MAX_SPREAD_BPS/.test(html) && /DEPTH_MIN_LEVELS/.test(html),
+            validatesBothBookSides: html.includes("payload.bids") && html.includes("payload.asks"),
+            validatesTimestampAndLatency: html.includes("DEPTH_MAX_AGE_MS") && html.includes("DEPTH_MAX_REQUEST_MS"),
+            validatesSpreadAndTopLevels: html.includes("DEPTH_MAX_SPREAD_BPS") && html.includes("DEPTH_MIN_LEVELS"),
             failClosedOnIncompleteScan: html.includes("SCAN INCOMPLETE"),
             familyConsensusUnchanged: html.includes("familyCount>=requiredFamilies"),
             entryStopTargetsUnchanged: html.includes("const stopDistance=Math.max(i15.atr*1.5,price*.002)") &&
-              html.includes("tp3:direction===\"LONG\"?entry+3*r:entry-3*r")
+              html.includes('tp3:direction==="LONG"?entry+3*r:entry-3*r')
           };
           for (const [name, ok] of Object.entries(checks)) {
             console.log(name + ": " + (ok ? "PASS" : "FAIL"));
