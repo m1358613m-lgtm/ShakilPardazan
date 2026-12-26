@@ -200,11 +200,11 @@ DATA = داده ناکافی یا کهنه است.<br>
   <div id="historySummary" class="small" style="margin:9px 0">تاریخچه هنوز بارگذاری نشده است.</div>
   <div class="tablewrap">
    <table style="min-width:1050px">
-    <thead><tr><th>زمان</th><th>نماد</th><th>جهت</th><th>ورود</th><th>حد ضرر</th><th>TP1</th><th>TP2</th><th>TP3</th><th>قدرت</th><th>وضعیت</th><th>ثبت نتیجه دستی</th></tr></thead>
-    <tbody id="historyRows"><tr><td colspan="11" class="muted">برای مشاهده وارد شو.</td></tr></tbody>
+    <thead><tr><th>زمان</th><th>نماد</th><th>جهت</th><th>ورود</th><th>حد ضرر</th><th>TP1</th><th>TP2</th><th>TP3</th><th>قدرت</th><th>اعتبارسنجی دفتر سفارش</th><th>وضعیت</th><th>ثبت نتیجه دستی</th></tr></thead>
+    <tbody id="historyRows"><tr><td colspan="12" class="muted">برای مشاهده وارد شو.</td></tr></tbody>
    </table>
   </div>
-  <p class="small">وضعیت TP و SL فقط با انتخاب دستی ثبت می‌شود؛ برنامه هنوز قیمت را برای تعیین خودکار نتیجه معامله پایش نمی‌کند. سیگنال‌های WAIT و کاندیداها ذخیره نمی‌شوند.</p>
+  <p class="small">وضعیت TP و SL فقط با انتخاب دستی ثبت می‌شود؛ برنامه هنوز قیمت را برای تعیین خودکار نتیجه معامله پایش نمی‌کند. سیگنال‌های WAIT و کاندیداها ذخیره نمی‌شوند. برچسب نسخه بر اساس زمان ثبت و زمان انتشار نسخه دارای اعتبارسنجی اجباری دفتر سفارش تعیین می‌شود؛ برای رکوردهای بدون زمان، نسخه نامشخص نمایش داده می‌شود.</p>
  </div>
 </section>
 
@@ -1200,6 +1200,16 @@ function historyDate(v){
  if(Number.isFinite(n)){if(n<1e12)n*=1000;const d=new Date(n);return Number.isNaN(d.getTime())?"—":d.toLocaleString("fa-IR")}
  const d=new Date(v);return Number.isNaN(d.getTime())?"—":d.toLocaleString("fa-IR");
 }
+const HISTORY_ORDERBOOK_RELEASE_MS=Date.parse("2026-12-26T17:43:16Z");
+function historyOrderBookLabel(item){
+ const raw=item?.signalTime??item?.createdAt;
+ if(raw===null||raw===undefined||raw==="")return "نسخه نامشخص";
+ let stamp=typeof raw==="number"?raw:Number(raw);
+ if(!Number.isFinite(stamp))stamp=Date.parse(raw);
+ if(!Number.isFinite(stamp))return "نسخه نامشخص";
+ if(stamp<1e12)stamp*=1000;
+ return stamp<HISTORY_ORDERBOOK_RELEASE_MS?"قدیمی؛ قبل از اعتبارسنجی":"جدید؛ پس از انتشار اعتبارسنجی";
+}
 function setHistorySession(active){
  $("historyLogin").disabled=active;
  $("historyLogout").disabled=!active;
@@ -1210,7 +1220,7 @@ function clearHistorySession(message){
  historySessionToken=null;
  historyItems=[];
  setHistorySession(false);
- $("historyRows").innerHTML='<tr><td colspan="11" class="muted">برای مشاهده وارد شو.</td></tr>';
+ $("historyRows").innerHTML='<tr><td colspan="12" class="muted">برای مشاهده وارد شو.</td></tr>';
  $("historySummary").textContent="تاریخچه در دسترس نیست.";
  if(message)historyStatus(message,false);
 }
@@ -1285,7 +1295,7 @@ async function loadHistory(){
 }
 function renderHistory(){
  const body=$("historyRows");
- if(!historyItems.length){body.innerHTML='<tr><td colspan="11" class="muted">هنوز سیگنالی در تاریخچه ثبت نشده است.</td></tr>';return}
+ if(!historyItems.length){body.innerHTML='<tr><td colspan="12" class="muted">هنوز سیگنالی در تاریخچه ثبت نشده است.</td></tr>';return}
  const statuses=["OPEN","TP1","TP2","TP3","SL","CANCELLED"];
  body.innerHTML=historyItems.map((x,i)=>{
   const side=String(x.direction||"").toUpperCase();
@@ -1299,6 +1309,7 @@ function renderHistory(){
    '<td>'+historyNumber(x.entry)+'</td><td>'+historyNumber(x.sl)+'</td>'+
    '<td>'+historyNumber(x.tp1)+'</td><td>'+historyNumber(x.tp2)+'</td><td>'+historyNumber(x.tp3)+'</td>'+
    '<td>'+historyNumber(x.score,0)+'</td>'+
+   '<td>'+escapeHTML(historyOrderBookLabel(x))+'</td>'+
    '<td class="history-status">'+escapeHTML(current)+'</td>'+
    '<td><select data-history-index="'+i+'">'+options+'</select> <button class="btn history-save" data-history-index="'+i+'">ثبت</button></td>'+
   '</tr>';
