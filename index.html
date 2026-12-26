@@ -231,6 +231,11 @@ const API_BASE="https://contract.mexc.com/api/v1/contract";
 const FEE_DEFAULT=.06;
 const REQUEST_TIMEOUT=40000;
 const RETRIES=1;
+const DEPTH_MAX_AGE_MS=5000;
+const DEPTH_MAX_FUTURE_MS=2000;
+const DEPTH_MAX_REQUEST_MS=2000;
+const DEPTH_MAX_SPREAD_BPS=50;
+const DEPTH_MIN_LEVELS=5;
 const KLINE_GUARD_KEY="SHAKIL_MEXC_KLINE_GUARD_V1";
 const RATE_LIMIT_BASE_MS=60000;
 const RATE_LIMIT_MAX_MS=15*60*1000;
@@ -757,8 +762,63 @@ function entryConfirmation(direction,c5,trendAligned,strength,minStrength){
  return {ok:true,reason:"کندل بسته‌شده ۵ دقیقه، جهت روند و ماشه ورود تأیید شدند",body,atr:a,ratio,required:.25};
 }
 
+/* ORDER BOOK DEPTH: mandatory fail-closed market-quality gate */
+async function getOrderBookDepth(symbol){
+ const startedAt=Date.now();
+ const raw=await api(API_BASE+"/depth/"+encodeURIComponent(symbol)+"?limit=20",15000);
+ const requestMs=Date.now()-startedAt;
+ const payload=getData(raw);
+ if(!raw||raw.success!==true||Number(raw.code)!==0||!payload||typeof payload!=="object"){
+  throw new Error("DEPTH_INVALID_RESPONSE: پاسخ دفتر سفارش نامعتبر برای "+symbol);
+ }
+ const parseSide=(side)=>{
+  if(!Array.isArray(side))return [];
+  return side.map(row=>{
+   if(!Array.isArray(row)||row.length<3)return null;
+   const price=Number(row[0]),orders=Number(row[1]),quantity=Number(row[2]);
+   if(!Number.isFinite(price)||price<=0||!Number.isFinite(orders)||orders<0||!Number.isFinite(quantity)||quantity<=0)return null;
+   return {price,orders,quantity};
+  }).filter(Boolean);
+ };
+ const bids=parseSide(payload.bids),asks=parseSide(payload.asks);
+ if(bids.length<DEPTH_MIN_LEVELS||asks.length<DEPTH_MIN_LEVELS){
+  throw new Error("DEPTH_INCOMPLETE: عمق معتبر کمتر از "+DEPTH_MIN_LEVELS+" سطح در هر سمت برای "+symbol);
+ }
+ bids.sort((a,b)=>b.price-a.price);
+ asks.sort((a,b)=>a.price-b.price);
+ const bestBid=bids[0].price,bestAsk=asks[0].price;
+ if(!(bestBid>0&&bestAsk>bestBid)){
+  throw new Error("DEPTH_CROSSED_OR_INVALID: ترتیب بهترین خرید و فروش نامعتبر برای "+symbol);
+ }
+ const midpoint=(bestBid+bestAsk)/2;
+ const spreadBps=((bestAsk-bestBid)/midpoint)*10000;
+ if(!Number.isFinite(spreadBps)||spreadBps>DEPTH_MAX_SPREAD_BPS){
+  throw new Error("DEPTH_SPREAD_TOO_WIDE: فاصله خرید/فروش "+spreadBps.toFixed(2)+" bps برای "+symbol);
+ }
+ const timestamp=Number(payload.timestamp);
+ if(!Number.isFinite(timestamp)||timestamp<=0){
+  throw new Error("DEPTH_TIMESTAMP_MISSING: زمان Snapshot نامعتبر برای "+symbol);
+ }
+ const ageMs=Date.now()-timestamp;
+ if(ageMs>DEPTH_MAX_AGE_MS||ageMs< -DEPTH_MAX_FUTURE_MS){
+  throw new Error("DEPTH_STALE_OR_FUTURE: عمر Snapshot برابر "+Math.round(ageMs)+"ms برای "+symbol);
+ }
+ if(requestMs>DEPTH_MAX_REQUEST_MS){
+  throw new Error("DEPTH_RESPONSE_TOO_SLOW: زمان دریافت "+requestMs+"ms برای "+symbol);
+ }
+ return {
+  bestBid,bestAsk,midpoint,spreadBps,
+  bidLevels:bids.length,askLevels:asks.length,
+  version:Number(payload.version)||null,
+  timestamp,ageMs,requestMs,
+  bidQuantity:bids.slice(0,DEPTH_MIN_LEVELS).reduce((sum,x)=>sum+x.quantity,0),
+  askQuantity:asks.slice(0,DEPTH_MIN_LEVELS).reduce((sum,x)=>sum+x.quantity,0)
+ };
+}
+
 /* ANALYZE ONE SYMBOL */
 async function analyzeSymbol(symbol,ticker,enabled,requiredFamilies){
+ const depth=await getOrderBookDepth(symbol);
  const data={};
  for(const tf of ["Min5","Min15","Min60","Hour4"]){
   data[tf]=await getKlines(symbol,tf,140);
@@ -820,7 +880,7 @@ async function analyzeSymbol(symbol,ticker,enabled,requiredFamilies){
  }
  return {
   symbol,status,direction:status==="WAIT"?"WAIT":direction,
-  price,families,votes,familyCount,requiredFamilies,activeFamilyCount:active.length,
+  price,depth,families,votes,familyCount,requiredFamilies,activeFamilyCount:active.length,
   strength,reason,confirm,levels,candles:data,updated:Date.now(),ticker
  };
 }
@@ -974,6 +1034,13 @@ function showDetails(r){
  let html=`<div class="cardrow"><b>نماد / جهت</b><span class="${sideClass(r.status)}">${escapeHTML(r.symbol)} / ${escapeHTML(r.status)}</span></div>`;
  html+=`<div class="cardrow"><b>قیمت</b><span>${fmt(r.price)}</span></div>`;
  html+=`<div class="cardrow"><b>قدرت روند</b><span>${r.strength}/100</span></div>`;
+ if(r.depth){
+  html+=`<h3>اعتبارسنجی دفتر سفارش MEXC</h3>`;
+  html+=`<div class="cardrow"><b>بهترین خرید / فروش</b><span>${fmt(r.depth.bestBid)} / ${fmt(r.depth.bestAsk)}</span></div>`;
+  html+=`<div class="cardrow"><b>فاصله خرید و فروش</b><span>${fmt(r.depth.spreadBps,2)} bps</span></div>`;
+  html+=`<div class="cardrow"><b>سطوح معتبر خرید / فروش</b><span>${r.depth.bidLevels} / ${r.depth.askLevels}</span></div>`;
+  html+=`<div class="cardrow"><b>عمر Snapshot / زمان دریافت</b><span>${Math.round(r.depth.ageMs)}ms / ${r.depth.requestMs}ms</span></div>`;
+ }
  html+=`<div class="cardrow"><b>توافق خانواده‌ها</b><span>${r.familyCount} از ${r.requiredFamilies} | خانواده فعال: ${r.activeFamilyCount}</span></div>`;
  html+=`<div class="cardrow"><b>تصمیم نهایی</b><span>${escapeHTML(r.reason)}</span></div>`;
  html+=`<h3>اندازه‌گیری ماشه ورود ۵ دقیقه‌ای</h3>`;

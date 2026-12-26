@@ -1,0 +1,70 @@
+name: SHAKIL order-book gate validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/validate-orderbook-depth.yml"
+  push:
+    branches: ["feat/mandatory-mexc-orderbook-validation"]
+    paths:
+      - "index.html"
+      - ".github/workflows/validate-orderbook-depth.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  orderbook-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate inline JavaScript syntax
+        run: |
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const html = fs.readFileSync("index.html", "utf8");
+          const scripts = [];
+          let cursor = 0;
+          while (true) {
+            const start = html.indexOf("<script", cursor);
+            if (start < 0) break;
+            const openEnd = html.indexOf(">", start);
+            const close = html.indexOf("</script>", openEnd);
+            if (openEnd < 0 || close < 0) throw new Error("Malformed script tag.");
+            const source = html.slice(openEnd + 1, close);
+            if (source.trim()) scripts.push(source);
+            cursor = close + 9;
+          }
+          if (!scripts.length) throw new Error("No inline JavaScript found.");
+          scripts.forEach((source, index) => {
+            new Function(source);
+            console.log("Inline script " + (index + 1) + ": syntax OK");
+          });
+          NODE
+      - name: Assert mandatory MEXC depth validation and unchanged signal gates
+        run: |
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const html = fs.readFileSync("index.html", "utf8");
+          const checks = {
+            officialDepthEndpoint: html.includes('API_BASE+"/depth/"+encodeURIComponent(symbol)+"?limit=20"'),
+            depthIsMandatoryPerSymbol: html.includes("const depth=await getOrderBookDepth(symbol);"),
+            validatesBothBookSides: html.includes("payload.bids") && html.includes("payload.asks"),
+            validatesTimestampAndLatency: html.includes("DEPTH_MAX_AGE_MS") && html.includes("DEPTH_MAX_REQUEST_MS"),
+            validatesSpreadAndTopLevels: html.includes("DEPTH_MAX_SPREAD_BPS") && html.includes("DEPTH_MIN_LEVELS"),
+            failClosedOnIncompleteScan: html.includes("SCAN INCOMPLETE"),
+            familyConsensusUnchanged: html.includes("familyCount>=requiredFamilies"),
+            entryStopTargetsUnchanged: html.includes("const stopDistance=Math.max(i15.atr*1.5,price*.002)") &&
+              html.includes('tp3:direction==="LONG"?entry+3*r:entry-3*r')
+          };
+          for (const [name, ok] of Object.entries(checks)) {
+            console.log(name + ": " + (ok ? "PASS" : "FAIL"));
+            if (!ok) process.exitCode = 1;
+          }
+          NODE
