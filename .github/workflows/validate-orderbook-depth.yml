@@ -1,0 +1,60 @@
+name: SHAKIL order-book gate validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/validate-orderbook-depth.yml"
+  push:
+    branches: ["feat/mandatory-mexc-orderbook-validation"]
+    paths:
+      - "index.html"
+      - ".github/workflows/validate-orderbook-depth.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  orderbook-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate inline JavaScript syntax
+        run: |
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const html = fs.readFileSync("index.html", "utf8");
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+            .map(match => match[1]).filter(source => source.trim());
+          if (!scripts.length) throw new Error("No inline JavaScript found.");
+          scripts.forEach((source, index) => {
+            new Function(source);
+            console.log("Inline script " + (index + 1) + ": syntax OK");
+          });
+          NODE
+      - name: Assert mandatory MEXC depth validation and unchanged signal gates
+        run: |
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const html = fs.readFileSync("index.html", "utf8");
+          const checks = {
+            officialDepthEndpoint: html.includes('API_BASE+"/depth/"+encodeURIComponent(symbol)+"?limit=20"'),
+            depthIsMandatoryPerSymbol: html.includes("const depth=await getOrderBookDepth(symbol);"),
+            validatesBothBookSides: /payload\\.bids/.test(html) && /payload\\.asks/.test(html),
+            validatesTimestampAndLatency: /DEPTH_MAX_AGE_MS/.test(html) && /DEPTH_MAX_REQUEST_MS/.test(html),
+            validatesSpreadAndTopLevels: /DEPTH_MAX_SPREAD_BPS/.test(html) && /DEPTH_MIN_LEVELS/.test(html),
+            failClosedOnIncompleteScan: html.includes("SCAN INCOMPLETE"),
+            familyConsensusUnchanged: html.includes("familyCount>=requiredFamilies"),
+            entryStopTargetsUnchanged: html.includes("const stopDistance=Math.max(i15.atr*1.5,price*.002)") &&
+              html.includes("tp3:direction===\"LONG\"?entry+3*r:entry-3*r")
+          };
+          for (const [name, ok] of Object.entries(checks)) {
+            console.log(name + ": " + (ok ? "PASS" : "FAIL"));
+            if (!ok) process.exitCode = 1;
+          }
+          NODE
