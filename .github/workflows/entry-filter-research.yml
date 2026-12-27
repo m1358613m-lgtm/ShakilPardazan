@@ -3,7 +3,6 @@ name: SHAKIL WHALE HUNTER balanced-family gate validation
 on:
   push:
     branches:
-      - main
       - research-entry-filters-020-6
     paths:
       - ".github/workflows/entry-filter-research.yml"
