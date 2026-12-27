@@ -195,7 +195,7 @@ DATA = داده ناکافی یا کهنه است.<br>
  </div>
  <div class="panel">
   <div class="actions" style="justify-content:space-between;align-items:center;margin-top:0">
-   <h2 style="margin:0">دفتر ثبت سیگنال‌ها</h2><button class="btn" id="historyRefresh" disabled>به‌روزرسانی</button>
+   <h2 style="margin:0">دفتر ثبت سیگنال‌ها</h2><div class="actions" style="margin:0"><button class="btn" id="historyReindex" disabled>بازسازی ایندکس تاریخچه</button><button class="btn" id="historyRefresh" disabled>به‌روزرسانی</button></div>
   </div>
   <div id="historySummary" class="small" style="margin:9px 0">تاریخچه هنوز بارگذاری نشده است.</div>
   <div class="tablewrap">
@@ -1214,6 +1214,7 @@ function setHistorySession(active){
  $("historyLogin").disabled=active;
  $("historyLogout").disabled=!active;
  $("historyRefresh").disabled=!active;
+ $("historyReindex").disabled=!active;
  $("historyPassword").disabled=active;
 }
 function clearHistorySession(message){
@@ -1272,6 +1273,45 @@ async function historyLogout(){
  }catch(_){}
  clearHistorySession("از دفتر تاریخچه خارج شدی.");
  log("نشست تاریخچه بسته شد.");
+}
+async function historyReindex(){
+ if(!historySessionToken||historyBusy)return;
+ if(!confirm("بازسازی ایندکس تاریخچه اجرا شود؟ این عملیات فقط رکوردهای قدیمی را فهرست می‌کند و سیگنال جدیدی نمی‌سازد."))return;
+ historyBusy=true;
+ $("historyReindex").disabled=true;
+ $("historyRefresh").disabled=true;
+ $("historySummary").textContent="بازسازی ایندکس شروع شد...";
+ historyStatus("در حال بازسازی تاریخچه؛ صفحه را نبند.",false);
+ let cursor=null, pages=0, indexed=0, processed=0;
+ try{
+  while(pages<500){
+   const body=cursor?{cursor}:{};
+   const data=await historyRequest("/api/history/reindex",{method:"POST",body});
+   pages++;
+   indexed+=Number(data.indexed)||0;
+   processed+=Number(data.processed)||0;
+   $("historySummary").textContent="بازسازی در حال اجرا: "+pages+" صفحه | "+processed+" رکورد بررسی‌شده | "+indexed+" ایندکس ساخته‌شده.";
+   if(data.complete===true){
+    historyStatus("بازسازی کامل شد؛ تاریخچه اکنون قابل بارگذاری است.",true);
+    $("historySummary").textContent="بازسازی کامل شد: "+processed+" رکورد بررسی‌شده | "+indexed+" ایندکس ساخته‌شده | "+pages+" صفحه.";
+    historyBusy=false;
+    await loadHistory();
+    return;
+   }
+   const next=data.cursor;
+   if(typeof next!=="string"||!next)throw new Error("Worker بازسازی را کامل اعلام نکرد و cursor معتبر برنگرداند.");
+   if(next===cursor)throw new Error("Cursor تکراری دریافت شد؛ برای جلوگیری از حلقه متوقف شد.");
+   cursor=next;
+  }
+  throw new Error("حداکثر ۵۰۰ صفحه رسید؛ بازسازی برای جلوگیری از اجرای نامحدود متوقف شد.");
+ }catch(e){
+  $("historySummary").textContent="بازسازی کامل نشد: "+e.message;
+  historyStatus("خطای بازسازی تاریخچه: "+e.message,false);
+ }finally{
+  historyBusy=false;
+  $("historyReindex").disabled=!historySessionToken;
+  $("historyRefresh").disabled=!historySessionToken;
+ }
 }
 async function loadHistory(){
  if(!historySessionToken||historyBusy)return;
@@ -1396,6 +1436,7 @@ $("scanBtn").onclick=scanMarket;
 $("historyLogin").onclick=historyLogin;
 $("historyLogout").onclick=historyLogout;
 $("historyRefresh").onclick=loadHistory;
+$("historyReindex").onclick=historyReindex;
 $("historyPassword").addEventListener("keydown",e=>{if(e.key==="Enter")historyLogin()});
 $("autoBtn").onclick=startAuto;
 $("stopBtn").onclick=stopAuto;
