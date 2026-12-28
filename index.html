@@ -1011,7 +1011,7 @@ function renderResults(){
   return `<tr>
   <td>${escapeHTML(r.symbol)}</td>
   <td class="${sideClass(r.status)}">${escapeHTML(r.status)}</td>
-  <td>${r.familyCount}/${r.requiredFamilies}</td>
+  <td>${r.familyCount} از ${r.activeFamilyCount} | حداقل ${r.requiredFamilies}</td>
   <td title="${escapeHTML(familyText)}">${escapeHTML(familyText)}</td>
   <td>${fmt(r.price)}</td><td>${fmt(l.entry)}</td><td>${fmt(l.sl)}</td>
   <td>${fmt(l.tp1)}</td><td>${fmt(l.tp2)}</td><td>${fmt(l.tp3)}</td>
@@ -1048,7 +1048,7 @@ function showDetails(r){
   html+=`<div class="cardrow"><b>سطوح معتبر خرید / فروش</b><span>${r.depth.bidLevels} / ${r.depth.askLevels}</span></div>`;
   html+=`<div class="cardrow"><b>عمر Snapshot / زمان دریافت</b><span>${Math.round(r.depth.ageMs)}ms / ${r.depth.requestMs}ms</span></div>`;
  }
- html+=`<div class="cardrow"><b>توافق خانواده‌ها</b><span>${r.familyCount} از ${r.requiredFamilies} | خانواده فعال: ${r.activeFamilyCount}</span></div>`;
+ html+=`<div class="cardrow"><b>توافق خانواده‌ها</b><span>${r.familyCount} از ${r.activeFamilyCount} خانواده هم‌جهت | حداقل لازم: ${r.requiredFamilies}</span></div>`;
  html+=`<div class="cardrow"><b>تصمیم نهایی</b><span>${escapeHTML(r.reason)}</span></div>`;
  html+=`<h3>اندازه‌گیری ماشه ورود ۵ دقیقه‌ای</h3>`;
  if(r.confirm.body!==undefined){
