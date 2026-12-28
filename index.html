@@ -721,6 +721,13 @@ function familyVote(name,engineVotes,enabled){
  const votes=ids.map(id=>({id,...engineVotes[id]}));
  const longs=votes.filter(x=>x.direction==="LONG").length;
  const shorts=votes.filter(x=>x.direction==="SHORT").length;
+ if(name==="VOLUME"){
+  if(longs&&shorts)return {direction:"CONFLICT",reason:"تعارض رأی WHALE و FLOW؛ خانواده حجم تأیید نمی‌شود",votes};
+  if(ids.length!==2)return {direction:"WAIT",reason:"برای تأیید خانواده حجم، هر دو موتور WHALE و FLOW باید فعال باشند",votes};
+  if(longs===2)return {direction:"LONG",reason:"تأیید دو موتوره: WHALE و FLOW هر دو LONG",votes};
+  if(shorts===2)return {direction:"SHORT",reason:"تأیید دو موتوره: WHALE و FLOW هر دو SHORT",votes};
+  return {direction:"WAIT",reason:"تأیید دو موتوره لازم است؛ WHALE و FLOW هم‌جهت نیستند یا یکی WAIT است",votes};
+ }
  if(longs&&shorts)return {direction:"CONFLICT",reason:"تعارض رأی موتورهای خانواده",votes};
  if(longs)return {direction:"LONG",reason:ids.length===1?"رأی تک‌موتوره فعال":"رأی هم‌جهت خانواده",votes};
  if(shorts)return {direction:"SHORT",reason:ids.length===1?"رأی تک‌موتوره فعال":"رأی هم‌جهت خانواده",votes};
