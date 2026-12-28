@@ -628,11 +628,12 @@ function vote(direction,reason,score=0){
 function engineWhale(c){
  const x=c.at(-1),vr=volumeRatio(c),loc=closeLocation(c),body=bodyRatio(x);
  const dir=candleDirection(x);
- if(vr<1.65)return vote("WAIT","حجم غیرعادی نسبت به میانگین دیده نشد",0);
- if(body<.30)return vote("WAIT","حجم بالا است اما بدنه کندل جهت قاطع ندارد",0);
- if(dir==="LONG"&&loc>.70)return vote("LONG","افزایش حجم با بسته‌شدن نزدیک سقف کندل",Math.min(100,vr*25));
- if(dir==="SHORT"&&loc<.30)return vote("SHORT","افزایش حجم با بسته‌شدن نزدیک کف کندل",Math.min(100,vr*25));
- return vote("WAIT","افزایش حجم دیده شد اما جهت آن تأیید نشد",0);
+ const diagnostics={engine:"WHALE",volumeRatio:vr,volumeThreshold:1.65,bodyRatio:body,bodyThreshold:.30,closeLocation:loc,longLocationThreshold:.70,shortLocationThreshold:.30,candleDirection:dir,lastVolume:x.vol,averagePriorVolume:average(c.slice(-21,-1).map(z=>z.vol))};
+ if(vr<1.65)return {...vote("WAIT","حجم غیرعادی نسبت به میانگین دیده نشد",0),diagnostics};
+ if(body<.30)return {...vote("WAIT","حجم بالا است اما بدنه کندل جهت قاطع ندارد",0),diagnostics};
+ if(dir==="LONG"&&loc>.70)return {...vote("LONG","افزایش حجم با بسته‌شدن نزدیک سقف کندل",Math.min(100,vr*25)),diagnostics};
+ if(dir==="SHORT"&&loc<.30)return {...vote("SHORT","افزایش حجم با بسته‌شدن نزدیک کف کندل",Math.min(100,vr*25)),diagnostics};
+ return {...vote("WAIT","افزایش حجم دیده شد اما جهت آن تأیید نشد",0),diagnostics};
 }
 
 /* ENGINE 2: ORDER FLOW approximation */
@@ -645,9 +646,10 @@ function engineFlow(c){
   total+=x.vol;
  }
  const imbalance=signed/Math.max(total,1e-12);
- if(imbalance>.18)return vote("LONG","غلبه فشار خرید در توزیع حجم کندل‌ها",imbalance*100);
- if(imbalance<-.18)return vote("SHORT","غلبه فشار فروش در توزیع حجم کندل‌ها",Math.abs(imbalance)*100);
- return vote("WAIT","عدم‌تعادل حجمی کافی نیست",Math.abs(imbalance)*100);
+ const diagnostics={engine:"FLOW",lookbackCandles:recent.length,imbalance,threshold:.18,totalVolume:total,signedVolume:signed,method:"candle_close_location_volume_proxy",isActualTradeSideFlow:false};
+ if(imbalance>.18)return {...vote("LONG","غلبه فشار خرید در توزیع حجم کندل‌ها",imbalance*100),diagnostics};
+ if(imbalance<-.18)return {...vote("SHORT","غلبه فشار فروش در توزیع حجم کندل‌ها",Math.abs(imbalance)*100),diagnostics};
+ return {...vote("WAIT","عدم‌تعادل حجمی کافی نیست",Math.abs(imbalance)*100),diagnostics};
 }
 
 /* ENGINE 3: LIQUIDITY */
@@ -1072,6 +1074,18 @@ function showDetails(r){
  html+="<h3>رأی خام موتورها</h3>";
  for(const [name,v] of Object.entries(r.votes)){
   html+=`<div class="cardrow"><b>${ENGINE_NAMES[name]}</b><span class="${sideClass(v.direction)}">${escapeHTML(v.direction)} — ${escapeHTML(v.reason)}</span></div>`;
+ }
+ html+="<h3>اندازه‌گیری تشخیصی خانواده حجم</h3>";
+ const whale=r.votes.WHALE?.diagnostics,flow=r.votes.FLOW?.diagnostics;
+ if(whale){
+  html+="<div class='cardrow'><b>WHALE | نسبت حجم / حداقل ۱٫۶۵</b><span>"+fmt(whale.volumeRatio,3)+" / "+(whale.volumeRatio>=whale.volumeThreshold?"قبول":"رد")+"</span></div>";
+  html+="<div class='cardrow'><b>WHALE | نسبت بدنه / حداقل ۰٫۳۰</b><span>"+fmt(whale.bodyRatio,3)+" / "+(whale.bodyRatio>=whale.bodyThreshold?"قبول":"رد")+"</span></div>";
+  html+="<div class='cardrow'><b>WHALE | محل بسته‌شدن (۰ کف تا ۱ سقف)</b><span>"+fmt(whale.closeLocation,3)+" | جهت کندل: "+escapeHTML(whale.candleDirection)+"</span></div>";
+ }
+ if(flow){
+  html+="<div class='cardrow'><b>FLOW | عدم‌تعادل ۱۲ کندل / آستانه ±۰٫۱۸</b><span>"+fmt(flow.imbalance,4)+" / "+(flow.imbalance>.18?"LONG":flow.imbalance<-.18?"SHORT":"WAIT")+"</span></div>";
+  html+="<div class='cardrow'><b>FLOW | حجم کل / حجم علامت‌دار</b><span>"+fmt(flow.totalVolume,3)+" / "+fmt(flow.signedVolume,3)+"</span></div>";
+  html+="<div class='cardrow'><b>FLOW | روش اندازه‌گیری</b><span>تخمین از محل بسته‌شدن کندل و حجم؛ نه جریان واقعی سمت خریدار/فروشنده</span></div>";
  }
  html+="<h3>اندازه‌گیری تشخیصی خانواده ساختار</h3>";
  const liq=r.votes.LIQ?.diagnostics,smc=r.votes.SMC?.diagnostics;
