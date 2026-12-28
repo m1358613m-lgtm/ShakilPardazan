@@ -655,12 +655,16 @@ function engineLiquidity(c){
  const last=c.at(-1),prior=c.slice(-13,-1);
  const high=Math.max(...prior.map(x=>x.high));
  const low=Math.min(...prior.map(x=>x.low));
- const a=atr(c);
- const bullish=last.low<low&&last.close>low&&last.close>last.open&&bodyRatio(last)>.25;
- const bearish=last.high>high&&last.close<high&&last.close<last.open&&bodyRatio(last)>.25;
- if(bullish&&a>0)return vote("LONG","شکار نقدینگی زیر کف اخیر و بازپس‌گیری سطح",75);
- if(bearish&&a>0)return vote("SHORT","شکار نقدینگی بالای سقف اخیر و بازپس‌گیری سطح",75);
- return vote("WAIT","بازپس‌گیری معتبر سقف یا کف اخیر تأیید نشد",0);
+ const a=atr(c),body=bodyRatio(last);
+ const sweepLow=last.low<low,reclaimLow=last.close>low,bullCandle=last.close>last.open;
+ const sweepHigh=last.high>high,reclaimHigh=last.close<high,bearCandle=last.close<last.open;
+ const bodyPass=body>.25;
+ const bullish=sweepLow&&reclaimLow&&bullCandle&&bodyPass;
+ const bearish=sweepHigh&&reclaimHigh&&bearCandle&&bodyPass;
+ const diagnostics={engine:"LIQ",priorHigh:high,priorLow:low,lastHigh:last.high,lastLow:last.low,lastClose:last.close,bodyRatio:body,bodyThreshold:.25,sweepLow,reclaimLow,bullCandle,sweepHigh,reclaimHigh,bearCandle,bodyPass,atrValid:a>0};
+ if(bullish&&a>0)return {...vote("LONG","شکار نقدینگی زیر کف اخیر و بازپس‌گیری سطح",75),diagnostics};
+ if(bearish&&a>0)return {...vote("SHORT","شکار نقدینگی بالای سقف اخیر و بازپس‌گیری سطح",75),diagnostics};
+ return {...vote("WAIT","بازپس‌گیری معتبر سقف یا کف اخیر تأیید نشد",0),diagnostics};
 }
 
 /* ENGINE 4: SMART MONEY / ICT */
@@ -669,13 +673,15 @@ function engineSMC(c){
  const high=Math.max(...prior.map(x=>x.high));
  const low=Math.min(...prior.map(x=>x.low));
  const a=atr(c);
- if(!a)return vote("WAIT","ATR معتبر نیست",0);
+ if(!a)return {...vote("WAIT","ATR معتبر نیست",0),diagnostics:{engine:"SMC",atrValid:false,priorHigh:high,priorLow:low}};
  const displacement=Math.abs(last.close-last.open)/a;
- if(last.close>high&&last.close>last.open&&displacement>.45)
-  return vote("LONG","شکست ساختار صعودی همراه با کندل جابه‌جایی",80);
- if(last.close<low&&last.close<last.open&&displacement>.45)
-  return vote("SHORT","شکست ساختار نزولی همراه با کندل جابه‌جایی",80);
- return vote("WAIT","شکست ساختار و جابه‌جایی معتبر هم‌زمان مشاهده نشد",0);
+ const bullishBreak=last.close>high,bearishBreak=last.close<low;
+ const bullishCandle=last.close>last.open,bearishCandle=last.close<last.open;
+ const displacementPass=displacement>.45;
+ const diagnostics={engine:"SMC",priorHigh:high,priorLow:low,lastClose:last.close,atr:a,displacement,displacementThreshold:.45,bullishBreak,bullishCandle,bearishBreak,bearishCandle,displacementPass,atrValid:true};
+ if(bullishBreak&&bullishCandle&&displacementPass)return {...vote("LONG","شکست ساختار صعودی همراه با کندل جابه‌جایی",80),diagnostics};
+ if(bearishBreak&&bearishCandle&&displacementPass)return {...vote("SHORT","شکست ساختار نزولی همراه با کندل جابه‌جایی",80),diagnostics};
+ return {...vote("WAIT","شکست ساختار و جابه‌جایی معتبر هم‌زمان مشاهده نشد",0),diagnostics};
 }
 
 /* ENGINE 5: MULTI-TIMEFRAME TREND */
@@ -1066,6 +1072,20 @@ function showDetails(r){
  html+="<h3>رأی خام موتورها</h3>";
  for(const [name,v] of Object.entries(r.votes)){
   html+=`<div class="cardrow"><b>${ENGINE_NAMES[name]}</b><span class="${sideClass(v.direction)}">${escapeHTML(v.direction)} — ${escapeHTML(v.reason)}</span></div>`;
+ }
+ html+="<h3>اندازه‌گیری تشخیصی خانواده ساختار</h3>";
+ const liq=r.votes.LIQ?.diagnostics,smc=r.votes.SMC?.diagnostics;
+ if(liq){
+  html+="<div class='cardrow'><b>LIQ | سقف / کف ۱۲ کندل قبل</b><span>"+fmt(liq.priorHigh)+" / "+fmt(liq.priorLow)+"</span></div>";
+  html+="<div class='cardrow'><b>LIQ | کف‌شکنی / بازپس‌گیری / کندل صعودی</b><span>"+[liq.sweepLow,liq.reclaimLow,liq.bullCandle].map(x=>x?"بله":"خیر").join(" / ")+"</span></div>";
+  html+="<div class='cardrow'><b>LIQ | سقف‌شکنی / بازپس‌گیری / کندل نزولی</b><span>"+[liq.sweepHigh,liq.reclaimHigh,liq.bearCandle].map(x=>x?"بله":"خیر").join(" / ")+"</span></div>";
+  html+="<div class='cardrow'><b>LIQ | نسبت بدنه / حداقل ۰٫۲۵</b><span>"+fmt(liq.bodyRatio,3)+" / "+(liq.bodyPass?"قبول":"رد")+"</span></div>";
+ }
+ if(smc){
+  html+="<div class='cardrow'><b>SMC | سقف / کف ۱۵ کندل قبل</b><span>"+fmt(smc.priorHigh)+" / "+fmt(smc.priorLow)+"</span></div>";
+  html+="<div class='cardrow'><b>SMC | شکست صعودی / کندل صعودی</b><span>"+[smc.bullishBreak,smc.bullishCandle].map(x=>x?"بله":"خیر").join(" / ")+"</span></div>";
+  html+="<div class='cardrow'><b>SMC | شکست نزولی / کندل نزولی</b><span>"+[smc.bearishBreak,smc.bearishCandle].map(x=>x?"بله":"خیر").join(" / ")+"</span></div>";
+  html+="<div class='cardrow'><b>SMC | جابه‌جایی / حداقل ۰٫۴۵ ATR</b><span>"+fmt(smc.displacement,3)+" / "+(smc.displacementPass?"قبول":"رد")+"</span></div>";
  }
  html+="<h3>زمان و کیفیت داده؛ فقط کندل‌های بسته‌شده</h3>";
  for(const [tf,c] of Object.entries(r.candles)){
