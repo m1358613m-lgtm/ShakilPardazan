@@ -3,7 +3,9 @@ const fs = require("node:fs");
 
 const PAGE_URL = process.env.PAGES_URL || "https://m1358613m-lgtm.github.io/ShakilWhaleHunter/";
 const OUTPUT = process.env.OUTPUT_FILE || "scheduled-status.json";
-const SCAN_SYMBOLS = Math.max(5, Math.min(100, Number(process.env.SCAN_SYMBOLS) || 100));
+const SCAN_SYMBOLS = Math.max(5, Math.min(40, Number(process.env.SCAN_SYMBOLS) || 15));
+const SCAN_MIN_FAMILIES = Number(process.env.SCAN_MIN_FAMILIES) === 4 ? 4 : 3;
+const SCAN_MIN_STRENGTH = Math.max(40, Math.min(90, Number(process.env.SCAN_MIN_STRENGTH) || 55));
 const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
 
 (async () => {
@@ -27,7 +29,9 @@ const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
     runId: process.env.GITHUB_RUN_ID || null,
     runNumber: process.env.GITHUB_RUN_NUMBER || null,
     runAttempt: process.env.GITHUB_RUN_ATTEMPT || null,
+    schemaVersion: 2,
     requestedSymbols: SCAN_SYMBOLS,
+    scanConfig: { minFamilies: SCAN_MIN_FAMILIES, minStrength: SCAN_MIN_STRENGTH, activeFamilyNames: [], activeFamilyCount: 0 },
     universeMode: SCAN_UNIVERSE,
     marketSelection: null,
     status: "error",
@@ -86,14 +90,15 @@ const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
     await page.locator("#scanInterval").waitFor({ state: "visible", timeout: 30000 });
 
     await page.locator("#maxSymbols").fill(String(SCAN_SYMBOLS));
-    await page.locator("#minFamilies").selectOption("2");
-    await page.locator("#scanInterval").fill("900");
+    await page.locator("#minFamilies").selectOption(String(SCAN_MIN_FAMILIES));
+    await page.locator("#minStrength").fill(String(SCAN_MIN_STRENGTH));
+    await page.locator("#scanInterval").fill("180");
 
     await page.locator("#scanBtn").click();
     await page.waitForFunction(() => {
       const t = document.querySelector("#scanStatus")?.innerText || "";
       return t.includes("پایان موفق") ||
-        t.includes("پایان با خطا/داده ناقص") ||
+        t.includes("پایان ناقص") ||
         t.includes("خطا:");
     }, undefined, { timeout: 12 * 60 * 1000 });
 
@@ -153,6 +158,37 @@ const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
         errorBreakdown[category] = (errorBreakdown[category] || 0) + 1;
       }
       const rawResults = typeof results !== "undefined" && Array.isArray(results) ? results : [];
+      const signals = rawResults.filter(x => x && (x.status === "LONG" || x.status === "SHORT"))
+        .map(x => ({
+          symbol: x.symbol,
+          direction: x.status,
+          price: x.price,
+          familyCount: x.familyCount,
+          activeFamilyCount: x.activeFamilyCount,
+          requiredFamilies: x.requiredFamilies,
+          strength: x.strength,
+          reason: x.reason,
+          families: x.families,
+          confirm: x.confirm ? {
+            ok: x.confirm.ok === true,
+            reason: x.confirm.reason || "",
+            trigger: x.confirm.trigger || null,
+            ratio: x.confirm.ratio,
+            minStrength: x.confirm.minStrength
+          } : null,
+          levels: x.levels ? {
+            entry: x.levels.entry,
+            sl: x.levels.sl,
+            tp1: x.levels.tp1,
+            tp2: x.levels.tp2,
+            tp3: x.levels.tp3
+          } : null,
+          updated: x.updated || null,
+          dataCheckedAt: x.dataCheckedAt || null,
+          quoteSnapshot: x.quoteSnapshot || null
+        }));
+      const activeFamilyNames = Object.keys(rawResults[0]?.families || {})
+        .filter(name => rawResults[0]?.families?.[name]?.direction !== "OFF");
       const quoteAudit = rawResults
         .filter(x => x && (x.status === "LONG" || x.status === "SHORT" ||
           (Number(x.familyCount) >= 2 && Number(x.strength) >= 60)))
@@ -213,6 +249,13 @@ const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
       const shadow6BarWouldPassCount = rawResults.filter(x => x?.confirm?.shadow6BarWouldPass).length;
       return {
         scanStatus: text("scanStatus"),
+        scanConfig: {
+          minFamilies: Number(document.querySelector("#minFamilies")?.value) || SCAN_MIN_FAMILIES,
+          minStrength: Number(document.querySelector("#minStrength")?.value) || SCAN_MIN_STRENGTH,
+          activeFamilyNames,
+          activeFamilyCount: Number(rawResults[0]?.activeFamilyCount) || activeFamilyNames.length
+        },
+        signals: scanFinished ? signals : [],
         shadow6BarBreakoutCount: scanFinished ? shadow6BarBreakoutCount : 0,
         shadow6BarWouldPassCount: scanFinished ? shadow6BarWouldPassCount : 0,
         shadowCandidates: scanFinished ? shadowCandidates : [],
@@ -245,7 +288,8 @@ const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
 
     Object.assign(report, data);
     report.scannedAt = new Date().toISOString();
-    report.status = data.scanStatus.includes("پایان موفق") ? "success" : "error";
+    report.status = data.scanStatus.includes("پایان موفق") && data.errorCount === 0 ? "success" : "error";
+    report.signalCount = Array.isArray(data.signals) ? data.signals.length : 0;
   } catch (error) {
     report.error = String(error?.stack || error);
     report.errorDetails = [String(error?.message || error)];
