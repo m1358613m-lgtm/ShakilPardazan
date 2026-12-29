@@ -9,6 +9,7 @@ on:
         type: choice
         options:
           - manual
+          - cloudflare_scheduler
         default: manual
 
 permissions:
@@ -40,11 +41,14 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
 
-      - name: Run 100-symbol market scan
+      - name: Run four-family market scan (15 symbols)
         run: node scripts/remote-scan.cjs
         env:
           PAGES_URL: https://m1358613m-lgtm.github.io/ShakilWhaleHunter/
           SCAN_TRIGGER_SOURCE: ${{ inputs.trigger_source || 'manual' }}
+          SCAN_SYMBOLS: "15"
+          SCAN_MIN_FAMILIES: "3"
+          SCAN_MIN_STRENGTH: "55"
 
       - name: Publish latest scan report to Pages branch
         if: always()
