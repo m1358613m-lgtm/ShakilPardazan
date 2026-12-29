@@ -3634,7 +3634,7 @@ function renderResults(){
 
  body.innerHTML=results.map((r,i)=>{
   const familyText=Object.entries(r.families)
-   .map(([k,v])=>k==="ENTRY"?"ENTRY (فقط تأیید ورود):"+v.direction:k+":"+v.direction)
+   .map(([k,v])=>k+":"+v.direction)
    .join(" | ");
 
   const l=r.levels;
