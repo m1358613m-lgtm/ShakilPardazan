@@ -139,7 +139,7 @@ const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
         ? errorText.split("\n").filter(Boolean).filter(message => !message.includes("هنوز اسکن انجام نشده است")) : [];
       const terminalStatus = text("scanStatus");
       const scanCompleted = terminalStatus.includes("پایان موفق");
-      const scanFinished = scanCompleted || terminalStatus.includes("پایان با خطا/داده ناقص");
+      const scanFinished = scanCompleted || terminalStatus.includes("پایان ناقص") || terminalStatus.startsWith("خطا:");
       const staleDepthAges = errors.map(message => {
         const match = String(message).match(/snapshot برابر (-?\d+(?:\.\d+)?)ms/);
         return match ? Number(match[1]) : null;
@@ -263,7 +263,7 @@ const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
         quoteAudit: scanFinished ? quoteAudit : [],
         marketSelection: window.__WH_MOVER_META || null,
         scanProgress: text("scanProgress"),
-        requestedSymbols: Number(text("statSymbols")) || 100,
+        actualSymbols: Number(text("statSymbols")) || 0,
         successfulSymbols: scanFinished ? rows.filter(r => r.length > 1 && !r.join(" ").includes("داده‌ای برای نمایش")).length : 0,
         errorCount: scanFinished ? (Number(text("statErrors")) || errors.length) : Math.max(1, errors.length),
         signalCount: scanFinished ? (Number(text("statSignals")) || 0) : 0,
@@ -282,7 +282,7 @@ const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
           maxMs: staleTradeAges[staleTradeAges.length - 1]
         } : null,
         nearCandidates: scanFinished ? nearCandidates.slice(0, 100) : [],
-        rows: scanFinished ? rows.slice(0, 100).map(r => r.slice(0, 13)) : []
+        rows: scanFinished ? rows.slice(0, 100).map(r => r.slice(0, 14)) : []
       };
     });
 
