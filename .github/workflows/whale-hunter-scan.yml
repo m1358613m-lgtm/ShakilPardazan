@@ -36,6 +36,11 @@ jobs:
           node-version: "24"
           package-manager-cache: false
 
+      - name: Validate JavaScript syntax
+        run: |
+          node --check scripts/remote-scan.cjs
+          node --check cloudflare-scheduler/worker.js
+
       - name: Install browser automation
         run: |
           npm install --no-save playwright
