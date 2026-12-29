@@ -134,7 +134,8 @@ async function processLatestReport(env) {
     const signal = result.signal;
     stats.qualified++;
     const dedupeKey = "signal:v2:" + signal.symbol + ":" + signal.direction;
-    const previousRaw = await env.ALERT_STATE.get(dedupeKey);
+    const previousRaw = await env.ALERT_STATE.get(dedupeKey) ||
+      await env.ALERT_STATE.get("signal:" + signal.symbol + ":" + signal.direction);
     if (previousRaw) {
       try {
         const previous = JSON.parse(previousRaw);
@@ -272,7 +273,7 @@ function formatSignalMessage(signal, scannedAt) {
     "فاصله ورود از بازار: " + signal.entryDeviationPct.toFixed(3) + "%",
     "",
     "زمان اسکن: " + time,
-    "اطلاع‌رسانی בלבד؛ هیچ سفارشی خودکار اجرا نمی‌شود."
+    "این پیام فقط اطلاع‌رسانی است؛ هیچ سفارشی خودکار اجرا نمی‌شود."
   ].join("\n");
 }
 
