@@ -1705,7 +1705,7 @@ function entryConfirmation(direction,c5,trendAligned,strength,minStrength,scalpV
   const distance=marketValid?Math.abs(Number(marketPrice)-entry)/a:Infinity;
   const marketFallback=marketValid&&(direction==="LONG"?Number(marketPrice)>x.level:direction==="SHORT"?Number(marketPrice)<x.level:false)&&Math.abs(Number(marketPrice)-x.level)/a<=MAX_MARKET_ENTRY_CHASE_ATR;
   const reachable=(sideValid&&distance<=1.5)||marketFallback;
-  return {bars:x.bars,breakout:x.passed,entry,zone,sideValid,inside,gap,distance,reachable,marketFallback,wouldPass:familyCount>=2&&x.passed&&ratio>=.15&&trendAligned&&strength>=minStrength&&(scalpDirection==="OFF"||scalpDirection===direction)&&reachable};
+  return {bars:x.bars,breakout:x.passed,entry,zone,sideValid,inside,gap,distance,reachable,marketFallback,wouldPass:familyCount>=3&&x.passed&&ratio>=.15&&trendAligned&&strength>=minStrength&&(scalpDirection==="OFF"||scalpDirection===direction)&&reachable};
  });
  const shadowByBars=Object.fromEntries(shadowChecks.map(x=>[x.bars,x]));
  const metrics={...baseMetrics,body,atr:a,ratio,ema20:e20,emaDistanceATR,pullbackLookbackCandles:pullbackLookback,pullbackTouchBarsAgo,pullbackTouchToleranceATR,maxPullbackReclaimDistanceATR,priorCandleCount:selectedBreakout?.bars??6,priorWindowStart,priorWindowEnd,priorHigh:high12,priorLow:low12,breakoutReference,breakoutDistance,breakoutDistancePct,breakoutDistanceATR,lastCandleTime,lastCandleCloseTime,breakout,pullback,trigger,requiredBodyATR:.15,setupType,breakoutBars:selectedBreakout?.bars??null,breakoutChecks,referenceLevel,limitEntry,entryZone,limitGapPct,limitDistanceATR,limitReachable,marketEntryEligible,candleOpen:last.open,candleClose:last.close,candleHigh:last.high,candleLow:last.low,candleDirection,aboveEma20,belowEma20,bodyPass:ratio>=.15,trendAligned,strength,minStrength,scalpDirection,shadowPriorCandleCount:6,shadowPriorHigh6:breakoutChecks.find(x=>x.bars===6).high,shadowPriorLow6:breakoutChecks.find(x=>x.bars===6).low,shadowBreakout6:shadowByBars[6].breakout,shadowRequiredBodyATR:.15,shadowBodyPass15:ratio>=.15,shadowReference6:shadowByBars[6].bars?breakoutChecks.find(x=>x.bars===6).level:null,shadowLimitEntry6:shadowByBars[6].entry,shadowEntryZone6:shadowByBars[6].zone,shadowLimitSideValid6:shadowByBars[6].sideValid,shadowPriceInsideEntryZone6:shadowByBars[6].inside,shadowLimitGapPct6:shadowByBars[6].gap,shadowLimitDistanceATR6:shadowByBars[6].distance,shadowLimitReachable6:shadowByBars[6].reachable,shadowFamilyCount:familyCount,shadow6BarWouldPass:shadowByBars[6].wouldPass,shadow4BarWouldPass:shadowByBars[4].wouldPass,shadow5BarWouldPass:shadowByBars[5].wouldPass};
@@ -3306,7 +3306,7 @@ async function scanMarket(){
   results.sort((a,b)=>{
    const rank=x=>
     x.status==="LONG"||x.status==="SHORT"?3:
-    x.familyCount>=2?2:1;
+    x.familyCount>=3?2:1;
 
    return rank(b)-rank(a)||b.strength-a.strength;
   });
