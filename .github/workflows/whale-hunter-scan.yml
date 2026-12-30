@@ -55,11 +55,11 @@ jobs:
           SCAN_MIN_FAMILIES: "3"
           SCAN_MIN_STRENGTH: "55"
 
-      - name: Publish latest scan report to Pages branch
+      - name: Publish latest scan report to GitHub Pages source branch (main)
         if: always()
         uses: actions/checkout@v7
         with:
-          ref: data-quality-fix
+          ref: main
           path: pages
           token: ${{ secrets.GITHUB_TOKEN }}
 
