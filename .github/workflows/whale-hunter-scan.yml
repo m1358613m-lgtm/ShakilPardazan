@@ -48,12 +48,12 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
 
-      - name: Run three-family market scan with SCALP entry gate (15 symbols)
+      - name: Run three-family market scan with SCALP entry gate (20 symbols)
         run: node scripts/remote-scan.cjs
         env:
           PAGES_URL: https://m1358613m-lgtm.github.io/ShakilWhaleHunter/
           SCAN_TRIGGER_SOURCE: ${{ inputs.trigger_source || 'manual' }}
-          SCAN_SYMBOLS: "15"
+          SCAN_SYMBOLS: "20"
           SCAN_MIN_FAMILIES: "3"
           SCAN_MIN_STRENGTH: "55"
 
