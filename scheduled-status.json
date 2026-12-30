@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "status": "not_ready",
+  "scannedAt": null,
+  "runId": "bootstrap",
+  "errorCount": 0,
+  "signalCount": 0,
+  "scanConfig": {
+    "minFamilies": 3,
+    "minStrength": 55,
+    "activeFamilyNames": [],
+    "activeFamilyCount": 0
+  },
+  "signals": [],
+  "rows": [],
+  "note": "Placeholder only. Replaced by the first completed scheduled scan."
+}
