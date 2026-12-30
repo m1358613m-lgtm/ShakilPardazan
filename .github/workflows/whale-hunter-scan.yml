@@ -39,7 +39,9 @@ jobs:
       - name: Validate JavaScript syntax
         run: |
           node --check scripts/remote-scan.cjs
+          node --check scripts/three-family-model-tests.cjs
           node --check cloudflare-scheduler/worker.js
+          node scripts/three-family-model-tests.cjs
 
       - name: Install browser automation
         run: |
