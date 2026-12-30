@@ -213,14 +213,14 @@ main,.page,.panel{min-width:0;max-width:100%}
 <div class="panel">
 <h2>تنظیمات اسکن بازار</h2>
 <div class="grid">
-<div><label>تعداد نماد</label><input id="maxSymbols" type="number" min="5" max="100" value="100"></div>
+<div><label>تعداد نماد</label><input id="maxSymbols" type="number" min="5" max="40" value="15"></div>
 <div><label>حداقل خانواده مستقل</label>
 <select id="minFamilies">
-<option value="2" selected>2 از 3</option>
-<option value="3">3 از 3</option>
+<option value="3" selected>3 از 4</option>
+<option value="4">4 از 4</option>
 </select></div>
 <div><label>فاصله اسکن خودکار</label><input id="scanInterval" type="number" min="900" max="1800" step="900" value="900"><div class="small">۱۵ دقیقه؛ هم‌تراز با دقیقه‌های ۰۰، ۱۵، ۳۰ و ۴۵</div></div>
-<div><label>حداقل قدرت روند</label><input id="minStrength" type="number" min="60" max="90" value="60"></div>
+<div><label>حداقل قدرت روند</label><input id="minStrength" type="number" min="40" max="90" value="55"></div>
 </div>
 <div class="actions">
 <button class="btn primary" id="scanBtn">اسکن بازار</button>
@@ -341,10 +341,10 @@ main,.page,.panel{min-width:0;max-width:100%}
 خانواده حجم = Whale + Order Flow<br>
 خانواده ساختار = Liquidity + Smart Money<br>
 خانواده روند = Trend Hunter<br>
-Precision Scalper به‌صورت پیش‌فرض خاموش است؛ هر زمان خواستی از همین گزینه دستی فعالش کن. در حالت خاموش، ماشه ورود با شروط کندل بسته‌شده و فیلترهای اصلی بررسی می‌شود. SCALP رأی مستقل به توافق خانواده‌ها اضافه نمی‌کند.
+Precision Scalper به‌صورت پیش‌فرض خاموش است؛ هر زمان خواستی از همین گزینه دستی فعالش کن. در حالت خاموش، ماشه ورود با شروط کندل بسته‌شده و فیلترهای اصلی بررسی می‌شود. SCALP خانواده مستقل ENTRY است و رأی آن در توافق چهارخانواده‌ای محاسبه می‌شود.
 </p>
 <p class="small">
-برای منطق ۲ از ۳، هر سه خانواده مستقل باید فعال باشند؛ اما لازم نیست هر سه خانواده رأی جهت‌دار بدهند.
+برای منطق ۳ از ۴ یا ۴ از ۴، هر چهار خانواده مستقل باید فعال باشند؛ اما لازم نیست هر چهار خانواده رأی جهت‌دار بدهند.
 اگر دو موتور یک خانواده خلاف جهت رأی دهند، آن خانواده CONFLICT می‌شود.
 رأی تک‌موتوره فقط زمانی محاسبه می‌شود که موتور هم‌خانواده غیرفعال یا بدون رأی جهت‌دار باشد.
 هر رأی مخالف معتبر بین خانواده‌ها، سیگنال را رد می‌کند.
@@ -357,10 +357,10 @@ Precision Scalper به‌صورت پیش‌فرض خاموش است؛ هر زم�
 NO SETUP = شروط کامل نیستند.<br>
 CONFLICT = خانواده‌های مستقل یا موتورهای هم‌خانواده جهت مخالف دارند.<br>
 DATA = داده ناکافی یا کهنه است.<br>
-توافق اصلی فقط از سه خانواده حجم، ساختار و روند محاسبه می‌شود.<br>
-حداقل توافق پیش‌فرض ۲ خانواده از ۳ خانواده مستقل است.<br>
-قدرت روند کمتر از ۶۰ از ۱۰۰ پذیرفته نمی‌شود.<br>
-SCALP رأی مستقل نیست؛ فقط زمان ورود را تأیید می‌کند.<br>
+توافق اصلی از چهار خانواده حجم، ساختار، روند و ورود محاسبه می‌شود.<br>
+حداقل توافق پیش‌فرض ۳ خانواده از ۴ خانواده مستقل است.<br>
+قدرت روند کمتر از ۵۵ از ۱۰۰ پذیرفته نمی‌شود.<br>
+SCALP به‌عنوان خانواده ENTRY رأی مستقل دارد و ماشه ورود نیز جداگانه تأیید می‌شود.<br>
 کندل بسته‌شده ۵ دقیقه، تازگی داده و فاصله قیمت بازار تا ورود پیشنهادی بررسی می‌شوند.<br>
 نسبت سود به زیان هدف دوم پس از هزینه رفت‌وبرگشت باید حداقل ۱٫۵ باشد و سود خالص هدف اول نیز باید مثبت باشد.
 </p>
@@ -529,7 +529,7 @@ const ENGINE_SCORE_HORIZON=900000;
 const TRACKER_MAX_AGE=24*60*60*1000;
 const LATE_ENTRY_LIMIT=.30; // legacy tracker/report compatibility only; no longer gates new entries
 const MAX_MARKET_ENTRY_CHASE_ATR=.50;
-const MIN_TREND_STRENGTH=60;
+const MIN_TREND_STRENGTH=55;
 const MIN_NET_RR_TP2=1.5;
 
 const TF={
@@ -557,7 +557,7 @@ const FAMILIES={
  ENTRY:["SCALP"]
 };
 
-const EVIDENCE_FAMILIES=["VOLUME","STRUCTURE","TREND"];
+const EVIDENCE_FAMILIES=["VOLUME","STRUCTURE","TREND","ENTRY"];
 
 let results=[],autoTimer=null,autoRunning=false,scanning=false,customScanning=false,lastCustomAnalysis=null;
 let connectionTesting=false,diagnostics=[],lastScanAt=null,lastMarketData=[],lastScanErrors=[],lastScanNotAnalyzedSymbols=[];
@@ -1583,50 +1583,21 @@ function engineScalp(c5,c15){
 /* FAMILY CONSENSUS */
 function familyVote(name,engineVotes,enabled){
  const ids=FAMILIES[name].filter(x=>enabled.includes(x));
-
- if(!ids.length){
-  return {direction:"OFF",reason:"خانواده غیرفعال",votes:[]};
- }
-
+ if(!ids.length)return {direction:"OFF",reason:"خانواده غیرفعال",votes:[]};
  const votes=ids.map(id=>({id,...engineVotes[id]}));
  const longs=votes.filter(x=>x.direction==="LONG").length;
  const shorts=votes.filter(x=>x.direction==="SHORT").length;
-
- if(longs&&shorts){
-  return {direction:"CONFLICT",reason:"تعارض رأی موتورهای خانواده",votes};
+ if(name==="VOLUME"){
+  if(longs&&shorts)return {direction:"CONFLICT",reason:"تعارض رأی WHALE و FLOW؛ خانواده حجم تأیید نمی‌شود",votes};
+  if(ids.length!==2)return {direction:"WAIT",reason:"برای تأیید خانواده حجم، هر دو موتور WHALE و FLOW باید فعال باشند",votes};
+  if(longs===2)return {direction:"LONG",reason:"تأیید دو موتوره: WHALE و FLOW هر دو LONG",votes};
+  if(shorts===2)return {direction:"SHORT",reason:"تأیید دو موتوره: WHALE و FLOW هر دو SHORT",votes};
+  return {direction:"WAIT",reason:"تأیید دو موتوره لازم است؛ WHALE و FLOW هم‌جهت نیستند یا یکی WAIT است",votes};
  }
-
- if(longs){
-  const directional=longs;
-  return {
-   direction:"LONG",
-   reason:ids.length===1?
-    "رأی تک‌موتوره فعال":
-    directional===ids.length?
-     "هر دو موتور خانواده هم‌جهت هستند":
-     "یک موتور رأی LONG داده و موتور دیگر رأی جهت‌دار مخالفی ندارد",
-   votes
-  };
- }
-
- if(shorts){
-  const directional=shorts;
-  return {
-   direction:"SHORT",
-   reason:ids.length===1?
-    "رأی تک‌موتوره فعال":
-    directional===ids.length?
-     "هر دو موتور خانواده هم‌جهت هستند":
-     "یک موتور رأی SHORT داده و موتور دیگر رأی جهت‌دار مخالفی ندارد",
-   votes
-  };
- }
-
- return {
-  direction:"WAIT",
-  reason:"هیچ موتور خانواده رأی جهت‌دار نداده است",
-  votes
- };
+ if(longs&&shorts)return {direction:"CONFLICT",reason:"تعارض رأی موتورهای خانواده",votes};
+ if(longs)return {direction:"LONG",reason:ids.length===1?"رأی تک‌موتوره فعال":"رأی هم‌جهت خانواده",votes};
+ if(shorts)return {direction:"SHORT",reason:ids.length===1?"رأی تک‌موتوره فعال":"رأی هم‌جهت خانواده",votes};
+ return {direction:"WAIT",reason:"هیچ موتور خانواده رأی جهت‌دار نداده است",votes};
 }
 
 /* TREND STRENGTH */
@@ -1734,7 +1705,7 @@ function entryConfirmation(direction,c5,trendAligned,strength,minStrength,scalpV
   const distance=marketValid?Math.abs(Number(marketPrice)-entry)/a:Infinity;
   const marketFallback=marketValid&&(direction==="LONG"?Number(marketPrice)>x.level:direction==="SHORT"?Number(marketPrice)<x.level:false)&&Math.abs(Number(marketPrice)-x.level)/a<=MAX_MARKET_ENTRY_CHASE_ATR;
   const reachable=(sideValid&&distance<=1.5)||marketFallback;
-  return {bars:x.bars,breakout:x.passed,entry,zone,sideValid,inside,gap,distance,reachable,marketFallback,wouldPass:familyCount>=2&&x.passed&&ratio>=.15&&trendAligned&&strength>=minStrength&&(scalpDirection==="OFF"||scalpDirection===direction)&&reachable};
+  return {bars:x.bars,breakout:x.passed,entry,zone,sideValid,inside,gap,distance,reachable,marketFallback,wouldPass:familyCount>=3&&x.passed&&ratio>=.15&&trendAligned&&strength>=minStrength&&(scalpDirection==="OFF"||scalpDirection===direction)&&reachable};
  });
  const shadowByBars=Object.fromEntries(shadowChecks.map(x=>[x.bars,x]));
  const metrics={...baseMetrics,body,atr:a,ratio,ema20:e20,emaDistanceATR,pullbackLookbackCandles:pullbackLookback,pullbackTouchBarsAgo,pullbackTouchToleranceATR,maxPullbackReclaimDistanceATR,priorCandleCount:selectedBreakout?.bars??6,priorWindowStart,priorWindowEnd,priorHigh:high12,priorLow:low12,breakoutReference,breakoutDistance,breakoutDistancePct,breakoutDistanceATR,lastCandleTime,lastCandleCloseTime,breakout,pullback,trigger,requiredBodyATR:.15,setupType,breakoutBars:selectedBreakout?.bars??null,breakoutChecks,referenceLevel,limitEntry,entryZone,limitGapPct,limitDistanceATR,limitReachable,marketEntryEligible,candleOpen:last.open,candleClose:last.close,candleHigh:last.high,candleLow:last.low,candleDirection,aboveEma20,belowEma20,bodyPass:ratio>=.15,trendAligned,strength,minStrength,scalpDirection,shadowPriorCandleCount:6,shadowPriorHigh6:breakoutChecks.find(x=>x.bars===6).high,shadowPriorLow6:breakoutChecks.find(x=>x.bars===6).low,shadowBreakout6:shadowByBars[6].breakout,shadowRequiredBodyATR:.15,shadowBodyPass15:ratio>=.15,shadowReference6:shadowByBars[6].bars?breakoutChecks.find(x=>x.bars===6).level:null,shadowLimitEntry6:shadowByBars[6].entry,shadowEntryZone6:shadowByBars[6].zone,shadowLimitSideValid6:shadowByBars[6].sideValid,shadowPriceInsideEntryZone6:shadowByBars[6].inside,shadowLimitGapPct6:shadowByBars[6].gap,shadowLimitDistanceATR6:shadowByBars[6].distance,shadowLimitReachable6:shadowByBars[6].reachable,shadowFamilyCount:familyCount,shadow6BarWouldPass:shadowByBars[6].wouldPass,shadow4BarWouldPass:shadowByBars[4].wouldPass,shadow5BarWouldPass:shadowByBars[5].wouldPass};
@@ -1857,7 +1828,7 @@ async function analyzeSymbol(symbol,ticker,enabled,requiredFamilies){
  const trendAligned=direction!=="WAIT"&&
   votes.TREND.direction===direction;
 
- const allFamiliesActive=activeFamilyCount===3;
+ const allFamiliesActive=activeFamilyCount===4;
 
  const consensusReady=!conflict&&
   direction!=="WAIT"&&
@@ -1918,7 +1889,7 @@ async function analyzeSymbol(symbol,ticker,enabled,requiredFamilies){
   estimatedExchangeNowAtDepthReceipt:null,ageAtReceiptMs:null,depthAttempts:[],
   maxAllowedAgeMs:1000,
   orderBookChecked:false,
-  orderBookSkippedReason:(!consensusReady?"اجماع سه خانواده برقرار نیست":!trendAligned?"روند هم‌جهت نیست":strength<requiredStrength?"قدرت روند کمتر از حداقل است":null),
+  orderBookSkippedReason:(!consensusReady?"اجماع چهار خانواده برقرار نیست":!trendAligned?"روند هم‌جهت نیست":strength<requiredStrength?"قدرت روند کمتر از حداقل است":null),
   source:"MEXC_BULK_TICKER_SCREENING_ONLY"
  };
 
@@ -2052,7 +2023,7 @@ async function analyzeSymbol(symbol,ticker,enabled,requiredFamilies){
    conflictParts.push(name+" ("+(longIds||"—")+" LONG در برابر "+(shortIds||"—")+" SHORT)");
   });
   if(longs>0&&shorts>0){
-   const familyNames=["VOLUME","STRUCTURE","TREND"];
+   const familyNames=["VOLUME","STRUCTURE","TREND","ENTRY"];
    const longNames=familyNames.filter(name=>families[name]?.direction==="LONG").map(name=>name+":LONG").join("، ");
    const shortNames=familyNames.filter(name=>families[name]?.direction==="SHORT").map(name=>name+":SHORT").join("، ");
    conflictParts.push("تعارض بین خانواده‌ها: "+longNames+" در برابر "+shortNames);
@@ -2060,7 +2031,7 @@ async function analyzeSymbol(symbol,ticker,enabled,requiredFamilies){
   reason="CONFLICT: "+(conflictParts.join("؛ ")||"رأی‌های جهت‌دار معتبر با یکدیگر ناسازگارند.");
 
  }else if(!allFamiliesActive){
-  reason="NO SETUP: هر سه خانواده مستقل حجم، ساختار و روند باید فعال باشند.";
+  reason="NO SETUP: هر چهار خانواده مستقل حجم، ساختار، روند و ورود باید فعال باشند.";
 
  }else if(!consensusReady){
   reason="NO SETUP: فقط "+familyCount+" خانواده هم‌جهت هستند؛ حداقل "+requiredFamilies+" خانواده لازم است.";
@@ -2114,8 +2085,8 @@ async function analyzeSymbol(symbol,ticker,enabled,requiredFamilies){
    }else{
     status=direction;
     reason="سیگنال "+direction+
-      (scalpEnabled?": توافق ۲ از ۳ خانواده، روند قوی، SCALP، کندل بسته‌شده و نسبت سود به زیان تأیید شدند.":
-       ": توافق ۲ از ۳ خانواده، روند قوی، ماشه کندل بسته‌شده و نسبت سود به زیان تأیید شدند؛ SCALP خاموش است.");
+      (scalpEnabled?": توافق حداقل "+requiredFamilies+" از 4 خانواده، روند قوی، ماشه کندل بسته‌شده و نسبت سود به زیان تأیید شدند.":
+       ": رأی خانواده ENTRY غیرفعال است؛ سیگنال صادر نمی‌شود.");
    }
   }
  }
@@ -3172,19 +3143,19 @@ async function scanMarket(){
   return;
  }
 
- const requiredFamilies=Number($("minFamilies").value)||2;
+ const requiredFamilies=Number($("minFamilies").value)||3;
  const selectedFamilies=activeEvidenceFamilies().length;
 
- if(selectedFamilies!==3){
+ if(selectedFamilies!==4){
   $("scanProgress").textContent=
-   "برای منطق ۲ از ۳، هر سه خانواده حجم، ساختار و روند باید فعال باشند.";
+   "برای منطق 3 از 4 یا 4 از 4، هر چهار خانواده حجم، ساختار، روند و ورود باید فعال باشند.";
 
-  log("اسکن آغاز نشد: هر سه خانواده مستقل باید فعال باشند.");
+  log("اسکن آغاز نشد: هر چهار خانواده مستقل باید فعال باشند.");
   return;
  }
 
- if(requiredFamilies<2||requiredFamilies>3){
-  $("scanProgress").textContent="حد نصاب خانواده‌ها باید ۲ یا ۳ باشد.";
+ if(requiredFamilies<3||requiredFamilies>4){
+  $("scanProgress").textContent="حد نصاب خانواده‌ها باید ۳ یا ۴ باشد.";
   return;
  }
 
@@ -3335,7 +3306,7 @@ async function scanMarket(){
   results.sort((a,b)=>{
    const rank=x=>
     x.status==="LONG"||x.status==="SHORT"?3:
-    x.familyCount>=2?2:1;
+    x.familyCount>=3?2:1;
 
    return rank(b)-rank(a)||b.strength-a.strength;
   });
@@ -3398,14 +3369,14 @@ async function scanMarket(){
 }
 
 function buildNearSignalCandidates(source=results){
- const minStrength=Math.max(60,Number($("minStrength")?.value)||60);
+ const minStrength=Math.max(55,Number($("minStrength")?.value)||55);
  return source.filter(r=>
   r&&!r.error&&
-  r.activeFamilyCount===3&&
+  r.activeFamilyCount===4&&
   Number.isFinite(Number(r.price??r.signalPrice))&&
   Number(r.price??r.signalPrice)>0
  ).map(r=>{
-  const consensus=["LONG","SHORT"].includes(r.consensusDirection)&&r.familyCount>=2&&!r.conflict;
+  const consensus=["LONG","SHORT"].includes(r.consensusDirection)&&r.familyCount>=r.requiredFamilies&&!r.conflict;
   const direction=consensus?r.consensusDirection:"WAIT";
   const trendDirection=r.votes?.TREND?.direction||"WAIT";
   const trendAligned=trendDirection===direction;
@@ -3663,14 +3634,14 @@ function renderResults(){
 
  body.innerHTML=results.map((r,i)=>{
   const familyText=Object.entries(r.families)
-   .map(([k,v])=>k==="ENTRY"?"ENTRY (فقط تأیید ورود):"+v.direction:k+":"+v.direction)
+   .map(([k,v])=>k+":"+v.direction)
    .join(" | ");
 
   const l=r.levels;
 
   const agreement=
-   r.familyCount+" خانواده هم‌جهت از ۳ خانواده مستقل | فعال: "+
-   r.activeFamilyCount+"/3 | حداقل لازم: "+r.requiredFamilies;
+   r.familyCount+" خانواده هم‌جهت از ۴ خانواده مستقل | فعال: "+
+   r.activeFamilyCount+"/4 | حداقل لازم: "+r.requiredFamilies;
 
   return `<tr>
   <td>${escapeHTML(r.symbol)}</td>
@@ -3732,8 +3703,8 @@ async function scanCustomSymbol(){
   return;
  }
  const enabled=activeEngines();
- if(activeEvidenceFamilies().length!==3){
-  $("customScanStatus").textContent="برای تحلیل متعادل، هر سه خانواده مستقل حجم، ساختار و روند باید فعال باشند.";
+ if(activeEvidenceFamilies().length!==4){
+  $("customScanStatus").textContent="برای تحلیل متعادل، هر چهار خانواده مستقل حجم، ساختار، روند و ورود باید فعال باشند.";
   return;
  }
  let symbol=input;
@@ -3845,7 +3816,7 @@ function showDetails(r,targetId="detailOutput"){
  html+=`<div class="cardrow"><b>قدرت روند</b><span>${r.consensusDirection==="WAIT"?"قابل محاسبه نیست؛ جهت توافق‌شده وجود ندارد":r.strength+"/100"} | حداقل لازم: ${r.requiredStrength||MIN_TREND_STRENGTH}</span></div>`;
  html+=`<div class="cardrow"><b>قدرت ورود</b><span>${r.entryStrength}/100</span></div>`;
 
- html+=`<div class="cardrow"><b>توافق خانواده‌های مستقل</b><span>${r.familyCount} خانواده هم‌جهت از ۳ خانواده مستقل | فعال: ${r.activeFamilyCount}/3 | حداقل لازم: ${r.requiredFamilies}</span></div>`;
+ html+=`<div class="cardrow"><b>توافق خانواده‌های مستقل</b><span>${r.familyCount} خانواده هم‌جهت از ۴ خانواده مستقل | فعال: ${r.activeFamilyCount}/4 | حداقل لازم: ${r.requiredFamilies}</span></div>`;
 
  html+=`<div class="cardrow"><b>تصمیم نهایی</b><span>${escapeHTML(r.reason)}</span></div>`;
 
