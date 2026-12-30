@@ -1,5 +1,5 @@
 /**
- * SHAKIL WHALE HUNTER — four-family scheduler + Telegram alerts
+ * SHAKIL WHALE HUNTER — three-family scheduler + SCALP entry gate
  * Deploy only to the separate "shakil-scheduler" Worker.
  * The market-data Worker named "shakil" is intentionally untouched.
  */
@@ -8,7 +8,7 @@ const REPORT_URL = "https://m1358613m-lgtm.github.io/ShakilWhaleHunter/scheduled
 const MAX_REPORT_AGE_MS = 15 * 60 * 1000;
 const ALERT_COOLDOWN_SECONDS = 6 * 60 * 60;
 const MAX_ENTRY_DEVIATION_PCT = 0.30;
-const REQUIRED_FAMILIES = ["VOLUME", "STRUCTURE", "TREND", "ENTRY"];
+const REQUIRED_FAMILIES = ["VOLUME", "STRUCTURE", "TREND"];
 
 export default {
   async scheduled(controller, env, ctx) {
@@ -30,8 +30,8 @@ export default {
       githubReady,
       telegramReady,
       alertStorageReady: storageReady,
-      reportSchema: 2,
-      familyModel: "VOLUME + STRUCTURE + TREND + ENTRY",
+      reportSchema: 3,
+      familyModel: "VOLUME + STRUCTURE + TREND; SCALP=ENTRY_GATE",
       note: "Health check only. Cron processes the latest completed report, then dispatches the next scan."
     }, { status: ready ? 200 : 503 });
   }
@@ -60,7 +60,7 @@ async function processLatestReport(env) {
   const setupKey = "telegram_setup_test_v2";
   if (await env.ALERT_STATE.get(setupKey) !== "sent") {
     await sendTelegram(env,
-      "✅ اتصال تلگرام SHAKIL WHALE HUNTER برقرار شد. از این پس فقط سیگنال‌های تأییدشده چهارخانواده‌ای ارسال می‌شوند. این ربات هیچ سفارشی اجرا نمی‌کند.");
+      "✅ اتصال تلگرام SHAKIL WHALE HUNTER برقرار شد. از این پس فقط سیگنال‌های تأییدشده سه‌خانواده‌ای با تأیید جداگانه SCALP ارسال می‌شوند. این ربات هیچ سفارشی اجرا نمی‌کند.");
     await env.ALERT_STATE.put(setupKey, "sent");
   }
 
@@ -80,14 +80,14 @@ async function processLatestReport(env) {
     scanConfig: report.scanConfig || null
   }));
 
-  if (report.schemaVersion !== 2 || !Array.isArray(report.signals)) {
-    console.log("Report ignored: structured four-family schemaVersion=2 is required.");
+  if (report.schemaVersion !== 3 || !Array.isArray(report.signals)) {
+    console.log("Report ignored: structured three-family schemaVersion=3 is required.");
     return;
   }
   if (report.status !== "success" || !report.scannedAt ||
       Number(report.errorCount || 0) !== 0 ||
-      Number(report.scanConfig?.activeFamilyCount || 0) !== 4) {
-    console.log("Report ignored: scan is incomplete, has errors, or does not have all four active families.");
+      Number(report.scanConfig?.activeFamilyCount || 0) !== 3) {
+    console.log("Report ignored: scan is incomplete, has errors, or does not have all three independent families.");
     return;
   }
 
@@ -104,11 +104,11 @@ async function processLatestReport(env) {
     : [];
   if (REQUIRED_FAMILIES.slice().sort().some((name, index) => activeNames[index] !== name) ||
       activeNames.length !== REQUIRED_FAMILIES.length) {
-    console.log("Report ignored: active family set is not exactly VOLUME, STRUCTURE, TREND, ENTRY.");
+    console.log("Report ignored: active family set is not exactly VOLUME, STRUCTURE, TREND.");
     return;
   }
 
-  const reportKey = "processed_report:v2:" + String(report.runId || report.scannedAt);
+  const reportKey = "processed_report:v3:" + String(report.runId || report.scannedAt);
   if (await env.ALERT_STATE.get(reportKey)) {
     console.log("Report already processed; duplicate processing skipped.");
     return;
@@ -116,7 +116,7 @@ async function processLatestReport(env) {
 
   const configuredMinimum = Number(report.scanConfig.minFamilies);
   const configuredStrength = Number(report.scanConfig.minStrength);
-  if (![3, 4].includes(configuredMinimum) ||
+  if (configuredMinimum !== 3 ||
       !Number.isFinite(configuredStrength) || configuredStrength < 40 || configuredStrength > 90) {
     console.log("Report ignored: invalid scan thresholds.");
     return;
@@ -162,7 +162,7 @@ async function processLatestReport(env) {
   }
 
   await env.ALERT_STATE.put(reportKey, "done", { expirationTtl: 24 * 60 * 60 });
-  console.log("Four-family Telegram processing complete: " + JSON.stringify(stats));
+  console.log("Three-family Telegram processing complete: " + JSON.stringify(stats));
 
   if (Array.isArray(report.nearCandidates) && report.nearCandidates.length) {
     console.log("Near candidates are informational only; none are sent as alerts. Count=" + report.nearCandidates.length);
@@ -181,8 +181,8 @@ function validateSignal(raw, requiredFamilies, minStrength) {
   const activeFamilyCount = Number(raw.activeFamilyCount);
   const rowRequired = Number(raw.requiredFamilies);
   const familyCount = Number(raw.familyCount);
-  if (activeFamilyCount !== 4 || rowRequired !== requiredFamilies ||
-      !Number.isFinite(familyCount) || familyCount < requiredFamilies || familyCount > 4) {
+  if (activeFamilyCount !== 3 || rowRequired !== requiredFamilies ||
+      !Number.isFinite(familyCount) || familyCount !== 3 || requiredFamilies !== 3) {
     return fail("family_count_or_threshold_mismatch");
   }
 
@@ -199,6 +199,7 @@ function validateSignal(raw, requiredFamilies, minStrength) {
   if (aligned < requiredFamilies || aligned !== familyCount) return fail("family_vote_count_mismatch");
 
   if (!raw.confirm || raw.confirm.ok !== true) return fail("entry_confirmation_not_true");
+  if (String(raw.confirm.scalpDirection || "").toUpperCase() !== direction) return fail("scalp_entry_direction_mismatch");
   const reason = String(raw.reason || "").toUpperCase();
   if (reason.includes("CONFLICT") || reason.includes("NO SETUP") ||
       reason.includes("SCAN INCOMPLETE") || reason.includes("DATA")) {
@@ -235,7 +236,8 @@ function validateSignal(raw, requiredFamilies, minStrength) {
     signal: {
       symbol, direction, strength, price, entry, stop, tp1, tp2, tp3,
       familyCount, activeFamilyCount, requiredFamilies,
-      agreement: familyCount + " از 4 خانواده؛ حداقل " + requiredFamilies,
+      scalpDirection: String(raw.confirm.scalpDirection).toUpperCase(),
+      agreement: familyCount + " از 3 خانواده؛ حداقل " + requiredFamilies,
       families: REQUIRED_FAMILIES.map(name => name + ":" + String(raw.families[name].direction)).join(" / "),
       entryDeviationPct: deviationPct
     },
@@ -257,7 +259,7 @@ function toNumber(value) {
 function formatSignalMessage(signal, scannedAt) {
   const time = new Date(scannedAt).toLocaleString("fa-IR", { timeZone: "Asia/Tehran" });
   return [
-    "🚨 SHAKIL WHALE HUNTER — سیگنال قطعی چهارخانواده‌ای",
+    "🚨 SHAKIL WHALE HUNTER — سیگنال قطعی سه‌خانواده‌ای + تأیید ورود",
     "",
     "نماد: " + signal.symbol,
     "جهت: " + (signal.direction === "LONG" ? "🟢 LONG" : "🔴 SHORT"),
@@ -270,6 +272,7 @@ function formatSignalMessage(signal, scannedAt) {
     "قدرت: " + signal.strength + "/100",
     "توافق: " + signal.agreement,
     "خانواده‌ها: " + signal.families,
+    "تأیید مستقل ورود: SCALP " + signal.scalpDirection,
     "فاصله ورود از بازار: " + signal.entryDeviationPct.toFixed(3) + "%",
     "",
     "زمان اسکن: " + time,
@@ -322,5 +325,5 @@ async function dispatchScan(env) {
     const details = await response.text();
     throw new Error("GitHub workflow dispatch failed (" + response.status + "): " + details.slice(0, 700));
   }
-  console.log("Dispatched four-family scan at " + new Date().toISOString());
+  console.log("Dispatched three-family scan at " + new Date().toISOString());
 }

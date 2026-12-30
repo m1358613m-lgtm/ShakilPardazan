@@ -79,7 +79,7 @@ footer{text-align:center;color:var(--muted);padding:18px;font-size:10px;line-hei
 <h2>تنظیمات اسکن بازار</h2>
 <div class="grid">
 <div><label>تعداد نماد</label><input id="maxSymbols" type="number" min="5" max="40" value="15"></div>
-<div><label>حداقل خانواده مستقل</label><select id="minFamilies"><option value="3" selected>3 از 4</option><option value="4">4 از 4</option></select></div>
+<div><label>حداقل خانواده مستقل</label><select id="minFamilies"><option value="3" selected>3 از 3 خانواده مستقل</option></select></div>
 <div><label>فاصله اسکن خودکار (ثانیه)</label><input id="scanInterval" type="number" min="60" max="1800" value="180"></div>
 <div><label>حداقل قدرت روند</label><input id="minStrength" type="number" min="40" max="90" value="55"></div>
 </div>
@@ -98,7 +98,7 @@ footer{text-align:center;color:var(--muted);padding:18px;font-size:10px;line-hei
 <div class="stat"><strong id="statSymbols">0</strong><span>نماد بررسی‌شده</span></div>
 <div class="stat"><strong id="statSignals">0</strong><span>سیگنال تأییدشده</span></div>
 <div class="stat"><strong id="statErrors">0</strong><span>خطای داده</span></div>
-<div class="stat"><strong id="statFamilies">4</strong><span>خانواده مستقل فعال</span></div>
+<div class="stat"><strong id="statFamilies">3</strong><span>خانواده مستقل فعال</span></div>
 </div>
 </div>
 
@@ -133,7 +133,8 @@ footer{text-align:center;color:var(--muted);padding:18px;font-size:10px;line-hei
 <button class="btn" id="selectAll">انتخاب همه</button>
 <button class="btn" id="clearAll">پاک‌کردن انتخاب‌ها</button>
 </div>
-<p class="small">خانواده حجم = Whale + Order Flow | ساختار = Liquidity + Smart Money | روند = Trend Hunter | مومنتوم = Precision Scalper</p>
+<p class="small">سه خانواده مستقل: حجم (Whale + Order Flow) | ساختار (Liquidity + Smart Money / ICT) | روند (Trend Hunter)</p>
+<p class="small">Precision Scalper خانواده مستقل نیست؛ رأی آن فقط به‌عنوان دروازه تأیید ورود ۵ دقیقه‌ای استفاده می‌شود و باید با جهت سه خانواده هم‌جهت باشد.</p>
 <p class="small">اگر دو موتور یک خانواده خلاف جهت رأی دهند، آن خانواده CONFLICT می‌شود. رأی یک موتور در صورت سکوت موتور هم‌خانواده، با برچسب رأی تک‌موتوره محاسبه می‌شود.</p>
 </div>
 <div class="panel">
@@ -307,9 +308,25 @@ const ENGINE_NAMES={
 const FAMILIES={
  VOLUME:["WHALE","FLOW"],
  STRUCTURE:["LIQ","SMC"],
- TREND:["TREND"],
- ENTRY:["SCALP"]
+ TREND:["TREND"]
 };
+function resolveFamilyConsensus(families){
+ const names=Object.keys(FAMILIES);
+ const active=names.map(name=>families[name]||{direction:"OFF"}).filter(x=>x.direction!=="OFF");
+ const longs=active.filter(x=>x.direction==="LONG").length;
+ const shorts=active.filter(x=>x.direction==="SHORT").length;
+ const conflicts=active.filter(x=>x.direction==="CONFLICT").length;
+ const familyCount=Math.max(longs,shorts);
+ const direction=longs>shorts?"LONG":shorts>longs?"SHORT":"WAIT";
+ const conflict=conflicts>0||(longs>0&&shorts>0);
+ const allActive=names.every(name=>families[name]&&families[name].direction!=="OFF");
+ return {active,longs,shorts,conflicts,familyCount,direction,conflict,
+  enoughActiveFamilies:allActive,
+  ready:allActive&&!conflict&&direction!=="WAIT"&&familyCount===names.length};
+}
+function scalpEntryAligned(direction,scalpDirection){
+ return (direction==="LONG"||direction==="SHORT")&&scalpDirection===direction;
+}
 
 let results=[];
 let autoTimer=null;
@@ -850,33 +867,37 @@ async function analyzeSymbol(symbol,ticker,enabled,requiredFamilies){
  };
  const families={};
  for(const f of Object.keys(FAMILIES))families[f]=familyVote(f,votes,enabled);
- const active=Object.values(families).filter(x=>x.direction!=="OFF");
- const longs=active.filter(x=>x.direction==="LONG").length;
- const shorts=active.filter(x=>x.direction==="SHORT").length;
- const conflicts=active.filter(x=>x.direction==="CONFLICT").length;
- const familyCount=Math.max(longs,shorts);
- const direction=longs>shorts?"LONG":shorts>longs?"SHORT":"WAIT";
- const conflict=conflicts>0||(longs>0&&shorts>0);
+ const consensus=resolveFamilyConsensus(families);
+ const {active,familyCount,direction,conflict}=consensus;
  const i15=ind(c15);
  const strength=strengthScore(votes,votes.TREND,i15);
- const trendEnabled=enabled.includes("TREND");
- const trendAligned=direction!=="WAIT"&&(!trendEnabled||votes.TREND.direction===direction);
- const enoughActiveFamilies=active.length>=requiredFamilies;
- const consensusReady=!conflict&&direction!=="WAIT"&&familyCount>=requiredFamilies&&enoughActiveFamilies;
+ const trendAligned=direction!=="WAIT"&&votes.TREND.direction===direction;
+ const enoughActiveFamilies=consensus.enoughActiveFamilies;
+ const consensusReady=consensus.ready;
  const price=Number(ticker?.lastPrice??ticker?.last??ticker?.price??i15.close);
  let status="WAIT",reason="";
- let confirm={ok:false,reason:"ابتدا توافق خانواده‌ها و روند لازم است"};
+ let confirm={ok:false,reason:"ابتدا توافق سه خانواده مستقل لازم است",scalpDirection:votes.SCALP.direction,scalpReason:votes.SCALP.reason};
  let levels={entry:null,sl:null,tp1:null,tp2:null,tp3:null};
  if(conflict){
   reason="CONFLICT: بین خانواده‌های مستقل یا موتورهای هم‌خانواده تعارض وجود دارد.";
+  confirm.reason=reason;
  }else if(!enoughActiveFamilies){
-  reason="NO SETUP: تعداد خانواده‌های فعال کمتر از حداقل انتخاب‌شده است.";
+  reason="NO SETUP: هر سه خانواده مستقل VOLUME، STRUCTURE و TREND باید فعال باشند.";
+  confirm.reason=reason;
  }else if(!consensusReady){
-  reason="NO SETUP: فقط "+familyCount+" خانواده هم‌جهت هستند؛ حداقل "+requiredFamilies+" خانواده لازم است.";
+  reason="NO SETUP: فقط "+familyCount+" از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.";
+  confirm.reason=reason;
+ }else if(!enabled.includes("SCALP")){
+  reason="NO SETUP: Precision Scalper برای تأیید ورود باید فعال باشد.";
+  confirm.reason=reason;
+ }else if(!scalpEntryAligned(direction,votes.SCALP.direction)){
+  reason="NO SETUP: رأی Precision Scalper با جهت سه خانواده هم‌جهت نیست؛ ماشه ورود تأیید نشد.";
+  confirm.reason=reason;
  }else if(!trendAligned){
   reason="NO SETUP: جهت رأی خانواده‌ها با روند چندتایم‌فریمی هماهنگ نیست.";
+  confirm.reason=reason;
  }else{
-  confirm=entryConfirmation(direction,c5,trendAligned,strength,Number($("minStrength").value));
+  confirm={...entryConfirmation(direction,c5,trendAligned,strength,Number($("minStrength").value)),scalpDirection:votes.SCALP.direction,scalpReason:votes.SCALP.reason};
   if(confirm.ok){
    const entry=price;
    const stopDistance=Math.max(i15.atr*1.5,price*.002);
@@ -889,7 +910,7 @@ async function analyzeSymbol(symbol,ticker,enabled,requiredFamilies){
     tp3:direction==="LONG"?entry+3*r:entry-3*r
    };
    status=direction;
-   reason="سیگنال "+direction+": توافق خانواده‌ها، روند و ماشه ورود تأیید شدند.";
+   reason="سیگنال "+direction+": توافق هر سه خانواده مستقل، رأی SCALP و ماشه ورود ۵ دقیقه‌ای تأیید شدند.";
   }else{
    reason="NO SETUP: "+confirm.reason;
   }
@@ -938,10 +959,15 @@ async function scanMarket(){
   $("scanProgress").textContent="حداقل یک موتور باید فعال باشد.";
   return;
  }
- const requiredFamilies=Number($("minFamilies").value)||3;
+ const requiredFamilies=3;
  const selectedFamilies=activeFamilies().length;
- if(selectedFamilies<requiredFamilies){
-  $("scanProgress").textContent="برای حداقل توافق "+requiredFamilies+" خانواده، باید حداقل "+requiredFamilies+" خانواده فعال باشد.";
+ if(!enabled.includes("SCALP")){
+  $("scanProgress").textContent="Precision Scalper باید برای تأیید ورود فعال باشد.";
+  log("اسکن آغاز نشد: Precision Scalper غیرفعال است.");
+  return;
+ }
+ if(selectedFamilies!==3){
+  $("scanProgress").textContent="هر سه خانواده مستقل VOLUME، STRUCTURE و TREND باید فعال باشند.";
   log("اسکن آغاز نشد: خانواده‌های فعال کمتر از حد نصاب انتخاب‌شده هستند.");
   return;
  }
@@ -1078,6 +1104,9 @@ function showDetails(r){
  for(const [name,f] of Object.entries(r.families)){
   html+=`<div class="cardrow"><b>${name}</b><span class="${sideClass(f.direction)}">${escapeHTML(f.direction)} — ${escapeHTML(f.reason)}</span></div>`;
  }
+ html+="<h3>دروازه ورود مستقل — Precision Scalper (خانواده مستقل محسوب نمی‌شود)</h3>";
+ const scalp=r.votes.SCALP;
+ html+=`<div class="cardrow"><b>SCALP</b><span class="${sideClass(scalp.direction)}">${escapeHTML(scalp.direction)} — ${escapeHTML(scalp.reason)}</span></div>`;
  html+="<h3>رأی خام موتورها</h3>";
  for(const [name,v] of Object.entries(r.votes)){
   html+=`<div class="cardrow"><b>${ENGINE_NAMES[name]}</b><span class="${sideClass(v.direction)}">${escapeHTML(v.direction)} — ${escapeHTML(v.reason)}</span></div>`;

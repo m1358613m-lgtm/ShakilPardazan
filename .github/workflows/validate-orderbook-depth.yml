@@ -59,7 +59,12 @@ jobs:
             validatesTimestampAndLatency: html.includes("DEPTH_MAX_AGE_MS") && html.includes("DEPTH_MAX_REQUEST_MS"),
             validatesSpreadAndTopLevels: html.includes("DEPTH_MAX_SPREAD_BPS") && html.includes("DEPTH_MIN_LEVELS"),
             failClosedOnIncompleteScan: html.includes("SCAN INCOMPLETE"),
-            familyConsensusUnchanged: html.includes("familyCount>=requiredFamilies"),
+            familyConsensusUsesThreeIndependentFamilies: html.includes('VOLUME:["WHALE","FLOW"]') &&
+              html.includes('STRUCTURE:["LIQ","SMC"]') && html.includes('TREND:["TREND"]') &&
+              html.includes('ready:allActive&&!conflict&&direction!=="WAIT"&&familyCount===names.length'),
+            scalpIsEntryGateOnly: html.includes("const requiredFamilies=3;") &&
+              html.includes("scalpEntryAligned(direction,votes.SCALP.direction)") &&
+              !html.includes('ENTRY:["SCALP"]'),
             entryStopTargetsUnchanged: html.includes("const stopDistance=Math.max(i15.atr*1.5,price*.002)") &&
               html.includes('tp3:direction==="LONG"?entry+3*r:entry-3*r')
           };
