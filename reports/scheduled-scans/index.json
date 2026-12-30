@@ -1,6 +1,23 @@
 {
   "reports": [
     {
+      "runId": "52835021256",
+      "runNumber": "1913",
+      "scannedAt": "2026-12-30T20:37:56.919Z",
+      "status": "success",
+      "requestedSymbols": 15,
+      "successfulSymbols": 15,
+      "errorCount": 0,
+      "signalCount": 0,
+      "quoteAuditCount": 0,
+      "shadow6BarBreakoutCount": 0,
+      "shadow6BarWouldPassCount": 0,
+      "errorBreakdown": {},
+      "staleDepthAgeStats": null,
+      "fatalError": "",
+      "file": "reports/scheduled-scans/run-52835021256.json"
+    },
+    {
       "runId": "52834173109",
       "runNumber": "1912",
       "scannedAt": "2026-12-30T20:31:46.783Z",
