@@ -23,7 +23,7 @@ const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
     runStartedAt: startedAt.toISOString(),
     scannedAt: startedAt.toISOString(),
     triggerType,
-    scheduleMode: "manual_only",
+    scheduleMode: triggerType === "automatic" || triggerType === "schedule" ? "automatic" : "manual_only",
     triggerSource,
     eventName,
     runId: process.env.GITHUB_RUN_ID || null,
@@ -134,10 +134,18 @@ const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
           blockers: cell("شرط‌های باقی‌مانده")
         };
       }).filter(Boolean);
-      const errorText = text("scanErrors");
-      const errors = errorText && !errorText.includes("خطای داده ثبت نشد")
-        ? errorText.split("\n").filter(Boolean).filter(message => !message.includes("هنوز اسکن انجام نشده است")) : [];
+      // The UI records per-symbol failures in its live log, not in a #scanErrors element.
+      // Read that log so the published report preserves the actual failing symbol and cause.
+      const logText = text("log");
+      const errors = logText.split("\n")
+        .map(message => message.trim())
+        .filter(message => /خطای داده:|MEXC_RATE_LIMIT_HIT:|MEXC_RATE_LIMIT_SKIPPED:|خطا در اسکن:/.test(message))
+        .map(message => message.replace(/^\[[^\]]+\]\s*/, "").trim());
       const terminalStatus = text("scanStatus");
+      const reportedErrorCount = Number(text("statErrors")) || 0;
+      if (!errors.length && reportedErrorCount > 0) {
+        errors.push("تعداد خطای ثبت‌شده در داشبورد: " + reportedErrorCount + "؛ متن خطا در لاگ رابط کاربری موجود نبود.");
+      }
       const scanCompleted = terminalStatus.includes("پایان موفق");
       const scanFinished = scanCompleted || terminalStatus.includes("پایان ناقص") || terminalStatus.startsWith("خطا:");
       const staleDepthAges = errors.map(message => {
@@ -151,10 +159,11 @@ const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
       const errorBreakdown = {};
       for (const message of errors) {
         const clean = String(message).replace(/^\d+\.\s*[^:]+:\s*/, "");
-        const category = clean.startsWith("دفتر سفارش") ? "STALE_OR_INVALID_DEPTH" :
-          clean.startsWith("آخرین معامله") ? "STALE_OR_INVALID_TICKER" :
-          clean.startsWith("TIMEOUT") ? "TIMEOUT" :
-          clean.startsWith("DATA") ? "DATA_QUALITY" : "OTHER";
+        const category = /DEPTH_|دفتر سفارش/i.test(clean) ? "DEPTH_DATA" :
+          /TICKER_|آخرین معامله/i.test(clean) ? "TICKER_DATA" :
+          /TIMEOUT|timed out/i.test(clean) ? "TIMEOUT" :
+          /MEXC_RATE_LIMIT/i.test(clean) ? "RATE_LIMIT" :
+          /DATA|داده/i.test(clean) ? "DATA_QUALITY" : "OTHER";
         errorBreakdown[category] = (errorBreakdown[category] || 0) + 1;
       }
       const rawResults = typeof results !== "undefined" && Array.isArray(results) ? results : [];
@@ -322,6 +331,8 @@ const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
   } finally {
     if (browser) await browser.close().catch(() => {});
     fs.writeFileSync(OUTPUT, JSON.stringify(report, null, 2) + "\n");
+    // Preserve the report even for incomplete scans, but make the Actions run visibly fail.
+    if (report.status !== "success") process.exitCode = 1;
   }
 })().catch(error => {
   console.error(error);
