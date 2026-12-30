@@ -57,7 +57,7 @@ async function processLatestReport(env) {
     throw new Error("Missing ALERT_STATE, TELEGRAM_BOT_TOKEN, or TELEGRAM_CHAT_ID.");
   }
 
-  const setupKey = "telegram_setup_test_v3";
+  const setupKey = "telegram_setup_test_v2";
   if (await env.ALERT_STATE.get(setupKey) !== "sent") {
     await sendTelegram(env,
       "✅ اتصال تلگرام SHAKIL WHALE HUNTER برقرار شد. از این پس فقط سیگنال‌های تأییدشده سه‌خانواده‌ای با تأیید جداگانه SCALP ارسال می‌شوند. این ربات هیچ سفارشی اجرا نمی‌کند.");
@@ -236,6 +236,7 @@ function validateSignal(raw, requiredFamilies, minStrength) {
     signal: {
       symbol, direction, strength, price, entry, stop, tp1, tp2, tp3,
       familyCount, activeFamilyCount, requiredFamilies,
+      scalpDirection: String(raw.confirm.scalpDirection).toUpperCase(),
       agreement: familyCount + " از 3 خانواده؛ حداقل " + requiredFamilies,
       families: REQUIRED_FAMILIES.map(name => name + ":" + String(raw.families[name].direction)).join(" / "),
       entryDeviationPct: deviationPct
@@ -271,6 +272,7 @@ function formatSignalMessage(signal, scannedAt) {
     "قدرت: " + signal.strength + "/100",
     "توافق: " + signal.agreement,
     "خانواده‌ها: " + signal.families,
+    "تأیید مستقل ورود: SCALP " + signal.scalpDirection,
     "فاصله ورود از بازار: " + signal.entryDeviationPct.toFixed(3) + "%",
     "",
     "زمان اسکن: " + time,
