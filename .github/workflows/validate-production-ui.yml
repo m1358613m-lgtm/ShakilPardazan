@@ -85,7 +85,7 @@ jobs:
               /api\(API_BASE\s*\+\s*["']\/ping["']\s*,\s*20000/.test(html) &&
               /for\s*\(let i\s*=\s*0;\s*i\s*<\s*sampleCount;\s*i\+\+\)/.test(html),
             klineQueueEnforcesSpacingAndStopsAfterRateLimit: /let mexcKlineQueue\s*=\s*Promise\.resolve\(\)/.test(html) &&
-              /Math\.max\(0,\s*350\s*-\s*\(Date\.now\(\)\s*-\s*mexcKlineLastStartedAt\)\)/.test(html) &&
+              /Math\.max\(0,\s*mexcKlineGuard\\.intervalMs\s*-\s*\(Date\.now\(\)\s*-\s*mexcKlineLastStartedAt\)\)/.test(html) &&
               /window\.__WH_MEXC_KLINE_RATE_LIMITED\s*=\s*true/.test(html) &&
               /withMexcKlineSlot\(\(\)\s*=>\s*api\(url\)\)/.test(html),
             apiRetryBackoffIsExplicit: /for\s*\(let attempt\s*=\s*0;\s*attempt\s*<=\s*RETRIES;\s*attempt\+\+\)/.test(html) &&
