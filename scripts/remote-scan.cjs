@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const PAGE_URL = process.env.PAGES_URL || "https://m1358613m-lgtm.github.io/ShakilWhaleHunter/";
 const OUTPUT = process.env.OUTPUT_FILE || "scheduled-status.json";
 const SCAN_SYMBOLS = Math.max(5, Math.min(40, Number(process.env.SCAN_SYMBOLS) || 15));
-const SCAN_MIN_FAMILIES = Number(process.env.SCAN_MIN_FAMILIES) === 4 ? 4 : 3;
+const SCAN_MIN_FAMILIES = 3;
 const SCAN_MIN_STRENGTH = Math.max(40, Math.min(90, Number(process.env.SCAN_MIN_STRENGTH) || 55));
 const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
 
@@ -29,7 +29,7 @@ const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
     runId: process.env.GITHUB_RUN_ID || null,
     runNumber: process.env.GITHUB_RUN_NUMBER || null,
     runAttempt: process.env.GITHUB_RUN_ATTEMPT || null,
-    schemaVersion: 2,
+    schemaVersion: 3,
     requestedSymbols: SCAN_SYMBOLS,
     scanConfig: { minFamilies: SCAN_MIN_FAMILIES, minStrength: SCAN_MIN_STRENGTH, activeFamilyNames: [], activeFamilyCount: 0 },
     universeMode: SCAN_UNIVERSE,
@@ -174,7 +174,9 @@ const SCAN_UNIVERSE = process.env.SCAN_UNIVERSE || "volume100";
             reason: x.confirm.reason || "",
             trigger: x.confirm.trigger || null,
             ratio: x.confirm.ratio,
-            minStrength: x.confirm.minStrength
+            minStrength: x.confirm.minStrength,
+            scalpDirection: x.confirm.scalpDirection || null,
+            scalpReason: x.confirm.scalpReason || ""
           } : null,
           levels: x.levels ? {
             entry: x.levels.entry,
