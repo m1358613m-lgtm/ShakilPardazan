@@ -1,0 +1,41 @@
+name: SHAKIL three-family model validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "scripts/remote-scan.cjs"
+      - "scripts/three-family-model-tests.cjs"
+      - "cloudflare-scheduler/worker.js"
+      - ".github/workflows/validate-three-family-model.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "scripts/remote-scan.cjs"
+      - "scripts/three-family-model-tests.cjs"
+      - "cloudflare-scheduler/worker.js"
+      - ".github/workflows/validate-three-family-model.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Validate syntax and family-gate behavior
+        run: |
+          node --check scripts/remote-scan.cjs
+          node --check scripts/three-family-model-tests.cjs
+          node --check cloudflare-scheduler/worker.js
+          node scripts/three-family-model-tests.cjs
