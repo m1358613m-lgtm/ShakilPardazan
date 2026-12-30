@@ -1,0 +1,119 @@
+{
+  "runStartedAt": "2026-12-30T22:51:34.340Z",
+  "scannedAt": "2026-12-30T22:51:40.747Z",
+  "triggerType": "automatic",
+  "scheduleMode": "automatic",
+  "triggerSource": "cloudflare_scheduler",
+  "eventName": "workflow_dispatch",
+  "runId": "52856560887",
+  "runNumber": "1940",
+  "runAttempt": "1",
+  "schemaVersion": 3,
+  "requestedSymbols": 15,
+  "scanConfig": {
+    "minFamilies": 3,
+    "minStrength": 55,
+    "activeFamilyNames": [
+      "VOLUME",
+      "STRUCTURE",
+      "TREND"
+    ],
+    "activeFamilyCount": 3
+  },
+  "universeMode": "volume100",
+  "marketSelection": null,
+  "status": "error",
+  "successfulSymbols": 2,
+  "errorCount": 13,
+  "signalCount": 0,
+  "errorDetails": [
+    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;USOIL&#95;USDT&#63;\" on this server.<",
+    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;SUI&#95;USDT&#63;\" on this server.<P>",
+    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;ANTHROPIC&#95;USDT&#63;\" on this serv",
+    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;XRP&#95;USDT&#63;\" on this server.<P>",
+    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;TAO&#95;USDT&#63;\" on this server.<P>",
+    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;MUSTOCK&#95;USDT&#63;\" on this server",
+    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;MAGMA&#95;USDT&#63;\" on this server.<",
+    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;XAUT&#95;USDT&#63;\" on this server.<P",
+    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;SILVER&#95;USDT&#63;\" on this server.",
+    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;kline&#47;SOXL&#95;USDT&#63;\" on this server.<P",
+    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;kline&#47;XAU&#95;USDT&#63;\" on this server.<P>",
+    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;kline&#47;SOL&#95;USDT&#63;\" on this server.<P>",
+    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;kline&#47;ETH&#95;USDT&#63;\" on this server.<P>"
+  ],
+  "rows": [
+    [
+      "ZEC_USDT",
+      "WAIT",
+      "1 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
+      "982.8",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "51/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "BTC_USDT",
+      "WAIT",
+      "0 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
+      "49,740.6",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "19/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ]
+  ],
+  "error": null,
+  "connectionDiagnostic": {
+    "connection": "Worker و بازار متصل هستند | ticker: 1163",
+    "summary": "Worker پاسخ‌گو است. داده بازار دریافت شد. تعداد ticker: 1163",
+    "logTail": "[۲۲:۵۱:۳۵] آزمایش اتصال موفق بود.\n[۲۲:۵۱:۳۴] SHAKIL WHALE HUNTER BALANCED EDITION آماده است؛ اجرای زمان‌بندی‌شده از طریق Cloudflare Scheduler انجام می‌شود و اجرای دستی نیز در دسترس است."
+  },
+  "browserDiagnostics": {
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()"
+    ],
+    "requestFailures": []
+  },
+  "scanStatus": "وضعیت اسکن: پایان ناقص | 2 تحلیل | 13 خطای داده | 0 محدودیت نرخ | 0 تحلیل‌نشده",
+  "signals": [],
+  "shadow6BarBreakoutCount": 0,
+  "shadow6BarWouldPassCount": 0,
+  "shadowCandidates": [],
+  "quoteAuditCount": 0,
+  "quoteAudit": [],
+  "scanProgress": "پایان اسکن | نمادها: 15 | تحلیل موفق: 2 | خطای داده: 13 | محدودیت نرخ: 0 | تحلیل‌نشده: 0 | سیگنال: 0",
+  "actualSymbols": 15,
+  "errorBreakdown": {
+    "DATA_QUALITY": 13
+  },
+  "staleDepthAgeStats": null,
+  "staleTradeAgeStats": null,
+  "nearCandidates": []
+}
