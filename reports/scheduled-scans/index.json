@@ -1,0 +1,21 @@
+{
+  "reports": [
+    {
+      "runId": "52833348598",
+      "runNumber": "1911",
+      "scannedAt": "2026-12-30T20:26:46.700Z",
+      "status": "success",
+      "requestedSymbols": 15,
+      "successfulSymbols": 15,
+      "errorCount": 0,
+      "signalCount": 0,
+      "quoteAuditCount": 0,
+      "shadow6BarBreakoutCount": 0,
+      "shadow6BarWouldPassCount": 0,
+      "errorBreakdown": {},
+      "staleDepthAgeStats": null,
+      "fatalError": "",
+      "file": "reports/scheduled-scans/run-52833348598.json"
+    }
+  ]
+}
