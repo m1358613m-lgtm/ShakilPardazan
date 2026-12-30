@@ -310,6 +310,23 @@ const FAMILIES={
  STRUCTURE:["LIQ","SMC"],
  TREND:["TREND"]
 };
+function resolveFamilyConsensus(families){
+ const names=Object.keys(FAMILIES);
+ const active=names.map(name=>families[name]||{direction:"OFF"}).filter(x=>x.direction!=="OFF");
+ const longs=active.filter(x=>x.direction==="LONG").length;
+ const shorts=active.filter(x=>x.direction==="SHORT").length;
+ const conflicts=active.filter(x=>x.direction==="CONFLICT").length;
+ const familyCount=Math.max(longs,shorts);
+ const direction=longs>shorts?"LONG":shorts>longs?"SHORT":"WAIT";
+ const conflict=conflicts>0||(longs>0&&shorts>0);
+ const allActive=names.every(name=>families[name]&&families[name].direction!=="OFF");
+ return {active,longs,shorts,conflicts,familyCount,direction,conflict,
+  enoughActiveFamilies:allActive,
+  ready:allActive&&!conflict&&direction!=="WAIT"&&familyCount===names.length};
+}
+function scalpEntryAligned(direction,scalpDirection){
+ return (direction==="LONG"||direction==="SHORT")&&scalpDirection===direction;
+}
 
 let results=[];
 let autoTimer=null;
@@ -850,34 +867,35 @@ async function analyzeSymbol(symbol,ticker,enabled,requiredFamilies){
  };
  const families={};
  for(const f of Object.keys(FAMILIES))families[f]=familyVote(f,votes,enabled);
- const active=Object.values(families).filter(x=>x.direction!=="OFF");
- const longs=active.filter(x=>x.direction==="LONG").length;
- const shorts=active.filter(x=>x.direction==="SHORT").length;
- const conflicts=active.filter(x=>x.direction==="CONFLICT").length;
- const familyCount=Math.max(longs,shorts);
- const direction=longs>shorts?"LONG":shorts>longs?"SHORT":"WAIT";
- const conflict=conflicts>0||(longs>0&&shorts>0);
+ const consensus=resolveFamilyConsensus(families);
+ const {active,familyCount,direction,conflict}=consensus;
  const i15=ind(c15);
  const strength=strengthScore(votes,votes.TREND,i15);
  const trendAligned=direction!=="WAIT"&&votes.TREND.direction===direction;
- const enoughActiveFamilies=active.length===3;
- const consensusReady=!conflict&&direction!=="WAIT"&&familyCount===3&&enoughActiveFamilies;
+ const enoughActiveFamilies=consensus.enoughActiveFamilies;
+ const consensusReady=consensus.ready;
  const price=Number(ticker?.lastPrice??ticker?.last??ticker?.price??i15.close);
  let status="WAIT",reason="";
  let confirm={ok:false,reason:"ابتدا توافق سه خانواده مستقل لازم است",scalpDirection:votes.SCALP.direction,scalpReason:votes.SCALP.reason};
  let levels={entry:null,sl:null,tp1:null,tp2:null,tp3:null};
  if(conflict){
   reason="CONFLICT: بین خانواده‌های مستقل یا موتورهای هم‌خانواده تعارض وجود دارد.";
+  confirm.reason=reason;
  }else if(!enoughActiveFamilies){
   reason="NO SETUP: هر سه خانواده مستقل VOLUME، STRUCTURE و TREND باید فعال باشند.";
+  confirm.reason=reason;
  }else if(!consensusReady){
   reason="NO SETUP: فقط "+familyCount+" از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.";
+  confirm.reason=reason;
  }else if(!enabled.includes("SCALP")){
   reason="NO SETUP: Precision Scalper برای تأیید ورود باید فعال باشد.";
- }else if(votes.SCALP.direction!==direction){
+  confirm.reason=reason;
+ }else if(!scalpEntryAligned(direction,votes.SCALP.direction)){
   reason="NO SETUP: رأی Precision Scalper با جهت سه خانواده هم‌جهت نیست؛ ماشه ورود تأیید نشد.";
+  confirm.reason=reason;
  }else if(!trendAligned){
   reason="NO SETUP: جهت رأی خانواده‌ها با روند چندتایم‌فریمی هماهنگ نیست.";
+  confirm.reason=reason;
  }else{
   confirm={...entryConfirmation(direction,c5,trendAligned,strength,Number($("minStrength").value)),scalpDirection:votes.SCALP.direction,scalpReason:votes.SCALP.reason};
   if(confirm.ok){
