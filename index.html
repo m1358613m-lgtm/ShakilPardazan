@@ -1097,7 +1097,7 @@ async function loadScheduledReport(){
   $("statFamilies").textContent=Number(report.scanConfig?.activeFamilyCount)||3;
   const scannedAt=report.scannedAt?new Date(report.scannedAt):null;
   const when=scannedAt&&!Number.isNaN(scannedAt.getTime())?scannedAt.toLocaleString("fa-IR"):"زمان نامشخص";
-  const scanText=String(report.scanStatus||"وضعیت گزارش نامشخص").replace(/^وضعیت اسکن:\\s*/,"");
+  const scanText=String(report.scanStatus||"وضعیت گزارش نامشخص").replace(/^وضعیت اسکن:\s*/,"");
   const isComplete=report.status==="success"&&scanText.includes("پایان موفق");
   setScanStatus("گزارش زمان‌بندی‌شده | "+scanText,isComplete);
   status.textContent="آخرین گزارش زمان‌بندی‌شده: "+when+" | ردیف‌های قابل نمایش: "+rows.length+
