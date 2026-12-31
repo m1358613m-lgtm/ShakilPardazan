@@ -311,7 +311,7 @@ function formatSignalMessage(signal, scannedAt) {
 
 function getTelegramChatIds(env) {
   const raw = String(env.TELEGRAM_CHAT_ID || "");
-  return [...new Set(raw.split(",").map(value => value.trim()).filter(value => /^-?\\d+$/.test(value)))];
+  return [...new Set(raw.split(",").map(value => value.trim()).filter(value => /^-?\d+$/.test(value)))];
 }
 
 async function getTelegramRecipients(env) {
@@ -323,7 +323,7 @@ async function getTelegramRecipients(env) {
       if (Array.isArray(subscribers)) {
         for (const id of subscribers) {
           const value = String(id);
-          if (/^-?\\d+$/.test(value)) recipients.add(value);
+          if (/^-?\d+$/.test(value)) recipients.add(value);
         }
       }
     } catch (_) {
@@ -340,7 +340,7 @@ async function setTelegramSubscriber(env, chatId, enabled) {
   if (raw) {
     try {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) subscribers = parsed.map(String).filter(id => /^-?\\d+$/.test(id));
+      if (Array.isArray(parsed)) subscribers = parsed.map(String).filter(id => /^-?\d+$/.test(id));
     } catch (_) {}
   }
   const id = String(chatId);
