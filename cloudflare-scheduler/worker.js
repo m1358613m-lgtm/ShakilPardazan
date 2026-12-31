@@ -16,20 +16,49 @@ export default {
   },
 
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === "POST" && url.pathname === "/telegram/webhook") {
+      if (!env.TELEGRAM_WEBHOOK_SECRET ||
+          request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.TELEGRAM_WEBHOOK_SECRET) {
+        return new Response("Unauthorized", { status: 401 });
+      }
+      if (!env.ALERT_STATE || !env.TELEGRAM_BOT_TOKEN) {
+        return new Response("Telegram storage is not configured", { status: 503 });
+      }
+      try {
+        const update = await request.json();
+        const message = update && update.message;
+        const chatId = message && message.chat && message.chat.id;
+        const command = String(message && message.text || "").trim().split(/\\s+/, 1)[0].toLowerCase();
+        if (chatId && command === "/start") {
+          await setTelegramSubscriber(env, chatId, true);
+          await sendTelegramToChat(env, chatId,
+            "✅ عضویت شما در SHAKIL PARDAZAN فعال شد. از این پس سیگنال‌های قطعی برای شما ارسال می‌شوند. برای لغو عضویت /stop را بفرستید.");
+        } else if (chatId && command === "/stop") {
+          await setTelegramSubscriber(env, chatId, false);
+          await sendTelegramToChat(env, chatId, "عضویت شما لغو شد. برای عضویت دوباره /start را بفرستید.");
+        }
+        return new Response("OK");
+      } catch (error) {
+        console.error("Telegram webhook error:", error && error.stack ? error.stack : error);
+        return new Response("Webhook processing failed", { status: 500 });
+      }
+    }
     if (request.method !== "GET") {
-      return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET" } });
+      return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, POST" } });
     }
     const githubReady = Boolean(env.GH_TOKEN && env.GH_OWNER && env.GH_REPO && env.GH_WORKFLOW && env.GH_REF);
-    const telegramReady = Boolean(env.TELEGRAM_BOT_TOKEN && getTelegramChatIds(env).length);
+    const telegramReady = Boolean(env.TELEGRAM_BOT_TOKEN && env.ALERT_STATE);
     const storageReady = Boolean(env.ALERT_STATE);
     const ready = githubReady && telegramReady && storageReady;
     return Response.json({
-      service: "SHAKIL WHALE HUNTER Scheduler",
+      service: "SHAKIL PARDAZAN Scheduler",
       ready,
       schedule: "*/5 * * * *",
       githubReady,
       telegramReady,
       alertStorageReady: storageReady,
+      telegramWebhookPath: "/telegram/webhook",
       reportSchema: 3,
       familyModel: "VOLUME + STRUCTURE + TREND; SCALP=ENTRY_GATE",
       note: "Health check only. Cron processes the latest completed report, then dispatches the next scan."
@@ -53,8 +82,8 @@ async function runScheduledCycle(env) {
 }
 
 async function processLatestReport(env) {
-  if (!env.ALERT_STATE || !env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
-    throw new Error("Missing ALERT_STATE, TELEGRAM_BOT_TOKEN, or TELEGRAM_CHAT_ID.");
+  if (!env.ALERT_STATE || !env.TELEGRAM_BOT_TOKEN) {
+    throw new Error("Missing ALERT_STATE or TELEGRAM_BOT_TOKEN.");
   }
 
   const setupKey = "telegram_setup_test_v2";
@@ -285,39 +314,72 @@ function getTelegramChatIds(env) {
   return [...new Set(raw.split(",").map(value => value.trim()).filter(value => /^-?\\d+$/.test(value)))];
 }
 
-async function sendTelegram(env, message) {
-  const chatIds = getTelegramChatIds(env);
-  if (!chatIds.length) throw new Error("No valid Telegram chat IDs configured in TELEGRAM_CHAT_ID.");
+async function getTelegramRecipients(env) {
+  const recipients = new Set(getTelegramChatIds(env));
+  const raw = await env.ALERT_STATE.get("telegram_subscribers_v1");
+  if (raw) {
+    try {
+      const subscribers = JSON.parse(raw);
+      if (Array.isArray(subscribers)) {
+        for (const id of subscribers) {
+          const value = String(id);
+          if (/^-?\\d+$/.test(value)) recipients.add(value);
+        }
+      }
+    } catch (_) {
+      console.error("Telegram subscriber list is unreadable.");
+    }
+  }
+  return [...recipients];
+}
 
+async function setTelegramSubscriber(env, chatId, enabled) {
+  const key = "telegram_subscribers_v1";
+  const raw = await env.ALERT_STATE.get(key);
+  let subscribers = [];
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) subscribers = parsed.map(String).filter(id => /^-?\\d+$/.test(id));
+    } catch (_) {}
+  }
+  const id = String(chatId);
+  subscribers = subscribers.filter(existing => existing !== id);
+  if (enabled) subscribers.push(id);
+  await env.ALERT_STATE.put(key, JSON.stringify([...new Set(subscribers)]));
+}
+
+async function sendTelegramToChat(env, chatId, message) {
+  const response = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, text: message, disable_web_page_preview: true })
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || result.ok !== true) {
+    throw new Error("Telegram sendMessage failed: HTTP " + response.status + " " + JSON.stringify(result).slice(0, 400));
+  }
+}
+
+async function sendTelegram(env, message) {
+  const chatIds = await getTelegramRecipients(env);
+  if (!chatIds.length) throw new Error("No Telegram recipients are subscribed.");
   const failures = [];
   let succeeded = 0;
   for (const chatId of chatIds) {
     try {
-      const response = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: message,
-          disable_web_page_preview: true
-        })
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || result.ok !== true) {
-        throw new Error("HTTP " + response.status + " " + JSON.stringify(result).slice(0, 300));
-      }
+      await sendTelegramToChat(env, chatId, message);
       succeeded++;
-      console.log("Telegram delivery succeeded for one configured recipient.");
     } catch (error) {
       failures.push(String(error && error.message || error));
-      console.error("Telegram delivery failed for one configured recipient:", error);
+      console.error("Telegram delivery failed for one recipient:", error);
     }
   }
-
   if (failures.length) {
     throw new Error("Telegram delivery incomplete: " + succeeded + "/" + chatIds.length +
       " recipients succeeded. " + failures.join(" | "));
   }
+  console.log("Telegram delivery succeeded for " + succeeded + " recipients.");
 }
 
 async function dispatchScan(env) {
