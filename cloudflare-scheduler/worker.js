@@ -20,7 +20,7 @@ export default {
       return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET" } });
     }
     const githubReady = Boolean(env.GH_TOKEN && env.GH_OWNER && env.GH_REPO && env.GH_WORKFLOW && env.GH_REF);
-    const telegramReady = Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID);
+    const telegramReady = Boolean(env.TELEGRAM_BOT_TOKEN && getTelegramChatIds(env).length);
     const storageReady = Boolean(env.ALERT_STATE);
     const ready = githubReady && telegramReady && storageReady;
     return Response.json({
@@ -280,21 +280,44 @@ function formatSignalMessage(signal, scannedAt) {
   ].join("\n");
 }
 
+function getTelegramChatIds(env) {
+  const raw = String(env.TELEGRAM_CHAT_ID || "");
+  return [...new Set(raw.split(",").map(value => value.trim()).filter(value => /^-?\\d+$/.test(value)))];
+}
+
 async function sendTelegram(env, message) {
-  const response = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      chat_id: env.TELEGRAM_CHAT_ID,
-      text: message,
-      disable_web_page_preview: true
-    })
-  });
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok || result.ok !== true) {
-    throw new Error("Telegram sendMessage failed: HTTP " + response.status + " " + JSON.stringify(result).slice(0, 400));
+  const chatIds = getTelegramChatIds(env);
+  if (!chatIds.length) throw new Error("No valid Telegram chat IDs configured in TELEGRAM_CHAT_ID.");
+
+  const failures = [];
+  let succeeded = 0;
+  for (const chatId of chatIds) {
+    try {
+      const response = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: message,
+          disable_web_page_preview: true
+        })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.ok !== true) {
+        throw new Error("HTTP " + response.status + " " + JSON.stringify(result).slice(0, 300));
+      }
+      succeeded++;
+      console.log("Telegram delivery succeeded for one configured recipient.");
+    } catch (error) {
+      failures.push(String(error && error.message || error));
+      console.error("Telegram delivery failed for one configured recipient:", error);
+    }
   }
-  console.log("Telegram sendMessage succeeded.");
+
+  if (failures.length) {
+    throw new Error("Telegram delivery incomplete: " + succeeded + "/" + chatIds.length +
+      " recipients succeeded. " + failures.join(" | "));
+  }
 }
 
 async function dispatchScan(env) {
