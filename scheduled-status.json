@@ -1,12 +1,12 @@
 {
-  "runStartedAt": "2026-12-31T23:17:04.652Z",
-  "scannedAt": "2026-12-31T23:17:23.820Z",
+  "runStartedAt": "2026-12-31T23:21:57.928Z",
+  "scannedAt": "2026-12-31T23:22:16.566Z",
   "triggerType": "automatic",
   "scheduleMode": "automatic",
   "triggerSource": "cloudflare_scheduler",
   "eventName": "workflow_dispatch",
-  "runId": "53054090885",
-  "runNumber": "2233",
+  "runId": "53054660415",
+  "runNumber": "2234",
   "runAttempt": "1",
   "schemaVersion": 3,
   "requestedSymbols": 20,
@@ -23,11 +23,12 @@
   "universeMode": "volume100",
   "marketSelection": null,
   "status": "error",
-  "successfulSymbols": 19,
-  "errorCount": 1,
+  "successfulSymbols": 18,
+  "errorCount": 2,
   "signalCount": 0,
   "errorDetails": [
-    "خطای داده: DEPTH_STALE_OR_FUTURE: عمر Snapshot برابر 6165ms پس از دریافت مجدد برای CRCLSTOCK_USDT"
+    "خطای داده: DEPTH_STALE_OR_FUTURE: عمر Snapshot برابر 6621ms پس از دریافت مجدد برای NVIDIA_USDT",
+    "خطای داده: DEPTH_STALE_OR_FUTURE: عمر Snapshot برابر 8239ms پس از دریافت مجدد برای SOXL_USDT"
   ],
   "rows": [
     [
@@ -35,7 +36,7 @@
       "WAIT",
       "2 از 3 | حداقل 3",
       "VOLUME:SHORT | STRUCTURE:SHORT | TREND:LONG",
-      "6.028",
+      "6.026",
       "—",
       "—",
       "—",
@@ -51,7 +52,7 @@
       "WAIT",
       "2 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:LONG | TREND:LONG",
-      "81.1",
+      "81.12",
       "—",
       "—",
       "—",
@@ -67,7 +68,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "143.63",
+      "143.54",
       "—",
       "—",
       "—",
@@ -115,7 +116,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "723.63",
+      "723.66",
       "—",
       "—",
       "—",
@@ -131,7 +132,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "3,564.9",
+      "3,564.83",
       "—",
       "—",
       "—",
@@ -147,7 +148,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "1,598.69",
+      "1,596.67",
       "—",
       "—",
       "—",
@@ -163,7 +164,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "678.79",
+      "678.81",
       "—",
       "—",
       "—",
@@ -175,17 +176,17 @@
       "جزئیات"
     ],
     [
-      "SOXL_USDT",
+      "CRCLSTOCK_USDT",
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "33.68",
+      "44.02",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "57/100",
+      "59/100",
       "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
       "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
       "جزئیات"
@@ -195,7 +196,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "820.11",
+      "820.04",
       "—",
       "—",
       "—",
@@ -211,7 +212,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "41.99",
+      "41.98",
       "—",
       "—",
       "—",
@@ -223,49 +224,17 @@
       "جزئیات"
     ],
     [
-      "NVIDIA_USDT",
-      "WAIT",
-      "1 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "135.11",
-      "—",
-      "—",
-      "—",
-      "—",
-      "—",
-      "49/100",
-      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
-      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
-      "جزئیات"
-    ],
-    [
-      "MAGMA_USDT",
-      "WAIT",
-      "0 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "2.76378",
-      "—",
-      "—",
-      "—",
-      "—",
-      "—",
-      "36/100",
-      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
-      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
-      "جزئیات"
-    ],
-    [
       "SOL_USDT",
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "59.8",
+      "59.76",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "32/100",
+      "38/100",
       "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
       "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
       "جزئیات"
@@ -275,7 +244,7 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "49,319.2",
+      "49,300",
       "—",
       "—",
       "—",
@@ -287,11 +256,27 @@
       "جزئیات"
     ],
     [
+      "MAGMA_USDT",
+      "WAIT",
+      "0 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
+      "2.79599",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "30/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
       "TAO_USDT",
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "155.87",
+      "155.43",
       "—",
       "—",
       "—",
@@ -307,7 +292,7 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "42.42",
+      "42.4",
       "—",
       "—",
       "—",
@@ -323,7 +308,7 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "1,014.27",
+      "1,011.6",
       "—",
       "—",
       "—",
@@ -339,14 +324,14 @@
   "connectionDiagnostic": {
     "connection": "Worker و بازار متصل هستند | ticker: 1165",
     "summary": "Worker پاسخ‌گو است. داده بازار دریافت شد. تعداد ticker: 1165",
-    "logTail": "[۲۳:۱۷:۰۵] آزمایش اتصال موفق بود.\n[۲۳:۱۷:۰۵] گزارش زمان‌بندی‌شده دریافت شد: 20 ردیف؛ 0 خطا.\n[۲۳:۱۷:۰۵] SHAKIL PARDAZAN BALANCED EDITION آماده است؛ اجرای زمان‌بندی‌شده از طریق Cloudflare Scheduler انجام می‌شود و اجرای دستی نیز در دسترس است."
+    "logTail": "[۲۳:۲۱:۵۹] آزمایش اتصال موفق بود.\n[۲۳:۲۱:۵۸] گزارش زمان‌بندی‌شده دریافت شد: 19 ردیف؛ 1 خطا.\n[۲۳:۲۱:۵۸] SHAKIL PARDAZAN BALANCED EDITION آماده است؛ اجرای زمان‌بندی‌شده از طریق Cloudflare Scheduler انجام می‌شود و اجرای دستی نیز در دسترس است."
   },
   "browserDiagnostics": {
     "pageErrors": [],
     "consoleErrors": [],
     "requestFailures": []
   },
-  "scanStatus": "وضعیت اسکن: پایان ناقص | 19 تحلیل | 1 خطای داده | 0 محدودیت نرخ | 0 تحلیل‌نشده",
+  "scanStatus": "وضعیت اسکن: پایان ناقص | 18 تحلیل | 2 خطای داده | 0 محدودیت نرخ | 0 تحلیل‌نشده",
   "signals": [],
   "shadow6BarBreakoutCount": 0,
   "shadow6BarWouldPassCount": 0,
@@ -356,7 +341,7 @@
     {
       "symbol": "COPPER_USDT",
       "status": "WAIT",
-      "price": 6.028,
+      "price": 6.026,
       "levels": {
         "entry": null,
         "sl": null,
@@ -396,14 +381,14 @@
               "id": "FLOW",
               "direction": "SHORT",
               "reason": "غلبه فشار فروش در توزیع حجم کندل‌ها",
-              "score": 57.79888619418816,
+              "score": 57.61818195419169,
               "diagnostics": {
                 "engine": "FLOW",
                 "lookbackCandles": 12,
-                "imbalance": -0.5779888619418816,
+                "imbalance": -0.5761818195419169,
                 "threshold": 0.18,
-                "totalVolume": 44532,
-                "signedVolume": -25738.99999999587,
+                "totalVolume": 44557,
+                "signedVolume": -25672.93333332919,
                 "method": "candle_close_location_volume_proxy",
                 "isActualTradeSideFlow": false
               }
@@ -496,14 +481,14 @@
         "FLOW": {
           "direction": "SHORT",
           "reason": "غلبه فشار فروش در توزیع حجم کندل‌ها",
-          "score": 57.79888619418816,
+          "score": 57.61818195419169,
           "diagnostics": {
             "engine": "FLOW",
             "lookbackCandles": 12,
-            "imbalance": -0.5779888619418816,
+            "imbalance": -0.5761818195419169,
             "threshold": 0.18,
-            "totalVolume": 44532,
-            "signedVolume": -25738.99999999587,
+            "totalVolume": 44557,
+            "signedVolume": -25672.93333332919,
             "method": "candle_close_location_volume_proxy",
             "isActualTradeSideFlow": false
           }
@@ -572,7 +557,7 @@
     {
       "symbol": "USOIL_USDT",
       "status": "WAIT",
-      "price": 81.1,
+      "price": 81.12,
       "levels": {
         "entry": null,
         "sl": null,
@@ -612,14 +597,14 @@
               "id": "FLOW",
               "direction": "LONG",
               "reason": "غلبه فشار خرید در توزیع حجم کندل‌ها",
-              "score": 46.646468310635456,
+              "score": 38.58543471010796,
               "diagnostics": {
                 "engine": "FLOW",
                 "lookbackCandles": 12,
-                "imbalance": 0.4664646831063545,
+                "imbalance": 0.38585434710107963,
                 "threshold": 0.18,
-                "totalVolume": 385711,
-                "signedVolume": 179920.5593856351,
+                "totalVolume": 409383,
+                "signedVolume": 157962.21017928128,
                 "method": "candle_close_location_volume_proxy",
                 "isActualTradeSideFlow": false
               }
@@ -712,14 +697,14 @@
         "FLOW": {
           "direction": "LONG",
           "reason": "غلبه فشار خرید در توزیع حجم کندل‌ها",
-          "score": 46.646468310635456,
+          "score": 38.58543471010796,
           "diagnostics": {
             "engine": "FLOW",
             "lookbackCandles": 12,
-            "imbalance": 0.4664646831063545,
+            "imbalance": 0.38585434710107963,
             "threshold": 0.18,
-            "totalVolume": 385711,
-            "signedVolume": 179920.5593856351,
+            "totalVolume": 409383,
+            "signedVolume": 157962.21017928128,
             "method": "candle_close_location_volume_proxy",
             "isActualTradeSideFlow": false
           }
@@ -786,10 +771,10 @@
       "dataCheckedAt": null
     }
   ],
-  "scanProgress": "پایان اسکن | نمادها: 20 | تحلیل موفق: 19 | خطای داده: 1 | محدودیت نرخ: 0 | تحلیل‌نشده: 0 | سیگنال: 0",
+  "scanProgress": "پایان اسکن | نمادها: 20 | تحلیل موفق: 18 | خطای داده: 2 | محدودیت نرخ: 0 | تحلیل‌نشده: 0 | سیگنال: 0",
   "actualSymbols": 20,
   "errorBreakdown": {
-    "DEPTH_DATA": 1
+    "DEPTH_DATA": 2
   },
   "staleDepthAgeStats": null,
   "staleTradeAgeStats": null,
