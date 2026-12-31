@@ -29,7 +29,7 @@ export default {
         const update = await request.json();
         const message = update && update.message;
         const chatId = message && message.chat && message.chat.id;
-        const command = String(message && message.text || "").trim().split(/\\s+/, 1)[0].toLowerCase();
+        const command = String(message && message.text || "").trim().split(/\s+/, 1)[0].toLowerCase();
         if (chatId && command === "/start") {
           await setTelegramSubscriber(env, chatId, true);
           await sendTelegramToChat(env, chatId,
