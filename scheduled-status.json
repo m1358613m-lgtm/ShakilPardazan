@@ -1,12 +1,12 @@
 {
-  "runStartedAt": "2026-12-31T12:51:33.385Z",
-  "scannedAt": "2026-12-31T12:51:54.809Z",
+  "runStartedAt": "2026-12-31T12:56:52.874Z",
+  "scannedAt": "2026-12-31T12:57:16.112Z",
   "triggerType": "automatic",
   "scheduleMode": "automatic",
   "triggerSource": "cloudflare_scheduler",
   "eventName": "workflow_dispatch",
-  "runId": "52967820708",
-  "runNumber": "2108",
+  "runId": "52968506866",
+  "runNumber": "2109",
   "runAttempt": "1",
   "schemaVersion": 3,
   "requestedSymbols": 20,
@@ -27,7 +27,7 @@
   "errorCount": 1,
   "signalCount": 0,
   "errorDetails": [
-    "خطای داده: DEPTH_STALE_OR_FUTURE: عمر Snapshot برابر 6114ms پس از دریافت مجدد برای XAUT_USDT"
+    "خطای داده: DEPTH_STALE_OR_FUTURE: عمر Snapshot برابر 6169ms پس از دریافت مجدد برای XAUT_USDT"
   ],
   "rows": [
     [
@@ -35,7 +35,7 @@
       "WAIT",
       "3 از 3 | حداقل 3",
       "VOLUME:LONG | STRUCTURE:LONG | TREND:LONG",
-      "62.54",
+      "62.5",
       "—",
       "—",
       "—",
@@ -51,7 +51,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "1,055.38",
+      "1,055.13",
       "—",
       "—",
       "—",
@@ -79,11 +79,11 @@
       "جزئیات"
     ],
     [
-      "SOXL_USDT",
+      "USOIL_USDT",
       "WAIT",
       "1 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "34.28",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
+      "80.8",
       "—",
       "—",
       "—",
@@ -95,17 +95,17 @@
       "جزئیات"
     ],
     [
-      "USOIL_USDT",
+      "NVIDIA_USDT",
       "WAIT",
       "1 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "80.9",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
+      "135.63",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "62/100",
+      "61/100",
       "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
       "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
       "جزئیات"
@@ -115,7 +115,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "687.25",
+      "686.3",
       "—",
       "—",
       "—",
@@ -127,11 +127,11 @@
       "جزئیات"
     ],
     [
-      "SOXS_USDT",
+      "SOXL_USDT",
       "WAIT",
       "1 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "41.31",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
+      "34.19",
       "—",
       "—",
       "—",
@@ -143,17 +143,17 @@
       "جزئیات"
     ],
     [
-      "NVIDIA_USDT",
+      "SOXS_USDT",
       "WAIT",
       "1 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "135.72",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
+      "41.43",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "55/100",
+      "56/100",
       "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
       "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
       "جزئیات"
@@ -163,7 +163,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "1,639",
+      "1,638.64",
       "—",
       "—",
       "—",
@@ -179,7 +179,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "5.959",
+      "5.96",
       "—",
       "—",
       "—",
@@ -195,7 +195,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "825.41",
+      "824.42",
       "—",
       "—",
       "—",
@@ -211,7 +211,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "50,975.9",
+      "50,974.7",
       "—",
       "—",
       "—",
@@ -227,7 +227,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "0.7617",
+      "0.7611",
       "—",
       "—",
       "—",
@@ -243,7 +243,7 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "42.05",
+      "42.12",
       "—",
       "—",
       "—",
@@ -259,7 +259,7 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "152.66",
+      "152.51",
       "—",
       "—",
       "—",
@@ -275,7 +275,7 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "3,559.36",
+      "3,560.84",
       "—",
       "—",
       "—",
@@ -291,7 +291,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:SHORT | TREND:WAIT",
-      "158.4",
+      "157.36",
       "—",
       "—",
       "—",
@@ -307,7 +307,7 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "45.32",
+      "45.33",
       "—",
       "—",
       "—",
@@ -323,7 +323,7 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "3.75655",
+      "3.69305",
       "—",
       "—",
       "—",
@@ -339,7 +339,7 @@
   "connectionDiagnostic": {
     "connection": "Worker و بازار متصل هستند | ticker: 1165",
     "summary": "Worker پاسخ‌گو است. داده بازار دریافت شد. تعداد ticker: 1165",
-    "logTail": "[۱۲:۵۱:۳۴] آزمایش اتصال موفق بود.\n[۱۲:۵۱:۳۳] SHAKIL WHALE HUNTER BALANCED EDITION آماده است؛ اجرای زمان‌بندی‌شده از طریق Cloudflare Scheduler انجام می‌شود و اجرای دستی نیز در دسترس است."
+    "logTail": "[۱۲:۵۶:۵۴] آزمایش اتصال موفق بود.\n[۱۲:۵۶:۵۳] SHAKIL WHALE HUNTER BALANCED EDITION آماده است؛ اجرای زمان‌بندی‌شده از طریق Cloudflare Scheduler انجام می‌شود و اجرای دستی نیز در دسترس است."
   },
   "browserDiagnostics": {
     "pageErrors": [],
@@ -356,7 +356,7 @@
     {
       "symbol": "SOL_USDT",
       "status": "WAIT",
-      "price": 62.54,
+      "price": 62.5,
       "levels": {
         "entry": null,
         "sl": null,
@@ -396,14 +396,14 @@
               "id": "FLOW",
               "direction": "LONG",
               "reason": "غلبه فشار خرید در توزیع حجم کندل‌ها",
-              "score": 22.903826904194744,
+              "score": 29.625698628223894,
               "diagnostics": {
                 "engine": "FLOW",
                 "lookbackCandles": 12,
-                "imbalance": 0.22903826904194746,
+                "imbalance": 0.29625698628223895,
                 "threshold": 0.18,
-                "totalVolume": 8922773,
-                "signedVolume": 2043656.4829742247,
+                "totalVolume": 9645501,
+                "signedVolume": 2857547.057442322,
                 "method": "candle_close_location_volume_proxy",
                 "isActualTradeSideFlow": false
               }
@@ -496,14 +496,14 @@
         "FLOW": {
           "direction": "LONG",
           "reason": "غلبه فشار خرید در توزیع حجم کندل‌ها",
-          "score": 22.903826904194744,
+          "score": 29.625698628223894,
           "diagnostics": {
             "engine": "FLOW",
             "lookbackCandles": 12,
-            "imbalance": 0.22903826904194746,
+            "imbalance": 0.29625698628223895,
             "threshold": 0.18,
-            "totalVolume": 8922773,
-            "signedVolume": 2043656.4829742247,
+            "totalVolume": 9645501,
+            "signedVolume": 2857547.057442322,
             "method": "candle_close_location_volume_proxy",
             "isActualTradeSideFlow": false
           }
@@ -565,8 +565,8 @@
       "confirm": {
         "ok": false,
         "reason": "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
-        "ratio": 0.1755485893416884,
-        "atr": 0.2278571428571437
+        "ratio": 1.5467422096317267,
+        "atr": 0.2521428571428577
       },
       "quoteSnapshot": null,
       "dataCheckedAt": null
