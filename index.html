@@ -112,9 +112,10 @@ footer{text-align:center;color:var(--muted);padding:18px;font-size:10px;line-hei
 <th>قیمت</th><th>ورود</th><th>SL</th><th>TP1</th><th>TP2</th><th>TP3</th>
 <th>قدرت</th><th>علت تصمیم</th><th>تأیید ورود</th><th>جزئیات</th>
 </tr></thead>
-<tbody id="results"><tr><td colspan="14" class="muted">هنوز اسکن انجام نشده است.</td></tr></tbody>
+<tbody id="results"><tr><td colspan="14" class="muted">در انتظار دریافت آخرین گزارش اسکن زمان‌بندی‌شده...</td></tr></tbody>
 </table>
 </div>
+<div class="small" id="scheduledReportStatus">در حال دریافت آخرین گزارش اسکن زمان‌بندی‌شده...</div>
 </div>
 </section>
 
@@ -1066,6 +1067,49 @@ function renderResults(){
 function updateSymbolSelect(){
  $("detailSymbol").innerHTML=results.map(r=>`<option value="${escapeHTML(r.symbol)}">${escapeHTML(r.symbol)}</option>`).join("");
 }
+
+/* SCHEDULED REPORT: display-only; does not run or alter market analysis */
+async function loadScheduledReport(){
+ if(lastScanAt!==null)return;
+ const status=$("scheduledReportStatus");
+ try{
+  const response=await fetch("./scheduled-status.json?ts="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const report=await response.json();
+  if(!report||report.schemaVersion!==3||!Array.isArray(report.rows))throw new Error("ساختار گزارش زمان‌بندی‌شده معتبر نیست.");
+  const rows=report.rows.filter(row=>Array.isArray(row)&&row.length>=13).slice(0,100);
+  if(!rows.length){
+   $("results").innerHTML='<tr><td colspan="14" class="muted">در آخرین گزارش، ردیفی برای نمایش وجود ندارد.</td></tr>';
+  }else{
+   $("results").innerHTML=rows.map(row=>{
+    const direction=String(row[1]||"WAIT");
+    return "<tr>"+row.slice(0,14).map((value,index)=>{
+     const cls=index===1?sideClass(direction):(index===11||index===12?"reason":"");
+     const title=(index===3||index===11||index===12)?' title="'+escapeHTML(value)+'"':"";
+     const shown=index===13?"گزارش زمان‌بندی‌شده":escapeHTML(value);
+     return "<td"+(cls?' class="'+cls+'"':"")+title+">"+shown+"</td>";
+    }).join("")+"</tr>";
+   }).join("");
+  }
+  $("statSymbols").textContent=Number(report.actualSymbols)||Number(report.requestedSymbols)||rows.length;
+  $("statSignals").textContent=Number(report.signalCount)||0;
+  $("statErrors").textContent=Number(report.errorCount)||0;
+  $("statFamilies").textContent=Number(report.scanConfig?.activeFamilyCount)||3;
+  const scannedAt=report.scannedAt?new Date(report.scannedAt):null;
+  const when=scannedAt&&!Number.isNaN(scannedAt.getTime())?scannedAt.toLocaleString("fa-IR"):"زمان نامشخص";
+  const scanText=String(report.scanStatus||"وضعیت گزارش نامشخص").replace(/^وضعیت اسکن:\\s*/,"");
+  const isComplete=report.status==="success"&&scanText.includes("پایان موفق");
+  setScanStatus("گزارش زمان‌بندی‌شده | "+scanText,isComplete);
+  status.textContent="آخرین گزارش زمان‌بندی‌شده: "+when+" | ردیف‌های قابل نمایش: "+rows.length+
+   " | نمادهای تحلیل‌شده: "+(Number(report.successfulSymbols)||0)+
+   " | خطاها: "+(Number(report.errorCount)||0)+" | منبع: Cloudflare Scheduler / GitHub Actions";
+  status.style.color=isComplete?"var(--green)":"var(--yellow)";
+  log("گزارش زمان‌بندی‌شده دریافت شد: "+rows.length+" ردیف؛ "+(Number(report.errorCount)||0)+" خطا.");
+ }catch(error){
+  status.textContent="گزارش زمان‌بندی‌شده دریافت نشد: "+error.message+" | پس از انتشار گزارش بعدی دوباره بررسی می‌شود.";
+  status.style.color="var(--yellow)";
+ }
+}
 window.showSymbol=function(i){
  const r=results[i];if(!r)return;
  $("detailSymbol").value=r.symbol;
@@ -1306,6 +1350,8 @@ log("SHAKIL PARDAZAN BALANCED EDITION آماده است؛ اجرای زمان‌
 // Restore the last user-triggered connection test without making a network request.
 restoreConnectionState();
 // No Worker/network checks on page load: preserve Cloudflare quota.
+loadScheduledReport();
+setInterval(loadScheduledReport,60000);
 </script>
 </body>
 </html>
