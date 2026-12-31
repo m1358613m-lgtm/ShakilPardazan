@@ -1,98 +1,765 @@
 {
-  "runStartedAt": "2026-12-31T16:36:26.417Z",
-  "scannedAt": "2026-12-31T16:36:31.760Z",
+  "runStartedAt": "2026-12-31T16:41:56.667Z",
+  "scannedAt": "2026-12-31T16:42:19.435Z",
   "triggerType": "automatic",
   "scheduleMode": "automatic",
   "triggerSource": "cloudflare_scheduler",
   "eventName": "workflow_dispatch",
-  "runId": "53000802073",
-  "runNumber": "2153",
+  "runId": "53001538360",
+  "runNumber": "2154",
   "runAttempt": "1",
   "schemaVersion": 3,
   "requestedSymbols": 20,
   "scanConfig": {
     "minFamilies": 3,
     "minStrength": 55,
-    "activeFamilyNames": [],
-    "activeFamilyCount": 0
+    "activeFamilyNames": [
+      "VOLUME",
+      "STRUCTURE",
+      "TREND"
+    ],
+    "activeFamilyCount": 3
   },
   "universeMode": "volume100",
   "marketSelection": null,
   "status": "error",
-  "successfulSymbols": 0,
-  "errorCount": 20,
+  "successfulSymbols": 17,
+  "errorCount": 3,
   "signalCount": 0,
   "errorDetails": [
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;TAO&#95;USDT&#63;\" on this server.<P>",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;SPY&#95;USDT&#63;\" on this server.<P>",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;USOIL&#95;USDT&#63;\" on this server.<",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;SOXS&#95;USDT&#63;\" on this server.<P",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;NVIDIA&#95;USDT&#63;\" on this server.",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;CRCLSTOCK&#95;USDT&#63;\" on this serv",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;XAUT&#95;USDT&#63;\" on this server.<P",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;SKHYNIXSTOCK&#95;USDT&#63;\" on this s",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;ANTHROPIC&#95;USDT&#63;\" on this serv",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;XRP&#95;USDT&#63;\" on this server.<P>",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;MAGMA&#95;USDT&#63;\" on this server.<",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;MUSTOCK&#95;USDT&#63;\" on this server",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;COPPER&#95;USDT&#63;\" on this server.",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;SOXL&#95;USDT&#63;\" on this server.<P",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;SILVER&#95;USDT&#63;\" on this server.",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;XAU&#95;USDT&#63;\" on this server.<P>",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;SOL&#95;USDT&#63;\" on this server.<P>",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;ETH&#95;USDT&#63;\" on this server.<P>",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;ZEC&#95;USDT&#63;\" on this server.<P>",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;BTC&#95;USDT&#63;\" on this server.<P>"
+    "خطای داده: Endpoint rate limit exceeded. Resource: /api/v1/contract/kline/*; scope: IP",
+    "خطای داده: Endpoint rate limit exceeded. Resource: /api/v1/contract/kline/*; scope: IP",
+    "خطای داده: Endpoint rate limit exceeded. Resource: /api/v1/contract/kline/*; scope: IP"
   ],
   "rows": [
     [
-      "داده‌ای برای نمایش وجود ندارد."
+      "SOXS_USDT",
+      "WAIT",
+      "2 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:LONG | TREND:LONG",
+      "42.23",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "68/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "SPY_USDT",
+      "WAIT",
+      "2 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:SHORT | TREND:SHORT",
+      "722.62",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "67/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "XRP_USDT",
+      "WAIT",
+      "2 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:SHORT | TREND:SHORT",
+      "0.7344",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "55/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "CRCLSTOCK_USDT",
+      "WAIT",
+      "2 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:SHORT | TREND:SHORT",
+      "43.85",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "46/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "USOIL_USDT",
+      "WAIT",
+      "1 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
+      "80.97",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "72/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "COPPER_USDT",
+      "WAIT",
+      "1 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
+      "6.038",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "61/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "ZEC_USDT",
+      "WAIT",
+      "1 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:SHORT | TREND:LONG",
+      "1,010.89",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "52/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "SKHYNIXSTOCK_USDT",
+      "WAIT",
+      "1 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
+      "821.04",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "46/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "MUSTOCK_USDT",
+      "WAIT",
+      "1 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
+      "685.11",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "44/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "MAGMA_USDT",
+      "WAIT",
+      "0 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
+      "2.46577",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "34/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "TAO_USDT",
+      "WAIT",
+      "0 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
+      "157",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "31/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "XAU_USDT",
+      "WAIT",
+      "0 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
+      "3,580.28",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "19/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "BTC_USDT",
+      "WAIT",
+      "1 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:SHORT | TREND:WAIT",
+      "49,185.1",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "18/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "XAUT_USDT",
+      "WAIT",
+      "0 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
+      "3,561.4",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "18/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "ETH_USDT",
+      "WAIT",
+      "1 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:SHORT | TREND:WAIT",
+      "1,585.56",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "15/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "SOL_USDT",
+      "WAIT",
+      "1 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:SHORT | TREND:WAIT",
+      "59.21",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "13/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
+    ],
+    [
+      "SILVER_USDT",
+      "WAIT",
+      "0 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
+      "42.37",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "13/100",
+      "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد.",
+      "جزئیات"
     ]
   ],
   "error": null,
   "connectionDiagnostic": {
     "connection": "Worker و بازار متصل هستند | ticker: 1165",
     "summary": "Worker پاسخ‌گو است. داده بازار دریافت شد. تعداد ticker: 1165",
-    "logTail": "[۱۶:۳۶:۲۷] آزمایش اتصال موفق بود.\n[۱۶:۳۶:۲۶] SHAKIL WHALE HUNTER BALANCED EDITION آماده است؛ اجرای زمان‌بندی‌شده از طریق Cloudflare Scheduler انجام می‌شود و اجرای دستی نیز در دسترس است."
+    "logTail": "[۱۶:۴۱:۵۷] آزمایش اتصال موفق بود.\n[۱۶:۴۱:۵۷] SHAKIL WHALE HUNTER BALANCED EDITION آماده است؛ اجرای زمان‌بندی‌شده از طریق Cloudflare Scheduler انجام می‌شود و اجرای دستی نیز در دسترس است."
   },
   "browserDiagnostics": {
     "pageErrors": [],
-    "consoleErrors": [
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()",
-      "Failed to load resource: the server responded with a status of 403 ()"
-    ],
+    "consoleErrors": [],
     "requestFailures": []
   },
-  "scanStatus": "وضعیت اسکن: پایان ناقص | 0 تحلیل | 20 خطای داده | 0 محدودیت نرخ | 0 تحلیل‌نشده",
+  "scanStatus": "وضعیت اسکن: پایان ناقص | 17 تحلیل | 3 خطای داده | 0 محدودیت نرخ | 0 تحلیل‌نشده",
   "signals": [],
   "shadow6BarBreakoutCount": 0,
   "shadow6BarWouldPassCount": 0,
   "shadowCandidates": [],
-  "quoteAuditCount": 0,
-  "quoteAudit": [],
-  "scanProgress": "پایان اسکن | نمادها: 20 | تحلیل موفق: 0 | خطای داده: 20 | محدودیت نرخ: 0 | تحلیل‌نشده: 0 | سیگنال: 0",
+  "quoteAuditCount": 2,
+  "quoteAudit": [
+    {
+      "symbol": "SOXS_USDT",
+      "status": "WAIT",
+      "price": 42.23,
+      "levels": {
+        "entry": null,
+        "sl": null,
+        "tp1": null,
+        "tp2": null,
+        "tp3": null
+      },
+      "familyCount": 2,
+      "activeFamilyCount": 3,
+      "strength": 68,
+      "reason": "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "families": {
+        "VOLUME": {
+          "direction": "WAIT",
+          "reason": "تأیید دو موتوره لازم است؛ WHALE و FLOW هم‌جهت نیستند یا یکی WAIT است",
+          "votes": [
+            {
+              "id": "WHALE",
+              "direction": "WAIT",
+              "reason": "حجم غیرعادی نسبت به میانگین دیده نشد",
+              "score": 0,
+              "diagnostics": {
+                "engine": "WHALE",
+                "volumeRatio": 0.4049810173094674,
+                "volumeThreshold": 1.65,
+                "bodyRatio": 0.7714285714285772,
+                "bodyThreshold": 0.3,
+                "closeLocation": 0.9714285714285772,
+                "longLocationThreshold": 0.7,
+                "shortLocationThreshold": 0.3,
+                "candleDirection": "LONG",
+                "lastVolume": 7963,
+                "averagePriorVolume": 19662.65
+              }
+            },
+            {
+              "id": "FLOW",
+              "direction": "LONG",
+              "reason": "غلبه فشار خرید در توزیع حجم کندل‌ها",
+              "score": 19.240163495121447,
+              "diagnostics": {
+                "engine": "FLOW",
+                "lookbackCandles": 12,
+                "imbalance": 0.19240163495121448,
+                "threshold": 0.18,
+                "totalVolume": 200328,
+                "signedVolume": 38543.434726506894,
+                "method": "candle_close_location_volume_proxy",
+                "isActualTradeSideFlow": false
+              }
+            }
+          ]
+        },
+        "STRUCTURE": {
+          "direction": "LONG",
+          "reason": "رأی هم‌جهت خانواده",
+          "votes": [
+            {
+              "id": "LIQ",
+              "direction": "WAIT",
+              "reason": "بازپس‌گیری معتبر سقف یا کف اخیر تأیید نشد",
+              "score": 0,
+              "diagnostics": {
+                "engine": "LIQ",
+                "priorHigh": 41.96,
+                "priorLow": 40.01,
+                "lastHigh": 42.18,
+                "lastLow": 41.83,
+                "lastClose": 42.17,
+                "bodyRatio": 0.7714285714285772,
+                "bodyThreshold": 0.25,
+                "sweepLow": false,
+                "reclaimLow": true,
+                "bullCandle": true,
+                "sweepHigh": true,
+                "reclaimHigh": false,
+                "bearCandle": false,
+                "bodyPass": true,
+                "atrValid": true
+              }
+            },
+            {
+              "id": "SMC",
+              "direction": "LONG",
+              "reason": "شکست ساختار صعودی همراه با کندل جابه‌جایی",
+              "score": 80,
+              "diagnostics": {
+                "engine": "SMC",
+                "priorHigh": 41.96,
+                "priorLow": 40.01,
+                "lastClose": 42.17,
+                "atr": 0.5378571428571425,
+                "displacement": 0.5019920318725162,
+                "displacementThreshold": 0.45,
+                "bullishBreak": true,
+                "bullishCandle": true,
+                "bearishBreak": false,
+                "bearishCandle": false,
+                "displacementPass": true,
+                "atrValid": true
+              }
+            }
+          ]
+        },
+        "TREND": {
+          "direction": "LONG",
+          "reason": "رأی تک‌موتوره فعال",
+          "votes": [
+            {
+              "id": "TREND",
+              "direction": "LONG",
+              "reason": "هم‌راستایی روند در حداقل دو تایم‌فریم از سه تایم‌فریم",
+              "score": 90
+            }
+          ]
+        }
+      },
+      "votes": {
+        "WHALE": {
+          "direction": "WAIT",
+          "reason": "حجم غیرعادی نسبت به میانگین دیده نشد",
+          "score": 0,
+          "diagnostics": {
+            "engine": "WHALE",
+            "volumeRatio": 0.4049810173094674,
+            "volumeThreshold": 1.65,
+            "bodyRatio": 0.7714285714285772,
+            "bodyThreshold": 0.3,
+            "closeLocation": 0.9714285714285772,
+            "longLocationThreshold": 0.7,
+            "shortLocationThreshold": 0.3,
+            "candleDirection": "LONG",
+            "lastVolume": 7963,
+            "averagePriorVolume": 19662.65
+          }
+        },
+        "FLOW": {
+          "direction": "LONG",
+          "reason": "غلبه فشار خرید در توزیع حجم کندل‌ها",
+          "score": 19.240163495121447,
+          "diagnostics": {
+            "engine": "FLOW",
+            "lookbackCandles": 12,
+            "imbalance": 0.19240163495121448,
+            "threshold": 0.18,
+            "totalVolume": 200328,
+            "signedVolume": 38543.434726506894,
+            "method": "candle_close_location_volume_proxy",
+            "isActualTradeSideFlow": false
+          }
+        },
+        "LIQ": {
+          "direction": "WAIT",
+          "reason": "بازپس‌گیری معتبر سقف یا کف اخیر تأیید نشد",
+          "score": 0,
+          "diagnostics": {
+            "engine": "LIQ",
+            "priorHigh": 41.96,
+            "priorLow": 40.01,
+            "lastHigh": 42.18,
+            "lastLow": 41.83,
+            "lastClose": 42.17,
+            "bodyRatio": 0.7714285714285772,
+            "bodyThreshold": 0.25,
+            "sweepLow": false,
+            "reclaimLow": true,
+            "bullCandle": true,
+            "sweepHigh": true,
+            "reclaimHigh": false,
+            "bearCandle": false,
+            "bodyPass": true,
+            "atrValid": true
+          }
+        },
+        "SMC": {
+          "direction": "LONG",
+          "reason": "شکست ساختار صعودی همراه با کندل جابه‌جایی",
+          "score": 80,
+          "diagnostics": {
+            "engine": "SMC",
+            "priorHigh": 41.96,
+            "priorLow": 40.01,
+            "lastClose": 42.17,
+            "atr": 0.5378571428571425,
+            "displacement": 0.5019920318725162,
+            "displacementThreshold": 0.45,
+            "bullishBreak": true,
+            "bullishCandle": true,
+            "bearishBreak": false,
+            "bearishCandle": false,
+            "displacementPass": true,
+            "atrValid": true
+          }
+        },
+        "TREND": {
+          "direction": "LONG",
+          "reason": "هم‌راستایی روند در حداقل دو تایم‌فریم از سه تایم‌فریم",
+          "score": 90
+        },
+        "SCALP": {
+          "direction": "LONG",
+          "reason": "EMA9 بالای EMA20 و مومنتوم ۵ دقیقه هم‌جهت با ۱۵ دقیقه",
+          "score": 70
+        }
+      },
+      "confirm": {
+        "ok": false,
+        "reason": "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد."
+      },
+      "quoteSnapshot": null,
+      "dataCheckedAt": null
+    },
+    {
+      "symbol": "SPY_USDT",
+      "status": "WAIT",
+      "price": 722.62,
+      "levels": {
+        "entry": null,
+        "sl": null,
+        "tp1": null,
+        "tp2": null,
+        "tp3": null
+      },
+      "familyCount": 2,
+      "activeFamilyCount": 3,
+      "strength": 67,
+      "reason": "SCAN INCOMPLETE: به علت خطا یا محدودیت نرخ، هیچ سیگنالی مجاز نیست.",
+      "families": {
+        "VOLUME": {
+          "direction": "WAIT",
+          "reason": "تأیید دو موتوره لازم است؛ WHALE و FLOW هم‌جهت نیستند یا یکی WAIT است",
+          "votes": [
+            {
+              "id": "WHALE",
+              "direction": "WAIT",
+              "reason": "حجم غیرعادی نسبت به میانگین دیده نشد",
+              "score": 0,
+              "diagnostics": {
+                "engine": "WHALE",
+                "volumeRatio": 0.012149341975527327,
+                "volumeThreshold": 1.65,
+                "bodyRatio": 0.9685039370078127,
+                "bodyThreshold": 0.3,
+                "closeLocation": 0.02362204724416286,
+                "longLocationThreshold": 0.7,
+                "shortLocationThreshold": 0.3,
+                "candleDirection": "SHORT",
+                "lastVolume": 12171,
+                "averagePriorVolume": 1001782.65
+              }
+            },
+            {
+              "id": "FLOW",
+              "direction": "WAIT",
+              "reason": "عدم‌تعادل حجمی کافی نیست",
+              "score": 15.03217750676603,
+              "diagnostics": {
+                "engine": "FLOW",
+                "lookbackCandles": 12,
+                "imbalance": 0.1503217750676603,
+                "threshold": 0.18,
+                "totalVolume": 5441408,
+                "signedVolume": 817962.1094273673,
+                "method": "candle_close_location_volume_proxy",
+                "isActualTradeSideFlow": false
+              }
+            }
+          ]
+        },
+        "STRUCTURE": {
+          "direction": "SHORT",
+          "reason": "رأی هم‌جهت خانواده",
+          "votes": [
+            {
+              "id": "LIQ",
+              "direction": "WAIT",
+              "reason": "بازپس‌گیری معتبر سقف یا کف اخیر تأیید نشد",
+              "score": 0,
+              "diagnostics": {
+                "engine": "LIQ",
+                "priorHigh": 730.35,
+                "priorLow": 723.2,
+                "lastHigh": 723.43,
+                "lastLow": 722.16,
+                "lastClose": 722.19,
+                "bodyRatio": 0.9685039370078127,
+                "bodyThreshold": 0.25,
+                "sweepLow": true,
+                "reclaimLow": false,
+                "bullCandle": false,
+                "sweepHigh": false,
+                "reclaimHigh": true,
+                "bearCandle": true,
+                "bodyPass": true,
+                "atrValid": true
+              }
+            },
+            {
+              "id": "SMC",
+              "direction": "SHORT",
+              "reason": "شکست ساختار نزولی همراه با کندل جابه‌جایی",
+              "score": 80,
+              "diagnostics": {
+                "engine": "SMC",
+                "priorHigh": 730.35,
+                "priorLow": 723.2,
+                "lastClose": 722.19,
+                "atr": 1.3807142857142805,
+                "displacement": 0.8908432488359405,
+                "displacementThreshold": 0.45,
+                "bullishBreak": false,
+                "bullishCandle": false,
+                "bearishBreak": true,
+                "bearishCandle": true,
+                "displacementPass": true,
+                "atrValid": true
+              }
+            }
+          ]
+        },
+        "TREND": {
+          "direction": "SHORT",
+          "reason": "رأی تک‌موتوره فعال",
+          "votes": [
+            {
+              "id": "TREND",
+              "direction": "SHORT",
+              "reason": "هم‌راستایی نزولی در حداقل دو تایم‌فریم از سه تایم‌فریم",
+              "score": 90
+            }
+          ]
+        }
+      },
+      "votes": {
+        "WHALE": {
+          "direction": "WAIT",
+          "reason": "حجم غیرعادی نسبت به میانگین دیده نشد",
+          "score": 0,
+          "diagnostics": {
+            "engine": "WHALE",
+            "volumeRatio": 0.012149341975527327,
+            "volumeThreshold": 1.65,
+            "bodyRatio": 0.9685039370078127,
+            "bodyThreshold": 0.3,
+            "closeLocation": 0.02362204724416286,
+            "longLocationThreshold": 0.7,
+            "shortLocationThreshold": 0.3,
+            "candleDirection": "SHORT",
+            "lastVolume": 12171,
+            "averagePriorVolume": 1001782.65
+          }
+        },
+        "FLOW": {
+          "direction": "WAIT",
+          "reason": "عدم‌تعادل حجمی کافی نیست",
+          "score": 15.03217750676603,
+          "diagnostics": {
+            "engine": "FLOW",
+            "lookbackCandles": 12,
+            "imbalance": 0.1503217750676603,
+            "threshold": 0.18,
+            "totalVolume": 5441408,
+            "signedVolume": 817962.1094273673,
+            "method": "candle_close_location_volume_proxy",
+            "isActualTradeSideFlow": false
+          }
+        },
+        "LIQ": {
+          "direction": "WAIT",
+          "reason": "بازپس‌گیری معتبر سقف یا کف اخیر تأیید نشد",
+          "score": 0,
+          "diagnostics": {
+            "engine": "LIQ",
+            "priorHigh": 730.35,
+            "priorLow": 723.2,
+            "lastHigh": 723.43,
+            "lastLow": 722.16,
+            "lastClose": 722.19,
+            "bodyRatio": 0.9685039370078127,
+            "bodyThreshold": 0.25,
+            "sweepLow": true,
+            "reclaimLow": false,
+            "bullCandle": false,
+            "sweepHigh": false,
+            "reclaimHigh": true,
+            "bearCandle": true,
+            "bodyPass": true,
+            "atrValid": true
+          }
+        },
+        "SMC": {
+          "direction": "SHORT",
+          "reason": "شکست ساختار نزولی همراه با کندل جابه‌جایی",
+          "score": 80,
+          "diagnostics": {
+            "engine": "SMC",
+            "priorHigh": 730.35,
+            "priorLow": 723.2,
+            "lastClose": 722.19,
+            "atr": 1.3807142857142805,
+            "displacement": 0.8908432488359405,
+            "displacementThreshold": 0.45,
+            "bullishBreak": false,
+            "bullishCandle": false,
+            "bearishBreak": true,
+            "bearishCandle": true,
+            "displacementPass": true,
+            "atrValid": true
+          }
+        },
+        "TREND": {
+          "direction": "SHORT",
+          "reason": "هم‌راستایی نزولی در حداقل دو تایم‌فریم از سه تایم‌فریم",
+          "score": 90
+        },
+        "SCALP": {
+          "direction": "SHORT",
+          "reason": "EMA9 زیر EMA20 و مومنتوم ۵ دقیقه هم‌جهت با ۱۵ دقیقه",
+          "score": 70
+        }
+      },
+      "confirm": {
+        "ok": false,
+        "reason": "صدور سیگنال تا تکمیل تحلیل همه نمادها متوقف شد."
+      },
+      "quoteSnapshot": null,
+      "dataCheckedAt": null
+    }
+  ],
+  "scanProgress": "پایان اسکن | نمادها: 20 | تحلیل موفق: 17 | خطای داده: 3 | محدودیت نرخ: 0 | تحلیل‌نشده: 0 | سیگنال: 0",
   "actualSymbols": 20,
   "errorBreakdown": {
-    "DATA_QUALITY": 20
+    "DATA_QUALITY": 3
   },
   "staleDepthAgeStats": null,
   "staleTradeAgeStats": null,
