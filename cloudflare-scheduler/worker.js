@@ -1,10 +1,10 @@
 /**
- * SHAKIL WHALE HUNTER — three-family scheduler + SCALP entry gate
+ * SHAKIL PARDAZAN — three-family scheduler + SCALP entry gate
  * Deploy only to the separate "shakil-scheduler" Worker.
  * The market-data Worker named "shakil" is intentionally untouched.
  */
 const API_VERSION = "2022-11-28";
-const REPORT_URL = "https://m1358613m-lgtm.github.io/ShakilWhaleHunter/scheduled-status.json";
+const REPORT_URL = "https://m1358613m-lgtm.github.io/ShakilPardazan/scheduled-status.json";
 const MAX_REPORT_AGE_MS = 15 * 60 * 1000;
 const ALERT_COOLDOWN_SECONDS = 6 * 60 * 60;
 const MAX_ENTRY_DEVIATION_PCT = 0.30;
@@ -89,7 +89,7 @@ async function processLatestReport(env) {
   const setupKey = "telegram_setup_test_v2";
   if (await env.ALERT_STATE.get(setupKey) !== "sent") {
     await sendTelegram(env,
-      "✅ اتصال تلگرام SHAKIL WHALE HUNTER برقرار شد. از این پس فقط سیگنال‌های تأییدشده سه‌خانواده‌ای با تأیید جداگانه SCALP ارسال می‌شوند. این ربات هیچ سفارشی اجرا نمی‌کند.");
+      "✅ اتصال تلگرام SHAKIL PARDAZAN برقرار شد. از این پس فقط سیگنال‌های تأییدشده سه‌خانواده‌ای با تأیید جداگانه SCALP ارسال می‌شوند. این ربات هیچ سفارشی اجرا نمی‌کند.");
     await env.ALERT_STATE.put(setupKey, "sent");
   }
 
@@ -288,7 +288,7 @@ function toNumber(value) {
 function formatSignalMessage(signal, scannedAt) {
   const time = new Date(scannedAt).toLocaleString("fa-IR", { timeZone: "Asia/Tehran" });
   return [
-    "🚨 SHAKIL WHALE HUNTER — سیگنال قطعی سه‌خانواده‌ای + تأیید ورود",
+    "🚨 SHAKIL PARDAZAN — سیگنال قطعی سه‌خانواده‌ای + تأیید ورود",
     "",
     "نماد: " + signal.symbol,
     "جهت: " + (signal.direction === "LONG" ? "🟢 LONG" : "🔴 SHORT"),
