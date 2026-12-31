@@ -1,7 +1,7 @@
 const { chromium } = require("playwright");
 const fs = require("node:fs");
 
-const PAGE_URL = process.env.PAGES_URL || "https://m1358613m-lgtm.github.io/ShakilWhaleHunter/";
+const PAGE_URL = process.env.PAGES_URL || "https://m1358613m-lgtm.github.io/ShakilPardazan/";
 const OUTPUT = process.env.OUTPUT_FILE || "scheduled-status.json";
 const SCAN_SYMBOLS = Math.max(5, Math.min(40, Number(process.env.SCAN_SYMBOLS) || 20));
 const SCAN_MIN_FAMILIES = 3;
