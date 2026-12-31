@@ -1,12 +1,12 @@
 {
-  "runStartedAt": "2026-12-31T07:11:29.001Z",
-  "scannedAt": "2026-12-31T07:11:50.345Z",
+  "runStartedAt": "2026-12-31T07:16:35.635Z",
+  "scannedAt": "2026-12-31T07:16:58.884Z",
   "triggerType": "automatic",
   "scheduleMode": "automatic",
   "triggerSource": "cloudflare_scheduler",
   "eventName": "workflow_dispatch",
-  "runId": "52921389644",
-  "runNumber": "2040",
+  "runId": "52922049892",
+  "runNumber": "2041",
   "runAttempt": "1",
   "schemaVersion": 3,
   "requestedSymbols": 20,
@@ -25,39 +25,71 @@
   "status": "success",
   "successfulSymbols": 20,
   "errorCount": 0,
-  "signalCount": 0,
+  "signalCount": 1,
   "errorDetails": [],
   "rows": [
     [
-      "ANTHROPIC_USDT",
-      "WAIT",
-      "2 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:LONG | TREND:LONG",
-      "154.52",
-      "—",
-      "—",
-      "—",
-      "—",
-      "—",
-      "84/100",
-      "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "SOXL_USDT",
+      "SHORT",
+      "3 از 3 | حداقل 3",
+      "VOLUME:SHORT | STRUCTURE:SHORT | TREND:SHORT",
+      "34.42",
+      "34.42",
+      "34.745714",
+      "34.094286",
+      "33.768571",
+      "33.442857",
+      "77/100",
+      "سیگنال SHORT: توافق هر سه خانواده مستقل، رأی SCALP و ماشه ورود ۵ دقیقه‌ای تأیید شدند.",
+      "کندل بسته‌شده ۵ دقیقه، جهت روند و ماشه ورود تأیید شدند",
       "جزئیات"
     ],
     [
       "MUSTOCK_USDT",
       "WAIT",
-      "3 از 3 | حداقل 3",
-      "VOLUME:SHORT | STRUCTURE:SHORT | TREND:SHORT",
-      "694.44",
+      "2 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:SHORT | TREND:SHORT",
+      "692.8",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "78/100",
-      "NO SETUP: رأی Precision Scalper با جهت سه خانواده هم‌جهت نیست؛ ماشه ورود تأیید نشد.",
-      "NO SETUP: رأی Precision Scalper با جهت سه خانواده هم‌جهت نیست؛ ماشه ورود تأیید نشد.",
+      "74/100",
+      "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "جزئیات"
+    ],
+    [
+      "SOXS_USDT",
+      "WAIT",
+      "2 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:LONG | TREND:LONG",
+      "41.16",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "71/100",
+      "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "جزئیات"
+    ],
+    [
+      "NVIDIA_USDT",
+      "WAIT",
+      "2 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:SHORT | TREND:SHORT",
+      "136.08",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "66/100",
+      "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
     ],
     [
@@ -65,13 +97,13 @@
       "WAIT",
       "2 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:SHORT | TREND:SHORT",
-      "826.83",
+      "825.59",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "61/100",
+      "59/100",
       "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
@@ -80,14 +112,30 @@
       "SOL_USDT",
       "WAIT",
       "1 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:SHORT | TREND:LONG",
+      "61.04",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "84/100",
+      "CONFLICT: بین خانواده‌های مستقل یا موتورهای هم‌خانواده تعارض وجود دارد.",
+      "CONFLICT: بین خانواده‌های مستقل یا موتورهای هم‌خانواده تعارض وجود دارد.",
+      "جزئیات"
+    ],
+    [
+      "BTC_USDT",
+      "WAIT",
+      "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "60.9",
+      "51,011.7",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "73/100",
+      "78/100",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
@@ -97,31 +145,47 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "1,039.74",
+      "1,044.79",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "72/100",
+      "78/100",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
     ],
     [
-      "BTC_USDT",
+      "ETH_USDT",
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "50,896.6",
+      "1,642.59",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "68/100",
+      "78/100",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "جزئیات"
+    ],
+    [
+      "ANTHROPIC_USDT",
+      "WAIT",
+      "1 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:SHORT | TREND:LONG",
+      "154.23",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "77/100",
+      "CONFLICT: بین خانواده‌های مستقل یا موتورهای هم‌خانواده تعارض وجود دارد.",
+      "CONFLICT: بین خانواده‌های مستقل یا موتورهای هم‌خانواده تعارض وجود دارد.",
       "جزئیات"
     ],
     [
@@ -129,7 +193,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "6.28",
+      "6.215",
       "—",
       "—",
       "—",
@@ -141,33 +205,17 @@
       "جزئیات"
     ],
     [
-      "ETH_USDT",
-      "WAIT",
-      "1 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "1,638.87",
-      "—",
-      "—",
-      "—",
-      "—",
-      "—",
-      "62/100",
-      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "جزئیات"
-    ],
-    [
       "NEAR_USDT",
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "2.618",
+      "2.639",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "61/100",
+      "67/100",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
@@ -177,55 +225,39 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "153.85",
+      "153.76",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "59/100",
+      "54/100",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
     ],
     [
-      "NVIDIA_USDT",
-      "WAIT",
-      "1 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:LONG | TREND:SHORT",
-      "136.24",
-      "—",
-      "—",
-      "—",
-      "—",
-      "—",
-      "59/100",
-      "CONFLICT: بین خانواده‌های مستقل یا موتورهای هم‌خانواده تعارض وجود دارد.",
-      "CONFLICT: بین خانواده‌های مستقل یا موتورهای هم‌خانواده تعارض وجود دارد.",
-      "جزئیات"
-    ],
-    [
-      "SOXS_USDT",
+      "MAGMA_USDT",
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "40.83",
+      "4.95667",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "58/100",
+      "53/100",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
     ],
     [
-      "SOXL_USDT",
+      "XRP_USDT",
       "WAIT",
       "1 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "34.75",
+      "VOLUME:WAIT | STRUCTURE:SHORT | TREND:WAIT",
+      "0.7642",
       "—",
       "—",
       "—",
@@ -239,65 +271,17 @@
     [
       "SUI_USDT",
       "WAIT",
-      "1 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "0.5658",
-      "—",
-      "—",
-      "—",
-      "—",
-      "—",
-      "51/100",
-      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "جزئیات"
-    ],
-    [
-      "MAGMA_USDT",
-      "WAIT",
-      "1 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:LONG",
-      "5.00328",
-      "—",
-      "—",
-      "—",
-      "—",
-      "—",
-      "43/100",
-      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "جزئیات"
-    ],
-    [
-      "XRP_USDT",
-      "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "0.7625",
-      "—",
-      "—",
-      "—",
-      "—",
-      "—",
-      "42/100",
-      "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "جزئیات"
-    ],
-    [
-      "SILVER_USDT",
-      "WAIT",
-      "1 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:LONG | TREND:WAIT",
-      "42.36",
+      "0.5695",
       "—",
       "—",
       "—",
       "—",
       "—",
       "36/100",
-      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
     ],
     [
@@ -305,7 +289,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:LONG | TREND:WAIT",
-      "79.97",
+      "80.03",
       "—",
       "—",
       "—",
@@ -317,11 +301,27 @@
       "جزئیات"
     ],
     [
+      "SILVER_USDT",
+      "WAIT",
+      "0 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
+      "42.33",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "30/100",
+      "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "جزئیات"
+    ],
+    [
       "XAU_USDT",
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "3,573.46",
+      "3,572.9",
       "—",
       "—",
       "—",
@@ -337,7 +337,7 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "3,557.19",
+      "3,556.65",
       "—",
       "—",
       "—",
@@ -353,7 +353,7 @@
   "connectionDiagnostic": {
     "connection": "Worker و بازار متصل هستند | ticker: 1165",
     "summary": "Worker پاسخ‌گو است. داده بازار دریافت شد. تعداد ticker: 1165",
-    "logTail": "[۷:۱۱:۲۹] آزمایش اتصال موفق بود.\n[۷:۱۱:۲۹] SHAKIL WHALE HUNTER BALANCED EDITION آماده است؛ اجرای زمان‌بندی‌شده از طریق Cloudflare Scheduler انجام می‌شود و اجرای دستی نیز در دسترس است."
+    "logTail": "[۷:۱۶:۳۶] آزمایش اتصال موفق بود.\n[۷:۱۶:۳۶] SHAKIL WHALE HUNTER BALANCED EDITION آماده است؛ اجرای زمان‌بندی‌شده از طریق Cloudflare Scheduler انجام می‌شود و اجرای دستی نیز در دسترس است."
   },
   "browserDiagnostics": {
     "pageErrors": [],
@@ -361,243 +361,16 @@
     "requestFailures": []
   },
   "scanStatus": "وضعیت اسکن: پایان موفق | 20 تحلیل | 0 خطای داده | 0 محدودیت نرخ | 0 تحلیل‌نشده",
-  "signals": [],
-  "shadow6BarBreakoutCount": 0,
-  "shadow6BarWouldPassCount": 0,
-  "shadowCandidates": [],
-  "quoteAuditCount": 3,
-  "quoteAudit": [
+  "signals": [
     {
-      "symbol": "ANTHROPIC_USDT",
-      "status": "WAIT",
-      "price": 154.52,
-      "levels": {
-        "entry": null,
-        "sl": null,
-        "tp1": null,
-        "tp2": null,
-        "tp3": null
-      },
-      "familyCount": 2,
-      "activeFamilyCount": 3,
-      "strength": 84,
-      "reason": "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "families": {
-        "VOLUME": {
-          "direction": "WAIT",
-          "reason": "تأیید دو موتوره لازم است؛ WHALE و FLOW هم‌جهت نیستند یا یکی WAIT است",
-          "votes": [
-            {
-              "id": "WHALE",
-              "direction": "WAIT",
-              "reason": "حجم غیرعادی نسبت به میانگین دیده نشد",
-              "score": 0,
-              "diagnostics": {
-                "engine": "WHALE",
-                "volumeRatio": 1.406029436344209,
-                "volumeThreshold": 1.65,
-                "bodyRatio": 0.3750000000000089,
-                "bodyThreshold": 0.3,
-                "closeLocation": 0.5250000000000125,
-                "longLocationThreshold": 0.7,
-                "shortLocationThreshold": 0.3,
-                "candleDirection": "LONG",
-                "lastVolume": 3121367,
-                "averagePriorVolume": 2219986.95
-              }
-            },
-            {
-              "id": "FLOW",
-              "direction": "SHORT",
-              "reason": "غلبه فشار فروش در توزیع حجم کندل‌ها",
-              "score": 28.73821192103032,
-              "diagnostics": {
-                "engine": "FLOW",
-                "lookbackCandles": 12,
-                "imbalance": -0.2873821192103032,
-                "threshold": 0.18,
-                "totalVolume": 9670711,
-                "signedVolume": -2779189.4214503905,
-                "method": "candle_close_location_volume_proxy",
-                "isActualTradeSideFlow": false
-              }
-            }
-          ]
-        },
-        "STRUCTURE": {
-          "direction": "LONG",
-          "reason": "رأی هم‌جهت خانواده",
-          "votes": [
-            {
-              "id": "LIQ",
-              "direction": "LONG",
-              "reason": "شکار نقدینگی زیر کف اخیر و بازپس‌گیری سطح",
-              "score": 75,
-              "diagnostics": {
-                "engine": "LIQ",
-                "priorHigh": 155.65,
-                "priorLow": 154.38,
-                "lastHigh": 154.77,
-                "lastLow": 154.37,
-                "lastClose": 154.58,
-                "bodyRatio": 0.3750000000000089,
-                "bodyThreshold": 0.25,
-                "sweepLow": true,
-                "reclaimLow": true,
-                "bullCandle": true,
-                "sweepHigh": false,
-                "reclaimHigh": true,
-                "bearCandle": false,
-                "bodyPass": true,
-                "atrValid": true
-              }
-            },
-            {
-              "id": "SMC",
-              "direction": "WAIT",
-              "reason": "شکست ساختار و جابه‌جایی معتبر هم‌زمان مشاهده نشد",
-              "score": 0,
-              "diagnostics": {
-                "engine": "SMC",
-                "priorHigh": 156.11,
-                "priorLow": 154.38,
-                "lastClose": 154.58,
-                "atr": 0.36999999999999644,
-                "displacement": 0.4054054054054247,
-                "displacementThreshold": 0.45,
-                "bullishBreak": false,
-                "bullishCandle": true,
-                "bearishBreak": false,
-                "bearishCandle": false,
-                "displacementPass": false,
-                "atrValid": true
-              }
-            }
-          ]
-        },
-        "TREND": {
-          "direction": "LONG",
-          "reason": "رأی تک‌موتوره فعال",
-          "votes": [
-            {
-              "id": "TREND",
-              "direction": "LONG",
-              "reason": "هم‌راستایی روند در حداقل دو تایم‌فریم از سه تایم‌فریم",
-              "score": 60
-            }
-          ]
-        }
-      },
-      "votes": {
-        "WHALE": {
-          "direction": "WAIT",
-          "reason": "حجم غیرعادی نسبت به میانگین دیده نشد",
-          "score": 0,
-          "diagnostics": {
-            "engine": "WHALE",
-            "volumeRatio": 1.406029436344209,
-            "volumeThreshold": 1.65,
-            "bodyRatio": 0.3750000000000089,
-            "bodyThreshold": 0.3,
-            "closeLocation": 0.5250000000000125,
-            "longLocationThreshold": 0.7,
-            "shortLocationThreshold": 0.3,
-            "candleDirection": "LONG",
-            "lastVolume": 3121367,
-            "averagePriorVolume": 2219986.95
-          }
-        },
-        "FLOW": {
-          "direction": "SHORT",
-          "reason": "غلبه فشار فروش در توزیع حجم کندل‌ها",
-          "score": 28.73821192103032,
-          "diagnostics": {
-            "engine": "FLOW",
-            "lookbackCandles": 12,
-            "imbalance": -0.2873821192103032,
-            "threshold": 0.18,
-            "totalVolume": 9670711,
-            "signedVolume": -2779189.4214503905,
-            "method": "candle_close_location_volume_proxy",
-            "isActualTradeSideFlow": false
-          }
-        },
-        "LIQ": {
-          "direction": "LONG",
-          "reason": "شکار نقدینگی زیر کف اخیر و بازپس‌گیری سطح",
-          "score": 75,
-          "diagnostics": {
-            "engine": "LIQ",
-            "priorHigh": 155.65,
-            "priorLow": 154.38,
-            "lastHigh": 154.77,
-            "lastLow": 154.37,
-            "lastClose": 154.58,
-            "bodyRatio": 0.3750000000000089,
-            "bodyThreshold": 0.25,
-            "sweepLow": true,
-            "reclaimLow": true,
-            "bullCandle": true,
-            "sweepHigh": false,
-            "reclaimHigh": true,
-            "bearCandle": false,
-            "bodyPass": true,
-            "atrValid": true
-          }
-        },
-        "SMC": {
-          "direction": "WAIT",
-          "reason": "شکست ساختار و جابه‌جایی معتبر هم‌زمان مشاهده نشد",
-          "score": 0,
-          "diagnostics": {
-            "engine": "SMC",
-            "priorHigh": 156.11,
-            "priorLow": 154.38,
-            "lastClose": 154.58,
-            "atr": 0.36999999999999644,
-            "displacement": 0.4054054054054247,
-            "displacementThreshold": 0.45,
-            "bullishBreak": false,
-            "bullishCandle": true,
-            "bearishBreak": false,
-            "bearishCandle": false,
-            "displacementPass": false,
-            "atrValid": true
-          }
-        },
-        "TREND": {
-          "direction": "LONG",
-          "reason": "هم‌راستایی روند در حداقل دو تایم‌فریم از سه تایم‌فریم",
-          "score": 60
-        },
-        "SCALP": {
-          "direction": "SHORT",
-          "reason": "EMA9 زیر EMA20 و مومنتوم ۵ دقیقه هم‌جهت با ۱۵ دقیقه",
-          "score": 70
-        }
-      },
-      "confirm": {
-        "ok": false,
-        "reason": "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند."
-      },
-      "quoteSnapshot": null,
-      "dataCheckedAt": null
-    },
-    {
-      "symbol": "MUSTOCK_USDT",
-      "status": "WAIT",
-      "price": 694.44,
-      "levels": {
-        "entry": null,
-        "sl": null,
-        "tp1": null,
-        "tp2": null,
-        "tp3": null
-      },
+      "symbol": "SOXL_USDT",
+      "direction": "SHORT",
+      "price": 34.42,
       "familyCount": 3,
       "activeFamilyCount": 3,
-      "strength": 78,
-      "reason": "NO SETUP: رأی Precision Scalper با جهت سه خانواده هم‌جهت نیست؛ ماشه ورود تأیید نشد.",
+      "requiredFamilies": 3,
+      "strength": 77,
+      "reason": "سیگنال SHORT: توافق هر سه خانواده مستقل، رأی SCALP و ماشه ورود ۵ دقیقه‌ای تأیید شدند.",
       "families": {
         "VOLUME": {
           "direction": "SHORT",
@@ -607,33 +380,33 @@
               "id": "WHALE",
               "direction": "SHORT",
               "reason": "افزایش حجم با بسته‌شدن نزدیک کف کندل",
-              "score": 44.670009997404634,
+              "score": 45.52879213786231,
               "diagnostics": {
                 "engine": "WHALE",
-                "volumeRatio": 1.7868003998961852,
+                "volumeRatio": 1.8211516855144925,
                 "volumeThreshold": 1.65,
-                "bodyRatio": 0.35374149659862053,
+                "bodyRatio": 0.7826086956521712,
                 "bodyThreshold": 0.3,
-                "closeLocation": 0.27210884353743314,
+                "closeLocation": 0.08695652173912842,
                 "longLocationThreshold": 0.7,
                 "shortLocationThreshold": 0.3,
                 "candleDirection": "SHORT",
-                "lastVolume": 76763,
-                "averagePriorVolume": 42961.15
+                "lastVolume": 6223912,
+                "averagePriorVolume": 3417569.25
               }
             },
             {
               "id": "FLOW",
               "direction": "SHORT",
               "reason": "غلبه فشار فروش در توزیع حجم کندل‌ها",
-              "score": 33.00274863062535,
+              "score": 48.98854596840591,
               "diagnostics": {
                 "engine": "FLOW",
                 "lookbackCandles": 12,
-                "imbalance": -0.3300274863062535,
+                "imbalance": -0.4898854596840591,
                 "threshold": 0.18,
-                "totalVolume": 166077,
-                "signedVolume": -54809.974843283664,
+                "totalVolume": 18864979,
+                "signedVolume": -9241678.909345122,
                 "method": "candle_close_location_volume_proxy",
                 "isActualTradeSideFlow": false
               }
@@ -651,12 +424,12 @@
               "score": 0,
               "diagnostics": {
                 "engine": "LIQ",
-                "priorHigh": 700.77,
-                "priorLow": 695.78,
-                "lastHigh": 697.08,
-                "lastLow": 694.14,
-                "lastClose": 694.94,
-                "bodyRatio": 0.35374149659862053,
+                "priorHigh": 35.67,
+                "priorLow": 34.66,
+                "lastHigh": 34.85,
+                "lastLow": 34.39,
+                "lastClose": 34.43,
+                "bodyRatio": 0.7826086956521712,
                 "bodyThreshold": 0.25,
                 "sweepLow": true,
                 "reclaimLow": false,
@@ -675,11 +448,157 @@
               "score": 80,
               "diagnostics": {
                 "engine": "SMC",
-                "priorHigh": 702.66,
-                "priorLow": 695.78,
-                "lastClose": 694.94,
-                "atr": 1.6100000000000136,
-                "displacement": 0.6459627329192266,
+                "priorHigh": 35.74,
+                "priorLow": 34.66,
+                "lastClose": 34.43,
+                "atr": 0.21714285714285658,
+                "displacement": 1.6578947368421069,
+                "displacementThreshold": 0.45,
+                "bullishBreak": false,
+                "bullishCandle": false,
+                "bearishBreak": true,
+                "bearishCandle": true,
+                "displacementPass": true,
+                "atrValid": true
+              }
+            }
+          ]
+        },
+        "TREND": {
+          "direction": "SHORT",
+          "reason": "رأی تک‌موتوره فعال",
+          "votes": [
+            {
+              "id": "TREND",
+              "direction": "SHORT",
+              "reason": "هم‌راستایی نزولی در حداقل دو تایم‌فریم از سه تایم‌فریم",
+              "score": 90
+            }
+          ]
+        }
+      },
+      "confirm": {
+        "ok": true,
+        "reason": "کندل بسته‌شده ۵ دقیقه، جهت روند و ماشه ورود تأیید شدند",
+        "trigger": null,
+        "ratio": 2.3856502242152735,
+        "scalpDirection": "SHORT",
+        "scalpReason": "EMA9 زیر EMA20 و مومنتوم ۵ دقیقه هم‌جهت با ۱۵ دقیقه"
+      },
+      "levels": {
+        "entry": 34.42,
+        "sl": 34.745714285714286,
+        "tp1": 34.09428571428572,
+        "tp2": 33.768571428571434,
+        "tp3": 33.44285714285715
+      },
+      "updated": 1798701405146,
+      "dataCheckedAt": null,
+      "quoteSnapshot": null
+    }
+  ],
+  "shadow6BarBreakoutCount": 0,
+  "shadow6BarWouldPassCount": 0,
+  "shadowCandidates": [],
+  "quoteAuditCount": 4,
+  "quoteAudit": [
+    {
+      "symbol": "SOXL_USDT",
+      "status": "SHORT",
+      "price": 34.42,
+      "levels": {
+        "entry": 34.42,
+        "sl": 34.745714285714286,
+        "tp1": 34.09428571428572,
+        "tp2": 33.768571428571434,
+        "tp3": 33.44285714285715
+      },
+      "familyCount": 3,
+      "activeFamilyCount": 3,
+      "strength": 77,
+      "reason": "سیگنال SHORT: توافق هر سه خانواده مستقل، رأی SCALP و ماشه ورود ۵ دقیقه‌ای تأیید شدند.",
+      "families": {
+        "VOLUME": {
+          "direction": "SHORT",
+          "reason": "تأیید دو موتوره: WHALE و FLOW هر دو SHORT",
+          "votes": [
+            {
+              "id": "WHALE",
+              "direction": "SHORT",
+              "reason": "افزایش حجم با بسته‌شدن نزدیک کف کندل",
+              "score": 45.52879213786231,
+              "diagnostics": {
+                "engine": "WHALE",
+                "volumeRatio": 1.8211516855144925,
+                "volumeThreshold": 1.65,
+                "bodyRatio": 0.7826086956521712,
+                "bodyThreshold": 0.3,
+                "closeLocation": 0.08695652173912842,
+                "longLocationThreshold": 0.7,
+                "shortLocationThreshold": 0.3,
+                "candleDirection": "SHORT",
+                "lastVolume": 6223912,
+                "averagePriorVolume": 3417569.25
+              }
+            },
+            {
+              "id": "FLOW",
+              "direction": "SHORT",
+              "reason": "غلبه فشار فروش در توزیع حجم کندل‌ها",
+              "score": 48.98854596840591,
+              "diagnostics": {
+                "engine": "FLOW",
+                "lookbackCandles": 12,
+                "imbalance": -0.4898854596840591,
+                "threshold": 0.18,
+                "totalVolume": 18864979,
+                "signedVolume": -9241678.909345122,
+                "method": "candle_close_location_volume_proxy",
+                "isActualTradeSideFlow": false
+              }
+            }
+          ]
+        },
+        "STRUCTURE": {
+          "direction": "SHORT",
+          "reason": "رأی هم‌جهت خانواده",
+          "votes": [
+            {
+              "id": "LIQ",
+              "direction": "WAIT",
+              "reason": "بازپس‌گیری معتبر سقف یا کف اخیر تأیید نشد",
+              "score": 0,
+              "diagnostics": {
+                "engine": "LIQ",
+                "priorHigh": 35.67,
+                "priorLow": 34.66,
+                "lastHigh": 34.85,
+                "lastLow": 34.39,
+                "lastClose": 34.43,
+                "bodyRatio": 0.7826086956521712,
+                "bodyThreshold": 0.25,
+                "sweepLow": true,
+                "reclaimLow": false,
+                "bullCandle": false,
+                "sweepHigh": false,
+                "reclaimHigh": true,
+                "bearCandle": true,
+                "bodyPass": true,
+                "atrValid": true
+              }
+            },
+            {
+              "id": "SMC",
+              "direction": "SHORT",
+              "reason": "شکست ساختار نزولی همراه با کندل جابه‌جایی",
+              "score": 80,
+              "diagnostics": {
+                "engine": "SMC",
+                "priorHigh": 35.74,
+                "priorLow": 34.66,
+                "lastClose": 34.43,
+                "atr": 0.21714285714285658,
+                "displacement": 1.6578947368421069,
                 "displacementThreshold": 0.45,
                 "bullishBreak": false,
                 "bullishCandle": false,
@@ -708,32 +627,32 @@
         "WHALE": {
           "direction": "SHORT",
           "reason": "افزایش حجم با بسته‌شدن نزدیک کف کندل",
-          "score": 44.670009997404634,
+          "score": 45.52879213786231,
           "diagnostics": {
             "engine": "WHALE",
-            "volumeRatio": 1.7868003998961852,
+            "volumeRatio": 1.8211516855144925,
             "volumeThreshold": 1.65,
-            "bodyRatio": 0.35374149659862053,
+            "bodyRatio": 0.7826086956521712,
             "bodyThreshold": 0.3,
-            "closeLocation": 0.27210884353743314,
+            "closeLocation": 0.08695652173912842,
             "longLocationThreshold": 0.7,
             "shortLocationThreshold": 0.3,
             "candleDirection": "SHORT",
-            "lastVolume": 76763,
-            "averagePriorVolume": 42961.15
+            "lastVolume": 6223912,
+            "averagePriorVolume": 3417569.25
           }
         },
         "FLOW": {
           "direction": "SHORT",
           "reason": "غلبه فشار فروش در توزیع حجم کندل‌ها",
-          "score": 33.00274863062535,
+          "score": 48.98854596840591,
           "diagnostics": {
             "engine": "FLOW",
             "lookbackCandles": 12,
-            "imbalance": -0.3300274863062535,
+            "imbalance": -0.4898854596840591,
             "threshold": 0.18,
-            "totalVolume": 166077,
-            "signedVolume": -54809.974843283664,
+            "totalVolume": 18864979,
+            "signedVolume": -9241678.909345122,
             "method": "candle_close_location_volume_proxy",
             "isActualTradeSideFlow": false
           }
@@ -744,12 +663,12 @@
           "score": 0,
           "diagnostics": {
             "engine": "LIQ",
-            "priorHigh": 700.77,
-            "priorLow": 695.78,
-            "lastHigh": 697.08,
-            "lastLow": 694.14,
-            "lastClose": 694.94,
-            "bodyRatio": 0.35374149659862053,
+            "priorHigh": 35.67,
+            "priorLow": 34.66,
+            "lastHigh": 34.85,
+            "lastLow": 34.39,
+            "lastClose": 34.43,
+            "bodyRatio": 0.7826086956521712,
             "bodyThreshold": 0.25,
             "sweepLow": true,
             "reclaimLow": false,
@@ -767,11 +686,11 @@
           "score": 80,
           "diagnostics": {
             "engine": "SMC",
-            "priorHigh": 702.66,
-            "priorLow": 695.78,
-            "lastClose": 694.94,
-            "atr": 1.6100000000000136,
-            "displacement": 0.6459627329192266,
+            "priorHigh": 35.74,
+            "priorLow": 34.66,
+            "lastClose": 34.43,
+            "atr": 0.21714285714285658,
+            "displacement": 1.6578947368421069,
             "displacementThreshold": 0.45,
             "bullishBreak": false,
             "bullishCandle": false,
@@ -787,22 +706,24 @@
           "score": 90
         },
         "SCALP": {
-          "direction": "WAIT",
-          "reason": "هم‌ترازی EMA9/20 و مومنتوم ۵ دقیقه با روند ۱۵ دقیقه کامل نیست",
-          "score": 0
+          "direction": "SHORT",
+          "reason": "EMA9 زیر EMA20 و مومنتوم ۵ دقیقه هم‌جهت با ۱۵ دقیقه",
+          "score": 70
         }
       },
       "confirm": {
-        "ok": false,
-        "reason": "NO SETUP: رأی Precision Scalper با جهت سه خانواده هم‌جهت نیست؛ ماشه ورود تأیید نشد."
+        "ok": true,
+        "reason": "کندل بسته‌شده ۵ دقیقه، جهت روند و ماشه ورود تأیید شدند",
+        "ratio": 2.3856502242152735,
+        "atr": 0.15928571428571356
       },
       "quoteSnapshot": null,
       "dataCheckedAt": null
     },
     {
-      "symbol": "SKHYNIXSTOCK_USDT",
+      "symbol": "MUSTOCK_USDT",
       "status": "WAIT",
-      "price": 826.83,
+      "price": 692.8,
       "levels": {
         "entry": null,
         "sl": null,
@@ -812,7 +733,7 @@
       },
       "familyCount": 2,
       "activeFamilyCount": 3,
-      "strength": 61,
+      "strength": 74,
       "reason": "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "families": {
         "VOLUME": {
@@ -826,30 +747,30 @@
               "score": 0,
               "diagnostics": {
                 "engine": "WHALE",
-                "volumeRatio": 0.04525852316933662,
+                "volumeRatio": 1.2344378994291432,
                 "volumeThreshold": 1.65,
-                "bodyRatio": 0.38721804511277635,
+                "bodyRatio": 0.8172043010752772,
                 "bodyThreshold": 0.3,
-                "closeLocation": 0.17669172932332064,
+                "closeLocation": 0.13620071684587273,
                 "longLocationThreshold": 0.7,
                 "shortLocationThreshold": 0.3,
                 "candleDirection": "SHORT",
-                "lastVolume": 29856,
-                "averagePriorVolume": 659676.85
+                "lastVolume": 54277,
+                "averagePriorVolume": 43969
               }
             },
             {
               "id": "FLOW",
               "direction": "SHORT",
               "reason": "غلبه فشار فروش در توزیع حجم کندل‌ها",
-              "score": 47.02260447119379,
+              "score": 38.028677175031895,
               "diagnostics": {
                 "engine": "FLOW",
                 "lookbackCandles": 12,
-                "imbalance": -0.4702260447119379,
+                "imbalance": -0.38028677175031894,
                 "threshold": 0.18,
-                "totalVolume": 753776,
-                "signedVolume": -354445.1070787857,
+                "totalVolume": 178807,
+                "signedVolume": -67997.93679635928,
                 "method": "candle_close_location_volume_proxy",
                 "isActualTradeSideFlow": false
               }
@@ -867,12 +788,12 @@
               "score": 0,
               "diagnostics": {
                 "engine": "LIQ",
-                "priorHigh": 835.97,
-                "priorLow": 828.77,
-                "lastHigh": 829.93,
-                "lastLow": 827.27,
-                "lastClose": 827.74,
-                "bodyRatio": 0.38721804511277635,
+                "priorHigh": 700.77,
+                "priorLow": 694.14,
+                "lastHigh": 695.07,
+                "lastLow": 692.28,
+                "lastClose": 692.66,
+                "bodyRatio": 0.8172043010752772,
                 "bodyThreshold": 0.25,
                 "sweepLow": true,
                 "reclaimLow": false,
@@ -891,11 +812,443 @@
               "score": 80,
               "diagnostics": {
                 "engine": "SMC",
-                "priorHigh": 836.39,
-                "priorLow": 828.77,
-                "lastClose": 827.74,
-                "atr": 2.0028571428571564,
-                "displacement": 0.5142653352353609,
+                "priorHigh": 701.17,
+                "priorLow": 694.14,
+                "lastClose": 692.66,
+                "atr": 1.6985714285714428,
+                "displacement": 1.3423044575273735,
+                "displacementThreshold": 0.45,
+                "bullishBreak": false,
+                "bullishCandle": false,
+                "bearishBreak": true,
+                "bearishCandle": true,
+                "displacementPass": true,
+                "atrValid": true
+              }
+            }
+          ]
+        },
+        "TREND": {
+          "direction": "SHORT",
+          "reason": "رأی تک‌موتوره فعال",
+          "votes": [
+            {
+              "id": "TREND",
+              "direction": "SHORT",
+              "reason": "هم‌راستایی نزولی در حداقل دو تایم‌فریم از سه تایم‌فریم",
+              "score": 90
+            }
+          ]
+        }
+      },
+      "votes": {
+        "WHALE": {
+          "direction": "WAIT",
+          "reason": "حجم غیرعادی نسبت به میانگین دیده نشد",
+          "score": 0,
+          "diagnostics": {
+            "engine": "WHALE",
+            "volumeRatio": 1.2344378994291432,
+            "volumeThreshold": 1.65,
+            "bodyRatio": 0.8172043010752772,
+            "bodyThreshold": 0.3,
+            "closeLocation": 0.13620071684587273,
+            "longLocationThreshold": 0.7,
+            "shortLocationThreshold": 0.3,
+            "candleDirection": "SHORT",
+            "lastVolume": 54277,
+            "averagePriorVolume": 43969
+          }
+        },
+        "FLOW": {
+          "direction": "SHORT",
+          "reason": "غلبه فشار فروش در توزیع حجم کندل‌ها",
+          "score": 38.028677175031895,
+          "diagnostics": {
+            "engine": "FLOW",
+            "lookbackCandles": 12,
+            "imbalance": -0.38028677175031894,
+            "threshold": 0.18,
+            "totalVolume": 178807,
+            "signedVolume": -67997.93679635928,
+            "method": "candle_close_location_volume_proxy",
+            "isActualTradeSideFlow": false
+          }
+        },
+        "LIQ": {
+          "direction": "WAIT",
+          "reason": "بازپس‌گیری معتبر سقف یا کف اخیر تأیید نشد",
+          "score": 0,
+          "diagnostics": {
+            "engine": "LIQ",
+            "priorHigh": 700.77,
+            "priorLow": 694.14,
+            "lastHigh": 695.07,
+            "lastLow": 692.28,
+            "lastClose": 692.66,
+            "bodyRatio": 0.8172043010752772,
+            "bodyThreshold": 0.25,
+            "sweepLow": true,
+            "reclaimLow": false,
+            "bullCandle": false,
+            "sweepHigh": false,
+            "reclaimHigh": true,
+            "bearCandle": true,
+            "bodyPass": true,
+            "atrValid": true
+          }
+        },
+        "SMC": {
+          "direction": "SHORT",
+          "reason": "شکست ساختار نزولی همراه با کندل جابه‌جایی",
+          "score": 80,
+          "diagnostics": {
+            "engine": "SMC",
+            "priorHigh": 701.17,
+            "priorLow": 694.14,
+            "lastClose": 692.66,
+            "atr": 1.6985714285714428,
+            "displacement": 1.3423044575273735,
+            "displacementThreshold": 0.45,
+            "bullishBreak": false,
+            "bullishCandle": false,
+            "bearishBreak": true,
+            "bearishCandle": true,
+            "displacementPass": true,
+            "atrValid": true
+          }
+        },
+        "TREND": {
+          "direction": "SHORT",
+          "reason": "هم‌راستایی نزولی در حداقل دو تایم‌فریم از سه تایم‌فریم",
+          "score": 90
+        },
+        "SCALP": {
+          "direction": "SHORT",
+          "reason": "EMA9 زیر EMA20 و مومنتوم ۵ دقیقه هم‌جهت با ۱۵ دقیقه",
+          "score": 70
+        }
+      },
+      "confirm": {
+        "ok": false,
+        "reason": "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند."
+      },
+      "quoteSnapshot": null,
+      "dataCheckedAt": null
+    },
+    {
+      "symbol": "SOXS_USDT",
+      "status": "WAIT",
+      "price": 41.16,
+      "levels": {
+        "entry": null,
+        "sl": null,
+        "tp1": null,
+        "tp2": null,
+        "tp3": null
+      },
+      "familyCount": 2,
+      "activeFamilyCount": 3,
+      "strength": 71,
+      "reason": "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "families": {
+        "VOLUME": {
+          "direction": "WAIT",
+          "reason": "تأیید دو موتوره لازم است؛ WHALE و FLOW هم‌جهت نیستند یا یکی WAIT است",
+          "votes": [
+            {
+              "id": "WHALE",
+              "direction": "WAIT",
+              "reason": "حجم غیرعادی نسبت به میانگین دیده نشد",
+              "score": 0,
+              "diagnostics": {
+                "engine": "WHALE",
+                "volumeRatio": 1.5182256303751631,
+                "volumeThreshold": 1.65,
+                "bodyRatio": 0.770833333333333,
+                "bodyThreshold": 0.3,
+                "closeLocation": 0.9374999999999972,
+                "longLocationThreshold": 0.7,
+                "shortLocationThreshold": 0.3,
+                "candleDirection": "LONG",
+                "lastVolume": 14255,
+                "averagePriorVolume": 9389.25
+              }
+            },
+            {
+              "id": "FLOW",
+              "direction": "LONG",
+              "reason": "غلبه فشار خرید در توزیع حجم کندل‌ها",
+              "score": 58.98630416110387,
+              "diagnostics": {
+                "engine": "FLOW",
+                "lookbackCandles": 12,
+                "imbalance": 0.5898630416110386,
+                "threshold": 0.18,
+                "totalVolume": 41224,
+                "signedVolume": 24316.514027373458,
+                "method": "candle_close_location_volume_proxy",
+                "isActualTradeSideFlow": false
+              }
+            }
+          ]
+        },
+        "STRUCTURE": {
+          "direction": "LONG",
+          "reason": "رأی هم‌جهت خانواده",
+          "votes": [
+            {
+              "id": "LIQ",
+              "direction": "WAIT",
+              "reason": "بازپس‌گیری معتبر سقف یا کف اخیر تأیید نشد",
+              "score": 0,
+              "diagnostics": {
+                "engine": "LIQ",
+                "priorHigh": 40.93,
+                "priorLow": 39.76,
+                "lastHigh": 41.19,
+                "lastLow": 40.71,
+                "lastClose": 41.16,
+                "bodyRatio": 0.770833333333333,
+                "bodyThreshold": 0.25,
+                "sweepLow": false,
+                "reclaimLow": true,
+                "bullCandle": true,
+                "sweepHigh": true,
+                "reclaimHigh": false,
+                "bearCandle": false,
+                "bodyPass": true,
+                "atrValid": true
+              }
+            },
+            {
+              "id": "SMC",
+              "direction": "LONG",
+              "reason": "شکست ساختار صعودی همراه با کندل جابه‌جایی",
+              "score": 80,
+              "diagnostics": {
+                "engine": "SMC",
+                "priorHigh": 40.93,
+                "priorLow": 39.67,
+                "lastClose": 41.16,
+                "atr": 0.2385714285714283,
+                "displacement": 1.5508982035928054,
+                "displacementThreshold": 0.45,
+                "bullishBreak": true,
+                "bullishCandle": true,
+                "bearishBreak": false,
+                "bearishCandle": false,
+                "displacementPass": true,
+                "atrValid": true
+              }
+            }
+          ]
+        },
+        "TREND": {
+          "direction": "LONG",
+          "reason": "رأی تک‌موتوره فعال",
+          "votes": [
+            {
+              "id": "TREND",
+              "direction": "LONG",
+              "reason": "هم‌راستایی روند در حداقل دو تایم‌فریم از سه تایم‌فریم",
+              "score": 90
+            }
+          ]
+        }
+      },
+      "votes": {
+        "WHALE": {
+          "direction": "WAIT",
+          "reason": "حجم غیرعادی نسبت به میانگین دیده نشد",
+          "score": 0,
+          "diagnostics": {
+            "engine": "WHALE",
+            "volumeRatio": 1.5182256303751631,
+            "volumeThreshold": 1.65,
+            "bodyRatio": 0.770833333333333,
+            "bodyThreshold": 0.3,
+            "closeLocation": 0.9374999999999972,
+            "longLocationThreshold": 0.7,
+            "shortLocationThreshold": 0.3,
+            "candleDirection": "LONG",
+            "lastVolume": 14255,
+            "averagePriorVolume": 9389.25
+          }
+        },
+        "FLOW": {
+          "direction": "LONG",
+          "reason": "غلبه فشار خرید در توزیع حجم کندل‌ها",
+          "score": 58.98630416110387,
+          "diagnostics": {
+            "engine": "FLOW",
+            "lookbackCandles": 12,
+            "imbalance": 0.5898630416110386,
+            "threshold": 0.18,
+            "totalVolume": 41224,
+            "signedVolume": 24316.514027373458,
+            "method": "candle_close_location_volume_proxy",
+            "isActualTradeSideFlow": false
+          }
+        },
+        "LIQ": {
+          "direction": "WAIT",
+          "reason": "بازپس‌گیری معتبر سقف یا کف اخیر تأیید نشد",
+          "score": 0,
+          "diagnostics": {
+            "engine": "LIQ",
+            "priorHigh": 40.93,
+            "priorLow": 39.76,
+            "lastHigh": 41.19,
+            "lastLow": 40.71,
+            "lastClose": 41.16,
+            "bodyRatio": 0.770833333333333,
+            "bodyThreshold": 0.25,
+            "sweepLow": false,
+            "reclaimLow": true,
+            "bullCandle": true,
+            "sweepHigh": true,
+            "reclaimHigh": false,
+            "bearCandle": false,
+            "bodyPass": true,
+            "atrValid": true
+          }
+        },
+        "SMC": {
+          "direction": "LONG",
+          "reason": "شکست ساختار صعودی همراه با کندل جابه‌جایی",
+          "score": 80,
+          "diagnostics": {
+            "engine": "SMC",
+            "priorHigh": 40.93,
+            "priorLow": 39.67,
+            "lastClose": 41.16,
+            "atr": 0.2385714285714283,
+            "displacement": 1.5508982035928054,
+            "displacementThreshold": 0.45,
+            "bullishBreak": true,
+            "bullishCandle": true,
+            "bearishBreak": false,
+            "bearishCandle": false,
+            "displacementPass": true,
+            "atrValid": true
+          }
+        },
+        "TREND": {
+          "direction": "LONG",
+          "reason": "هم‌راستایی روند در حداقل دو تایم‌فریم از سه تایم‌فریم",
+          "score": 90
+        },
+        "SCALP": {
+          "direction": "LONG",
+          "reason": "EMA9 بالای EMA20 و مومنتوم ۵ دقیقه هم‌جهت با ۱۵ دقیقه",
+          "score": 70
+        }
+      },
+      "confirm": {
+        "ok": false,
+        "reason": "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند."
+      },
+      "quoteSnapshot": null,
+      "dataCheckedAt": null
+    },
+    {
+      "symbol": "NVIDIA_USDT",
+      "status": "WAIT",
+      "price": 136.08,
+      "levels": {
+        "entry": null,
+        "sl": null,
+        "tp1": null,
+        "tp2": null,
+        "tp3": null
+      },
+      "familyCount": 2,
+      "activeFamilyCount": 3,
+      "strength": 66,
+      "reason": "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "families": {
+        "VOLUME": {
+          "direction": "WAIT",
+          "reason": "تأیید دو موتوره لازم است؛ WHALE و FLOW هم‌جهت نیستند یا یکی WAIT است",
+          "votes": [
+            {
+              "id": "WHALE",
+              "direction": "WAIT",
+              "reason": "حجم غیرعادی نسبت به میانگین دیده نشد",
+              "score": 0,
+              "diagnostics": {
+                "engine": "WHALE",
+                "volumeRatio": 0.5765350621625854,
+                "volumeThreshold": 1.65,
+                "bodyRatio": 0.8666666666667214,
+                "bodyThreshold": 0.3,
+                "closeLocation": 0.11111111111107602,
+                "longLocationThreshold": 0.7,
+                "shortLocationThreshold": 0.3,
+                "candleDirection": "SHORT",
+                "lastVolume": 194176,
+                "averagePriorVolume": 336798.25
+              }
+            },
+            {
+              "id": "FLOW",
+              "direction": "WAIT",
+              "reason": "عدم‌تعادل حجمی کافی نیست",
+              "score": 11.772181671968841,
+              "diagnostics": {
+                "engine": "FLOW",
+                "lookbackCandles": 12,
+                "imbalance": -0.11772181671968841,
+                "threshold": 0.18,
+                "totalVolume": 884514,
+                "signedVolume": -104126.59499399847,
+                "method": "candle_close_location_volume_proxy",
+                "isActualTradeSideFlow": false
+              }
+            }
+          ]
+        },
+        "STRUCTURE": {
+          "direction": "SHORT",
+          "reason": "رأی هم‌جهت خانواده",
+          "votes": [
+            {
+              "id": "LIQ",
+              "direction": "WAIT",
+              "reason": "بازپس‌گیری معتبر سقف یا کف اخیر تأیید نشد",
+              "score": 0,
+              "diagnostics": {
+                "engine": "LIQ",
+                "priorHigh": 137.27,
+                "priorLow": 136.23,
+                "lastHigh": 136.44,
+                "lastLow": 135.99,
+                "lastClose": 136.04,
+                "bodyRatio": 0.8666666666667214,
+                "bodyThreshold": 0.25,
+                "sweepLow": true,
+                "reclaimLow": false,
+                "bullCandle": false,
+                "sweepHigh": false,
+                "reclaimHigh": true,
+                "bearCandle": true,
+                "bodyPass": true,
+                "atrValid": true
+              }
+            },
+            {
+              "id": "SMC",
+              "direction": "SHORT",
+              "reason": "شکست ساختار نزولی همراه با کندل جابه‌جایی",
+              "score": 80,
+              "diagnostics": {
+                "engine": "SMC",
+                "priorHigh": 137.27,
+                "priorLow": 136.23,
+                "lastClose": 136.04,
+                "atr": 0.26857142857143196,
+                "displacement": 1.4521276595745047,
                 "displacementThreshold": 0.45,
                 "bullishBreak": false,
                 "bullishCandle": false,
@@ -927,29 +1280,29 @@
           "score": 0,
           "diagnostics": {
             "engine": "WHALE",
-            "volumeRatio": 0.04525852316933662,
+            "volumeRatio": 0.5765350621625854,
             "volumeThreshold": 1.65,
-            "bodyRatio": 0.38721804511277635,
+            "bodyRatio": 0.8666666666667214,
             "bodyThreshold": 0.3,
-            "closeLocation": 0.17669172932332064,
+            "closeLocation": 0.11111111111107602,
             "longLocationThreshold": 0.7,
             "shortLocationThreshold": 0.3,
             "candleDirection": "SHORT",
-            "lastVolume": 29856,
-            "averagePriorVolume": 659676.85
+            "lastVolume": 194176,
+            "averagePriorVolume": 336798.25
           }
         },
         "FLOW": {
-          "direction": "SHORT",
-          "reason": "غلبه فشار فروش در توزیع حجم کندل‌ها",
-          "score": 47.02260447119379,
+          "direction": "WAIT",
+          "reason": "عدم‌تعادل حجمی کافی نیست",
+          "score": 11.772181671968841,
           "diagnostics": {
             "engine": "FLOW",
             "lookbackCandles": 12,
-            "imbalance": -0.4702260447119379,
+            "imbalance": -0.11772181671968841,
             "threshold": 0.18,
-            "totalVolume": 753776,
-            "signedVolume": -354445.1070787857,
+            "totalVolume": 884514,
+            "signedVolume": -104126.59499399847,
             "method": "candle_close_location_volume_proxy",
             "isActualTradeSideFlow": false
           }
@@ -960,12 +1313,12 @@
           "score": 0,
           "diagnostics": {
             "engine": "LIQ",
-            "priorHigh": 835.97,
-            "priorLow": 828.77,
-            "lastHigh": 829.93,
-            "lastLow": 827.27,
-            "lastClose": 827.74,
-            "bodyRatio": 0.38721804511277635,
+            "priorHigh": 137.27,
+            "priorLow": 136.23,
+            "lastHigh": 136.44,
+            "lastLow": 135.99,
+            "lastClose": 136.04,
+            "bodyRatio": 0.8666666666667214,
             "bodyThreshold": 0.25,
             "sweepLow": true,
             "reclaimLow": false,
@@ -983,11 +1336,11 @@
           "score": 80,
           "diagnostics": {
             "engine": "SMC",
-            "priorHigh": 836.39,
-            "priorLow": 828.77,
-            "lastClose": 827.74,
-            "atr": 2.0028571428571564,
-            "displacement": 0.5142653352353609,
+            "priorHigh": 137.27,
+            "priorLow": 136.23,
+            "lastClose": 136.04,
+            "atr": 0.26857142857143196,
+            "displacement": 1.4521276595745047,
             "displacementThreshold": 0.45,
             "bullishBreak": false,
             "bullishCandle": false,
@@ -1016,7 +1369,7 @@
       "dataCheckedAt": null
     }
   ],
-  "scanProgress": "پایان اسکن | نمادها: 20 | تحلیل موفق: 20 | خطای داده: 0 | محدودیت نرخ: 0 | تحلیل‌نشده: 0 | سیگنال: 0",
+  "scanProgress": "پایان اسکن | نمادها: 20 | تحلیل موفق: 20 | خطای داده: 0 | محدودیت نرخ: 0 | تحلیل‌نشده: 0 | سیگنال: 1",
   "actualSymbols": 20,
   "errorBreakdown": {},
   "staleDepthAgeStats": null,
