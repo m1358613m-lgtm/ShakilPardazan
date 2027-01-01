@@ -1,12 +1,12 @@
 {
-  "runStartedAt": "2027-01-01T23:21:50.059Z",
-  "scannedAt": "2027-01-01T23:22:10.041Z",
+  "runStartedAt": "2027-01-01T23:26:29.187Z",
+  "scannedAt": "2027-01-01T23:26:50.348Z",
   "triggerType": "automatic",
   "scheduleMode": "automatic",
   "triggerSource": "cloudflare_scheduler",
   "eventName": "workflow_dispatch",
-  "runId": "53215512126",
-  "runNumber": "2522",
+  "runId": "53216077268",
+  "runNumber": "2523",
   "runAttempt": "1",
   "schemaVersion": 3,
   "requestedSymbols": 20,
@@ -33,31 +33,31 @@
       "WAIT",
       "3 از 3 | حداقل 3",
       "VOLUME:LONG | STRUCTURE:LONG | TREND:LONG",
-      "85",
+      "85.93",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "76/100",
-      "NO SETUP: شکست یا پولبک معتبر در کندل بسته‌شده ۵ دقیقه دیده نشد",
-      "شکست یا پولبک معتبر در کندل بسته‌شده ۵ دقیقه دیده نشد",
+      "70/100",
+      "NO SETUP: رأی Precision Scalper با جهت سه خانواده هم‌جهت نیست؛ ماشه ورود تأیید نشد.",
+      "NO SETUP: رأی Precision Scalper با جهت سه خانواده هم‌جهت نیست؛ ماشه ورود تأیید نشد.",
       "جزئیات"
     ],
     [
       "ANTHROPIC_USDT",
       "WAIT",
-      "3 از 3 | حداقل 3",
-      "VOLUME:SHORT | STRUCTURE:SHORT | TREND:SHORT",
-      "141.03",
+      "2 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:SHORT | TREND:SHORT",
+      "141.14",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "73/100",
-      "NO SETUP: شکست یا پولبک معتبر در کندل بسته‌شده ۵ دقیقه دیده نشد",
-      "شکست یا پولبک معتبر در کندل بسته‌شده ۵ دقیقه دیده نشد",
+      "61/100",
+      "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
     ],
     [
@@ -65,15 +65,31 @@
       "WAIT",
       "2 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:SHORT | TREND:SHORT",
-      "0.5396",
+      "0.5368",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "54/100",
+      "48/100",
       "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "جزئیات"
+    ],
+    [
+      "SOXL_USDT",
+      "WAIT",
+      "1 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
+      "32.36",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "63/100",
+      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
     ],
     [
@@ -87,7 +103,7 @@
       "—",
       "—",
       "—",
-      "67/100",
+      "61/100",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
@@ -97,45 +113,13 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "47,462.7",
+      "47,302.1",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "65/100",
-      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "جزئیات"
-    ],
-    [
-      "SOXL_USDT",
-      "WAIT",
-      "1 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "32.53",
-      "—",
-      "—",
-      "—",
-      "—",
-      "—",
-      "63/100",
-      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
-      "جزئیات"
-    ],
-    [
-      "NVIDIA_USDT",
-      "WAIT",
-      "1 از 3 | حداقل 3",
-      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "133.01",
-      "—",
-      "—",
-      "—",
-      "—",
-      "—",
-      "55/100",
+      "53/100",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
@@ -145,7 +129,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "0.2159",
+      "0.2151",
       "—",
       "—",
       "—",
@@ -161,7 +145,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "0.7311",
+      "0.7289",
       "—",
       "—",
       "—",
@@ -177,7 +161,7 @@
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "0.04392",
+      "0.04377",
       "—",
       "—",
       "—",
@@ -189,11 +173,27 @@
       "جزئیات"
     ],
     [
+      "NVIDIA_USDT",
+      "WAIT",
+      "1 از 3 | حداقل 3",
+      "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
+      "132.69",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "49/100",
+      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "NO SETUP: فقط 1 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
+      "جزئیات"
+    ],
+    [
       "TAO_USDT",
       "WAIT",
       "1 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:SHORT",
-      "144.88",
+      "144.18",
       "—",
       "—",
       "—",
@@ -209,7 +209,7 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "1,557.01",
+      "1,549.87",
       "—",
       "—",
       "—",
@@ -225,13 +225,13 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "58.91",
+      "58.58",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "28/100",
+      "22/100",
       "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
@@ -241,13 +241,13 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "3,582.34",
+      "3,581.27",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "28/100",
+      "22/100",
       "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
@@ -257,13 +257,13 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "120.9",
+      "119.99",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "25/100",
+      "19/100",
       "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
@@ -273,13 +273,13 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "0.07438",
+      "0.07372",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "24/100",
+      "18/100",
       "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
@@ -289,7 +289,7 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "3.43257",
+      "3.44423",
       "—",
       "—",
       "—",
@@ -301,27 +301,27 @@
       "جزئیات"
     ],
     [
-      "ZEC_USDT",
+      "HYPE_USDT",
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "1,006.21",
+      "70.6",
       "—",
       "—",
       "—",
       "—",
       "—",
-      "8/100",
+      "14/100",
       "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "NO SETUP: فقط 0 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "جزئیات"
     ],
     [
-      "HYPE_USDT",
+      "ZEC_USDT",
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "71.1",
+      "994.04",
       "—",
       "—",
       "—",
@@ -337,7 +337,7 @@
       "WAIT",
       "0 از 3 | حداقل 3",
       "VOLUME:WAIT | STRUCTURE:WAIT | TREND:WAIT",
-      "2.609",
+      "2.579",
       "—",
       "—",
       "—",
@@ -353,7 +353,7 @@
   "connectionDiagnostic": {
     "connection": "Worker و بازار متصل هستند | ticker: 1165",
     "summary": "Worker پاسخ‌گو است. داده بازار دریافت شد. تعداد ticker: 1165",
-    "logTail": "[۲۳:۲۱:۵۱] آزمایش اتصال موفق بود.\n[۲۳:۲۱:۵۰] گزارش زمان‌بندی‌شده دریافت شد: 19 ردیف؛ 1 خطا.\n[۲۳:۲۱:۵۰] SHAKIL PARDAZAN BALANCED EDITION آماده است؛ اجرای زمان‌بندی‌شده از طریق Cloudflare Scheduler انجام می‌شود و اجرای دستی نیز در دسترس است."
+    "logTail": "[۲۳:۲۶:۳۰] آزمایش اتصال موفق بود.\n[۲۳:۲۶:۲۹] گزارش زمان‌بندی‌شده دریافت شد: 20 ردیف؛ 0 خطا.\n[۲۳:۲۶:۲۹] SHAKIL PARDAZAN BALANCED EDITION آماده است؛ اجرای زمان‌بندی‌شده از طریق Cloudflare Scheduler انجام می‌شود و اجرای دستی نیز در دسترس است."
   },
   "browserDiagnostics": {
     "pageErrors": [],
@@ -370,7 +370,7 @@
     {
       "symbol": "USOIL_USDT",
       "status": "WAIT",
-      "price": 85,
+      "price": 85.93,
       "levels": {
         "entry": null,
         "sl": null,
@@ -380,8 +380,8 @@
       },
       "familyCount": 3,
       "activeFamilyCount": 3,
-      "strength": 76,
-      "reason": "NO SETUP: شکست یا پولبک معتبر در کندل بسته‌شده ۵ دقیقه دیده نشد",
+      "strength": 70,
+      "reason": "NO SETUP: رأی Precision Scalper با جهت سه خانواده هم‌جهت نیست؛ ماشه ورود تأیید نشد.",
       "families": {
         "VOLUME": {
           "direction": "LONG",
@@ -410,14 +410,14 @@
               "id": "FLOW",
               "direction": "LONG",
               "reason": "غلبه فشار خرید در توزیع حجم کندل‌ها",
-              "score": 33.4351375793815,
+              "score": 31.676080515261578,
               "diagnostics": {
                 "engine": "FLOW",
                 "lookbackCandles": 12,
-                "imbalance": 0.33435137579381496,
+                "imbalance": 0.3167608051526158,
                 "threshold": 0.18,
-                "totalVolume": 42709304,
-                "signedVolume": 14279914.551596284,
+                "totalVolume": 54794949,
+                "signedVolume": 17356892.16353652,
                 "method": "candle_close_location_volume_proxy",
                 "isActualTradeSideFlow": false
               }
@@ -510,14 +510,14 @@
         "FLOW": {
           "direction": "LONG",
           "reason": "غلبه فشار خرید در توزیع حجم کندل‌ها",
-          "score": 33.4351375793815,
+          "score": 31.676080515261578,
           "diagnostics": {
             "engine": "FLOW",
             "lookbackCandles": 12,
-            "imbalance": 0.33435137579381496,
+            "imbalance": 0.3167608051526158,
             "threshold": 0.18,
-            "totalVolume": 42709304,
-            "signedVolume": 14279914.551596284,
+            "totalVolume": 54794949,
+            "signedVolume": 17356892.16353652,
             "method": "candle_close_location_volume_proxy",
             "isActualTradeSideFlow": false
           }
@@ -571,16 +571,14 @@
           "score": 90
         },
         "SCALP": {
-          "direction": "LONG",
-          "reason": "EMA9 بالای EMA20 و مومنتوم ۵ دقیقه هم‌جهت با ۱۵ دقیقه",
-          "score": 70
+          "direction": "WAIT",
+          "reason": "هم‌ترازی EMA9/20 و مومنتوم ۵ دقیقه با روند ۱۵ دقیقه کامل نیست",
+          "score": 0
         }
       },
       "confirm": {
         "ok": false,
-        "reason": "شکست یا پولبک معتبر در کندل بسته‌شده ۵ دقیقه دیده نشد",
-        "ratio": 0.8320126782884326,
-        "atr": 0.9014285714285697
+        "reason": "NO SETUP: رأی Precision Scalper با جهت سه خانواده هم‌جهت نیست؛ ماشه ورود تأیید نشد."
       },
       "quoteSnapshot": null,
       "dataCheckedAt": null
@@ -588,7 +586,7 @@
     {
       "symbol": "ANTHROPIC_USDT",
       "status": "WAIT",
-      "price": 141.03,
+      "price": 141.14,
       "levels": {
         "entry": null,
         "sl": null,
@@ -596,14 +594,14 @@
         "tp2": null,
         "tp3": null
       },
-      "familyCount": 3,
+      "familyCount": 2,
       "activeFamilyCount": 3,
-      "strength": 73,
-      "reason": "NO SETUP: شکست یا پولبک معتبر در کندل بسته‌شده ۵ دقیقه دیده نشد",
+      "strength": 61,
+      "reason": "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند.",
       "families": {
         "VOLUME": {
-          "direction": "SHORT",
-          "reason": "تأیید دو موتوره: WHALE و FLOW هر دو SHORT",
+          "direction": "WAIT",
+          "reason": "تأیید دو موتوره لازم است؛ WHALE و FLOW هم‌جهت نیستند یا یکی WAIT است",
           "votes": [
             {
               "id": "WHALE",
@@ -626,16 +624,16 @@
             },
             {
               "id": "FLOW",
-              "direction": "SHORT",
-              "reason": "غلبه فشار فروش در توزیع حجم کندل‌ها",
-              "score": 26.477076046208925,
+              "direction": "WAIT",
+              "reason": "عدم‌تعادل حجمی کافی نیست",
+              "score": 5.803931804233275,
               "diagnostics": {
                 "engine": "FLOW",
                 "lookbackCandles": 12,
-                "imbalance": -0.26477076046208925,
+                "imbalance": 0.05803931804233275,
                 "threshold": 0.18,
-                "totalVolume": 5562139,
-                "signedVolume": -1472691.7728258446,
+                "totalVolume": 7832488,
+                "signedVolume": 454592.2620947547,
                 "method": "candle_close_location_volume_proxy",
                 "isActualTradeSideFlow": false
               }
@@ -726,16 +724,16 @@
           }
         },
         "FLOW": {
-          "direction": "SHORT",
-          "reason": "غلبه فشار فروش در توزیع حجم کندل‌ها",
-          "score": 26.477076046208925,
+          "direction": "WAIT",
+          "reason": "عدم‌تعادل حجمی کافی نیست",
+          "score": 5.803931804233275,
           "diagnostics": {
             "engine": "FLOW",
             "lookbackCandles": 12,
-            "imbalance": -0.26477076046208925,
+            "imbalance": 0.05803931804233275,
             "threshold": 0.18,
-            "totalVolume": 5562139,
-            "signedVolume": -1472691.7728258446,
+            "totalVolume": 7832488,
+            "signedVolume": 454592.2620947547,
             "method": "candle_close_location_volume_proxy",
             "isActualTradeSideFlow": false
           }
@@ -789,16 +787,14 @@
           "score": 90
         },
         "SCALP": {
-          "direction": "SHORT",
-          "reason": "EMA9 زیر EMA20 و مومنتوم ۵ دقیقه هم‌جهت با ۱۵ دقیقه",
-          "score": 70
+          "direction": "WAIT",
+          "reason": "هم‌ترازی EMA9/20 و مومنتوم ۵ دقیقه با روند ۱۵ دقیقه کامل نیست",
+          "score": 0
         }
       },
       "confirm": {
         "ok": false,
-        "reason": "شکست یا پولبک معتبر در کندل بسته‌شده ۵ دقیقه دیده نشد",
-        "ratio": 0.9864498644986186,
-        "atr": 0.2635714285714264
+        "reason": "NO SETUP: فقط 2 از 3 خانواده مستقل هم‌جهت هستند؛ هر سه خانواده لازم‌اند."
       },
       "quoteSnapshot": null,
       "dataCheckedAt": null
