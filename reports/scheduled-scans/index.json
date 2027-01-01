@@ -1,6 +1,23 @@
 {
   "reports": [
     {
+      "runId": "53212610663",
+      "runNumber": "2517",
+      "scannedAt": "2027-01-01T22:56:24.053Z",
+      "status": "error",
+      "requestedSymbols": 20,
+      "successfulSymbols": 0,
+      "errorCount": 1,
+      "signalCount": 0,
+      "quoteAuditCount": 0,
+      "shadow6BarBreakoutCount": 0,
+      "shadow6BarWouldPassCount": 0,
+      "errorBreakdown": {},
+      "staleDepthAgeStats": null,
+      "fatalError": "Error: Pre-scan connection check failed: خطای آزمایش اتصال: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47",
+      "file": "reports/scheduled-scans/run-53212610663.json"
+    },
+    {
       "runId": "53212053974",
       "runNumber": "2516",
       "scannedAt": "2027-01-01T22:51:33.906Z",
