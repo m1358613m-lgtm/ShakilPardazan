@@ -1,12 +1,12 @@
 {
-  "runStartedAt": "2027-01-01T22:46:25.704Z",
-  "scannedAt": "2027-01-01T22:46:30.669Z",
+  "runStartedAt": "2027-01-01T22:51:28.604Z",
+  "scannedAt": "2027-01-01T22:51:33.906Z",
   "triggerType": "automatic",
   "scheduleMode": "automatic",
   "triggerSource": "cloudflare_scheduler",
   "eventName": "workflow_dispatch",
-  "runId": "53211468256",
-  "runNumber": "2515",
+  "runId": "53212053974",
+  "runNumber": "2516",
   "runAttempt": "1",
   "schemaVersion": 3,
   "requestedSymbols": 20,
@@ -25,8 +25,8 @@
   "errorDetails": [
     "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;DOGE&#95;USDT&#63;\" on this server.<P",
     "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;SOXL&#95;USDT&#63;\" on this server.<P",
-    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;NVIDIA&#95;USDT&#63;\" on this server.",
     "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;QNT&#95;USDT&#63;\" on this server.<P>",
+    "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;NVIDIA&#95;USDT&#63;\" on this server.",
     "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;USOIL&#95;USDT&#63;\" on this server.<",
     "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;ANTHROPIC&#95;USDT&#63;\" on this serv",
     "خطای داده: HTTP 403 | <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;contract&#46;mexc&#46;com&#47;api&#47;v1&#47;contract&#47;depth&#47;WLD&#95;USDT&#63;\" on this server.<P>",
@@ -53,7 +53,7 @@
   "connectionDiagnostic": {
     "connection": "Worker و بازار متصل هستند | ticker: 1165",
     "summary": "Worker پاسخ‌گو است. داده بازار دریافت شد. تعداد ticker: 1165",
-    "logTail": "[۲۲:۴۶:۲۶] آزمایش اتصال موفق بود.\n[۲۲:۴۶:۲۶] گزارش زمان‌بندی‌شده دریافت شد: 20 ردیف؛ 0 خطا.\n[۲۲:۴۶:۲۶] SHAKIL PARDAZAN BALANCED EDITION آماده است؛ اجرای زمان‌بندی‌شده از طریق Cloudflare Scheduler انجام می‌شود و اجرای دستی نیز در دسترس است."
+    "logTail": "[۲۲:۵۱:۲۹] آزمایش اتصال موفق بود.\n[۲۲:۵۱:۲۹] گزارش زمان‌بندی‌شده دریافت شد: 0 ردیف؛ 20 خطا.\n[۲۲:۵۱:۲۸] SHAKIL PARDAZAN BALANCED EDITION آماده است؛ اجرای زمان‌بندی‌شده از طریق Cloudflare Scheduler انجام می‌شود و اجرای دستی نیز در دسترس است."
   },
   "browserDiagnostics": {
     "pageErrors": [],
